@@ -317,7 +317,7 @@ h1,
   position: absolute;
   top: 1rem;
   right: 1rem;
-  z-index: 3;
+  z-index: 2; /* above the card link (1), below the sticky header (3) */
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 50%;
@@ -465,4 +465,113 @@ h1,
     opacity: 1;
     visibility: visible;
   }
+}
+
+/* ---------- Mega menu with image tiles ---------- */
+.vr-mega {
+  display: flex;
+  align-items: flex-start;
+  gap: 4.8rem;
+}
+
+.vr-mega > .vr-mega__col,
+.vr-mega > .vr-mega__cols {
+  flex: 1 1 auto;
+  min-width: 18rem;
+}
+
+.vr-mega--with-tiles > .vr-mega__col {
+  flex: 0 0 22rem;
+}
+
+.vr-mega__cols.mega-menu__list {
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.vr-mega__title {
+  margin-bottom: 0.6rem;
+}
+
+.vr-mega__col .list-unstyled {
+  margin: 0;
+  padding: 0;
+}
+
+.header .vr-mega .mega-menu__link:not(.mega-menu__link--level-2) {
+  font-size: 1.4rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.vr-mega__all {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 0.1rem solid currentColor;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.vr-mega__tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(16rem, 22rem);
+  gap: 2rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.vr-tile {
+  display: block;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.vr-tile__media {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: rgba(var(--color-foreground), 0.05);
+}
+
+.vr-tile__media img,
+.vr-tile__media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.vr-tile:hover .vr-tile__media img {
+  transform: scale(1.04);
+}
+
+.vr-tile__title {
+  display: block;
+  margin-top: 1rem;
+  font-family: var(--font-heading-family);
+  font-size: 1.6rem;
+}
+
+.vr-tile__caption {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.7);
+  border-bottom: 0.1rem solid currentColor;
+}
+
+/* Softer, slower dropdown reveal */
+.header .mega-menu__content {
+  padding-top: 3.2rem;
+  padding-bottom: 3.6rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.06);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }

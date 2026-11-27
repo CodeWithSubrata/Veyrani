@@ -390,6 +390,39 @@
   </header>
 </{{ header_tag }}>
 
+{%- if section.settings.menu_open_hover and section.settings.menu_type_desktop != 'drawer' -%}
+  <script>
+    // Open desktop dropdowns on hover (with a short delay so they do not flicker).
+    (() => {
+      const menus = document.querySelectorAll('.header__inline-menu details');
+      if (!menus.length || !window.matchMedia('(hover: hover) and (min-width: 990px)').matches) return;
+      menus.forEach((details) => {
+        let timer;
+        const li = details.closest('li') || details;
+        li.addEventListener('mouseenter', () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            menus.forEach((other) => {
+              if (other !== details && other.open) other.removeAttribute('open');
+            });
+            details.setAttribute('open', '');
+            const summary = details.querySelector('summary');
+            if (summary) summary.setAttribute('aria-expanded', 'true');
+          }, 80);
+        });
+        li.addEventListener('mouseleave', () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            details.removeAttribute('open');
+            const summary = details.querySelector('summary');
+            if (summary) summary.setAttribute('aria-expanded', 'false');
+          }, 180);
+        });
+      });
+    })();
+  </script>
+{%- endif -%}
+
 {%- if vr_transparent -%}
   {{ 'header-transparent.css' | asset_url | stylesheet_tag }}
   <script>
@@ -671,6 +704,42 @@
       "label": "t:sections.header.settings.menu_type_desktop.label"
     },
     {
+      "type": "checkbox",
+      "id": "menu_open_hover",
+      "label": "Open menus on hover",
+      "info": "Desktop only. Menus still open on click and with the keyboard.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "menu_collection_images",
+      "label": "Show collection images in menus",
+      "info": "Mega menu only. Dropdowns without Menu image blocks show their collections as image tiles.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "menu_tiles_max",
+      "label": "Image tiles per dropdown",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "menu_tile_caption",
+      "label": "Image tile caption",
+      "default": "Shop now"
+    },
+    {
+      "type": "text",
+      "id": "menu_view_all",
+      "label": "View all link text",
+      "info": "Shown under the links, followed by the menu name. Leave empty to hide.",
+      "default": "View all"
+    },
+    {
       "type": "select",
       "id": "sticky_header_type",
       "options": [
@@ -883,6 +952,41 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "menu_promo",
+      "name": "Menu image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Show in menu",
+          "info": "Type the top-level menu name exactly, e.g. Saree.",
+          "default": "Saree"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Title",
+          "default": "The Wedding Edit"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
     }
   ]
 }
