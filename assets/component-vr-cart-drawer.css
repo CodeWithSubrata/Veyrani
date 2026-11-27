@@ -1,0 +1,134 @@
+/* Veyrani refinements for Dawn's cart drawer + free-shipping bar */
+
+.drawer {
+  background-color: rgba(20, 10, 14, 0.45);
+}
+
+.drawer__inner {
+  width: 44rem;
+  padding: 0 2.4rem;
+  border: 0;
+  box-shadow: -1.2rem 0 4rem rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media screen and (max-width: 749px) {
+  .drawer__inner {
+    padding: 0 1.6rem;
+  }
+}
+
+.drawer__header {
+  padding: 2rem 0 1.2rem;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+.drawer__heading {
+  margin: 0;
+  font-size: calc(var(--font-heading-scale) * 2.6rem);
+}
+
+.drawer__count {
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+.drawer__header .drawer__close {
+  top: 50%;
+  right: -1.2rem;
+  transform: translateY(-50%);
+}
+
+.cart-drawer__warnings .drawer__close {
+  top: 1.2rem;
+  right: 1.2rem;
+}
+
+/* Items: larger portrait photos, calmer spacing */
+.cart-drawer .cart-items thead {
+  display: none;
+}
+
+.cart-drawer .cart-item {
+  grid-template-columns: 9rem 1fr auto;
+  column-gap: 1.6rem;
+  padding: 1.8rem 0;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+.cart-drawer .cart-item__media {
+  grid-column: 1;
+}
+
+.cart-drawer .cart-item__image {
+  width: 9rem;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.cart-drawer .cart-item__name {
+  font-size: 1.5rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.cart-drawer .cart-item__name:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.drawer__footer {
+  padding: 1.6rem 0 2rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+.cart-drawer .totals {
+  justify-content: space-between;
+}
+
+.cart-drawer .totals__total {
+  font-size: 1.6rem;
+}
+
+.cart-drawer .totals__total-value {
+  font-size: 2rem;
+}
+
+.cart-drawer .cart__checkout-button {
+  min-height: 5.2rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+}
+
+/* Free-shipping progress bar */
+.vr-ship {
+  padding: 1.4rem 0 1.2rem;
+}
+
+.vr-ship__text {
+  margin: 0 0 0.8rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.vr-ship__track {
+  display: block;
+  height: 0.5rem;
+  border-radius: 1rem;
+  background-color: rgba(var(--color-foreground), 0.08);
+  overflow: hidden;
+}
+
+.vr-ship__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--vr-ship-color, #c6a472);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vr-ship.is-unlocked .vr-ship__text::before {
+  content: '✓ ';
+  color: var(--vr-ship-color, #c6a472);
+}
