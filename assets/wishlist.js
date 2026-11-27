@@ -30,6 +30,7 @@
     });
     document.querySelectorAll('[data-wishlist-count]').forEach((badge) => {
       badge.textContent = list.length;
+      if (badge.dataset.last === undefined) badge.dataset.last = list.length;
       badge.hidden = list.length === 0;
     });
   };

@@ -680,3 +680,85 @@ h1,
     padding-right: 0.4rem;
   }
 }
+
+/* ---------- Header shrink on scroll ---------- */
+.section-header .header,
+.section-header .header__heading-logo,
+.section-header .header__heading-link .h2 {
+  transition: padding 0.35s ease, max-height 0.35s ease, font-size 0.35s ease;
+}
+
+.section-header.vr-scrolled .header {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.section-header.vr-scrolled .header__heading-logo {
+  max-height: 3.2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .section-header.vr-scrolled .header__heading-link .h2 {
+    font-size: calc(var(--font-heading-scale) * 2rem);
+  }
+}
+
+/* ---------- Menu: thin gold underline that grows from the centre ---------- */
+.header__inline-menu .header__menu-item > span {
+  text-decoration: none;
+  background-image: linear-gradient(rgb(var(--vr-accent)), rgb(var(--vr-accent)));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: 0 0.1rem;
+  padding-bottom: 0.3rem;
+  transition: background-size 0.3s ease, color 0.3s ease;
+}
+
+.header__inline-menu .header__menu-item:hover > span,
+.header__inline-menu details[open] > .header__menu-item > span,
+.header__inline-menu .header__active-menu-item {
+  background-size: 100% 0.1rem;
+  text-decoration: none;
+}
+
+.header__inline-menu details[open] > .header__menu-item,
+.header__inline-menu .header__menu-item:hover span,
+.header__inline-menu .header__active-menu-item {
+  text-decoration: none;
+}
+
+.header .mega-menu__link:not(.mega-menu__link--level-2):hover {
+  text-decoration: none;
+  color: rgb(var(--vr-accent));
+}
+
+/* ---------- Icon boxes and count bounce ---------- */
+.header__icons--boxed .header__icon {
+  transition: background-color 0.25s ease;
+}
+
+.header__icons--boxed .header__icon:hover {
+  background-color: rgb(230, 230, 230);
+}
+
+@keyframes vr-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  65% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.vr-bump {
+  animation: vr-bump 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-bump {
+    animation: none;
+  }
+
+  .section-header .header,
+  .section-header .header__heading-logo {
+    transition: none;
+  }
+}
