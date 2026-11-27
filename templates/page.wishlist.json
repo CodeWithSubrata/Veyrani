@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-wishlist",
+      "settings": {
+        "show_breadcrumb": true,
+        "heading": "Wishlist",
+        "item_singular": "saree",
+        "item_plural": "sarees",
+        "note": "Saved on this phone or computer.",
+        "add_all_label": "Add all to cart",
+        "show_whatsapp": true,
+        "whatsapp_label": "Share on WhatsApp",
+        "share_title": "",
+        "empty_heading": "Your wishlist is empty",
+        "empty_text": "Tap the heart on any saree to save it here. Come back when you are ready to buy.",
+        "button_label": "Shop sarees",
+        "button_link": "",
+        "recommend_collection": "sarees",
+        "recommend_count": 4,
+        "recommend_heading": "Sarees you might like",
+        "recommend_text": "Handpicked sarees, each with a blouse piece.",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

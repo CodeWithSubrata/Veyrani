@@ -45,6 +45,11 @@
 
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
     <div class="card-wrapper product-card-wrapper underline-links-hover">
+      {%- comment -%}
+        The heart sits outside .card__inner: that element has a transform, which would
+        trap the heart underneath the card's full-size product link.
+      {%- endcomment -%}
+      {%- render 'wishlist-button', product: card_product, class: 'wishlist-button--card' -%}
       <div
         class="
           card card--{{ settings.card_style }}

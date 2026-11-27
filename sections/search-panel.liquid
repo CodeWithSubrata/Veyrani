@@ -1,0 +1,257 @@
+{% comment %}
+  Search panel: opens from the header search bar / icon.
+  Shows quick searches, fabrics, colours and starter products; switches to live
+  results as the shopper types (assets/search-panel.js + sections/search-panel-results).
+{% endcomment %}
+<link rel="stylesheet" href="{{ 'component-search-panel.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'component-search-panel.css' | asset_url | stylesheet_tag }}</noscript>
+<script src="{{ 'search-panel.js' | asset_url }}" defer="defer"></script>
+
+<vr-search-panel class="color-{{ section.settings.color_scheme }}">
+  <dialog class="vr-sp gradient" aria-labelledby="SearchPanelTitle-{{ section.id }}">
+    <h2 class="visually-hidden" id="SearchPanelTitle-{{ section.id }}">{{ section.settings.placeholder | escape }}</h2>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="vr-sp__bar">
+      <label class="visually-hidden" for="SearchPanelInput-{{ section.id }}">{{ section.settings.placeholder | escape }}</label>
+      <span class="svg-wrapper vr-sp__bar-icon" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
+      <input
+        id="SearchPanelInput-{{ section.id }}"
+        class="vr-sp__input"
+        type="search"
+        name="q"
+        placeholder="{{ section.settings.placeholder | escape }}"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        data-sp-input
+      >
+      <input type="hidden" name="type" value="product">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="vr-sp__x" data-sp-close aria-label="{{ 'accessibility.close' | t }}">
+        <span class="svg-wrapper" aria-hidden="true">{{ 'icon-close.svg' | inline_asset_content }}</span>
+      </button>
+    </form>
+
+    <div class="vr-sp__body">
+      <div class="vr-sp__idle" data-sp-idle>
+        {%- liquid
+          assign term_blocks = section.blocks | where: 'type', 'term'
+          assign fabric_blocks = section.blocks | where: 'type', 'fabric'
+          assign colour_blocks = section.blocks | where: 'type', 'colour'
+        -%}
+
+        {%- if term_blocks.size > 0 -%}
+          <div class="vr-sp__group">
+            <div class="vr-sp__h">{{ section.settings.terms_heading | escape }}</div>
+            <ul class="vr-sp__chips" role="list">
+              {%- for block in term_blocks -%}
+                <li {{ block.shopify_attributes }}>
+                  <a
+                    class="vr-sp__chip vr-sp__chip--q"
+                    href="{{ routes.search_url }}?q={{ block.settings.label | url_encode }}&type=product&options%5Bprefix%5D=last"
+                  >
+                    <span class="svg-wrapper" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
+                    <span>{{ block.settings.label | escape }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if fabric_blocks.size > 0 -%}
+          <div class="vr-sp__group">
+            <div class="vr-sp__h">{{ section.settings.fabrics_heading | escape }}</div>
+            <ul class="vr-sp__chips" role="list">
+              {%- for block in fabric_blocks -%}
+                {%- liquid
+                  assign fabric = block.settings.collection
+                  assign fabric_label = block.settings.label | default: fabric.title
+                  assign fabric_image = fabric.featured_image | default: fabric.products.first.featured_media.preview_image
+                -%}
+                {%- if fabric != blank -%}
+                  <li {{ block.shopify_attributes }}>
+                    <a class="vr-sp__chip vr-sp__chip--img" href="{{ fabric.url }}">
+                      <span class="vr-sp__thumb" aria-hidden="true">
+                        {%- if fabric_image -%}
+                          {{ fabric_image | image_url: width: 96, height: 96, crop: 'center' | image_tag: loading: 'lazy', alt: '', width: 30, height: 30 }}
+                        {%- endif -%}
+                      </span>
+                      <span>{{ fabric_label | escape }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if colour_blocks.size > 0 -%}
+          <div class="vr-sp__group">
+            <div class="vr-sp__h">{{ section.settings.colours_heading | escape }}</div>
+            <ul class="vr-sp__chips" role="list">
+              {%- for block in colour_blocks -%}
+                {%- liquid
+                  assign colour_url = block.settings.link
+                  if colour_url == blank
+                    assign colour_url = routes.search_url | append: '?q=' | append: block.settings.label | append: '&type=product&options%5Bprefix%5D=last'
+                  endif
+                -%}
+                <li {{ block.shopify_attributes }}>
+                  <a class="vr-sp__chip" href="{{ colour_url }}">
+                    <span class="vr-sp__dot" style="--dot: {{ block.settings.colour }};" aria-hidden="true"></span>
+                    <span>{{ block.settings.label | escape }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- liquid
+          assign start_collection = section.settings.start_collection
+          if start_collection == blank
+            assign start_collection = collections.all
+          endif
+        -%}
+        {%- if section.settings.products_to_show > 0 and start_collection.products.size > 0 -%}
+          <div class="vr-sp__group">
+            <div class="vr-sp__h">{{ section.settings.products_heading | escape }}</div>
+            <div class="vr-sp__grid">
+              {%- for product in start_collection.products limit: section.settings.products_to_show -%}
+                {% render 'search-panel-product', product: product %}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="vr-sp__results" data-sp-results hidden aria-live="polite"></div>
+    </div>
+  </dialog>
+</vr-search-panel>
+
+{% schema %}
+{
+  "name": "Search panel",
+  "tag": "div",
+  "class": "section-search-panel",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "max_blocks": 40,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Opens when shoppers click the search bar or icon in the header. Set Header > Search icon opens to \"Search panel\"."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Search box text",
+      "default": "Search sarees, fabric or colour"
+    },
+    {
+      "type": "text",
+      "id": "terms_heading",
+      "label": "Quick searches heading",
+      "default": "Try searching"
+    },
+    {
+      "type": "text",
+      "id": "fabrics_heading",
+      "label": "Fabrics heading",
+      "default": "Shop by fabric"
+    },
+    {
+      "type": "text",
+      "id": "colours_heading",
+      "label": "Colours heading",
+      "default": "Shop by colour"
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "Products heading",
+      "default": "Sarees to start with"
+    },
+    {
+      "type": "collection",
+      "id": "start_collection",
+      "label": "Products to start with",
+      "info": "Defaults to all products."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Number of products",
+      "min": 0,
+      "max": 8,
+      "step": 4,
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "term",
+      "name": "Quick search",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Search for",
+          "default": "Wedding"
+        }
+      ]
+    },
+    {
+      "type": "fabric",
+      "name": "Fabric",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Defaults to the collection name."
+        }
+      ]
+    },
+    {
+      "type": "colour",
+      "name": "Colour",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Colour name",
+          "default": "Black"
+        },
+        {
+          "type": "color",
+          "id": "colour",
+          "label": "Swatch",
+          "default": "#1C1A1B"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Defaults to a search for the colour name. Use a filtered collection link for exact results."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

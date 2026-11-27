@@ -1,0 +1,32 @@
+{% doc %}
+  Compact product tile used inside the search panel (start grid and live results).
+
+  @param {object} product - The product to show.
+
+  @example
+  {% render 'search-panel-product', product: product %}
+{% enddoc %}
+<a class="vr-sp__p" href="{{ product.url }}">
+  <span class="vr-sp__p-im">
+    {%- if product.featured_media -%}
+      {{
+        product.featured_media
+        | image_url: width: 400
+        | image_tag:
+          loading: 'lazy',
+          sizes: '(max-width: 749px) 45vw, 240px',
+          widths: '200, 300, 400',
+          alt: product.featured_media.alt
+      }}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </span>
+  <span class="vr-sp__p-t">{{ product.title | escape }}</span>
+  <span class="vr-sp__p-pr">
+    {{- product.price | money -}}
+    {%- if product.compare_at_price > product.price -%}
+      <s>{{ product.compare_at_price | money }}</s>
+    {%- endif -%}
+  </span>
+</a>

@@ -5,8 +5,8 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "settings": {
-        "color_scheme": "scheme-1",
-        "show_line_separator": true,
+        "color_scheme": "scheme-4",
+        "show_line_separator": false,
         "show_social": false,
         "auto_rotate": false,
         "change_slides_speed": 5,
@@ -17,9 +17,9 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "Free domestic shipping on orders above INR 30,000. International shipping available.",
             "text_alignment": "center",
-            "color_scheme": "scheme-1",
+            "color_scheme": "scheme-4",
             "link": ""
           }
         }
@@ -35,20 +35,244 @@
         "menu_color_scheme": "scheme-1",
         "logo_position": "middle-left",
         "menu": "main-menu",
-        "menu_type_desktop": "dropdown",
-        "sticky_header_type": "on-scroll-up",
-        "show_line_separator": true,
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "always",
+        "show_line_separator": false,
         "enable_country_selector": true,
-        "enable_language_selector": true,
-        "mobile_logo_position": "center",
+        "enable_language_selector": false,
+        "mobile_logo_position": "left",
         "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 16,
+        "padding_bottom": 16,
+        "show_wishlist": true,
+        "wishlist_link": "",
+        "boxed_icons": true,
+        "search_opens": "panel",
+        "search_bar_text": "Search sarees, fabric or colour",
+        "show_tooltips": true,
+        "tooltip_search": "Search",
+        "tooltip_wishlist": "Wishlist",
+        "tooltip_account": "Account",
+        "tooltip_cart": "Cart"
+      }
+    },
+    "search-panel": {
+      "type": "search-panel",
+      "blocks": {
+        "term-1": {
+          "type": "term",
+          "settings": {
+            "label": "Wedding"
+          }
+        },
+        "term-2": {
+          "type": "term",
+          "settings": {
+            "label": "Party wear"
+          }
+        },
+        "term-3": {
+          "type": "term",
+          "settings": {
+            "label": "Zari"
+          }
+        },
+        "term-4": {
+          "type": "term",
+          "settings": {
+            "label": "Soft silk"
+          }
+        },
+        "fabric-5": {
+          "type": "fabric",
+          "settings": {
+            "collection": "sarees",
+            "label": "Banarasi Soft Silk Sarees"
+          }
+        },
+        "fabric-6": {
+          "type": "fabric",
+          "settings": {
+            "collection": "sarees",
+            "label": "Soft Lichi Silk Sarees"
+          }
+        },
+        "fabric-7": {
+          "type": "fabric",
+          "settings": {
+            "collection": "sarees",
+            "label": "Soft Cotton Sarees"
+          }
+        },
+        "colour-8": {
+          "type": "colour",
+          "settings": {
+            "label": "Black",
+            "colour": "#1C1A1B",
+            "link": ""
+          }
+        },
+        "colour-9": {
+          "type": "colour",
+          "settings": {
+            "label": "Blue",
+            "colour": "#2F4FA2",
+            "link": ""
+          }
+        },
+        "colour-10": {
+          "type": "colour",
+          "settings": {
+            "label": "Brown",
+            "colour": "#7A4A2B",
+            "link": ""
+          }
+        },
+        "colour-11": {
+          "type": "colour",
+          "settings": {
+            "label": "Cream",
+            "colour": "#F3E7CF",
+            "link": ""
+          }
+        },
+        "colour-12": {
+          "type": "colour",
+          "settings": {
+            "label": "Gold",
+            "colour": "#C9A24A",
+            "link": ""
+          }
+        },
+        "colour-13": {
+          "type": "colour",
+          "settings": {
+            "label": "Green",
+            "colour": "#2E7D4F",
+            "link": ""
+          }
+        },
+        "colour-14": {
+          "type": "colour",
+          "settings": {
+            "label": "Grey",
+            "colour": "#8C8C8C",
+            "link": ""
+          }
+        },
+        "colour-15": {
+          "type": "colour",
+          "settings": {
+            "label": "Ivory",
+            "colour": "#F7F1E3",
+            "link": ""
+          }
+        },
+        "colour-16": {
+          "type": "colour",
+          "settings": {
+            "label": "Maroon",
+            "colour": "#7B1E2B",
+            "link": ""
+          }
+        },
+        "colour-17": {
+          "type": "colour",
+          "settings": {
+            "label": "Mustard",
+            "colour": "#D4A72C",
+            "link": ""
+          }
+        },
+        "colour-18": {
+          "type": "colour",
+          "settings": {
+            "label": "Pink",
+            "colour": "#E77FA8",
+            "link": ""
+          }
+        },
+        "colour-19": {
+          "type": "colour",
+          "settings": {
+            "label": "Purple",
+            "colour": "#6B3F8F",
+            "link": ""
+          }
+        },
+        "colour-20": {
+          "type": "colour",
+          "settings": {
+            "label": "Red",
+            "colour": "#B3202A",
+            "link": ""
+          }
+        },
+        "colour-21": {
+          "type": "colour",
+          "settings": {
+            "label": "Silver",
+            "colour": "#C0C0C0",
+            "link": ""
+          }
+        },
+        "colour-22": {
+          "type": "colour",
+          "settings": {
+            "label": "Teal",
+            "colour": "#1F7A7A",
+            "link": ""
+          }
+        },
+        "colour-23": {
+          "type": "colour",
+          "settings": {
+            "label": "Yellow",
+            "colour": "#E8C53A",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "term-1",
+        "term-2",
+        "term-3",
+        "term-4",
+        "fabric-5",
+        "fabric-6",
+        "fabric-7",
+        "colour-8",
+        "colour-9",
+        "colour-10",
+        "colour-11",
+        "colour-12",
+        "colour-13",
+        "colour-14",
+        "colour-15",
+        "colour-16",
+        "colour-17",
+        "colour-18",
+        "colour-19",
+        "colour-20",
+        "colour-21",
+        "colour-22",
+        "colour-23"
+      ],
+      "settings": {
+        "placeholder": "Search sarees, fabric or colour",
+        "terms_heading": "Try searching",
+        "fabrics_heading": "Shop by fabric",
+        "colours_heading": "Shop by colour",
+        "products_heading": "Sarees to start with",
+        "start_collection": "",
+        "products_to_show": 4,
+        "color_scheme": "scheme-1"
       }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "search-panel"
   ]
 }

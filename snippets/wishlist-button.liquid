@@ -1,0 +1,27 @@
+{% doc %}
+  Heart button that adds or removes a product from the wishlist (saved in the browser).
+
+  @param {object} product - The product to save.
+  @param {string} [class] - Extra classes, e.g. 'wishlist-button--card' or 'wishlist-button--product'.
+  @param {boolean} [show_label] - Show a text label next to the heart. Defaults to false.
+
+  @example
+  {% render 'wishlist-button', product: card_product, class: 'wishlist-button--card' %}
+{% enddoc %}
+{%- if settings.enable_wishlist and product != blank -%}
+  <button
+    type="button"
+    class="wishlist-button {{ class }}"
+    data-wishlist-handle="{{ product.handle }}"
+    data-label-add="Add {{ product.title | escape }} to wishlist"
+    data-label-remove="Remove {{ product.title | escape }} from wishlist"
+    aria-label="Add {{ product.title | escape }} to wishlist"
+    aria-pressed="false"
+  >
+    <span class="svg-wrapper" aria-hidden="true">{{ 'icon-wishlist.svg' | inline_asset_content }}</span>
+    {%- if show_label -%}
+      <span class="wishlist-button__label wishlist-button__label--add">{{ settings.wl_text_add | default: 'Add to wishlist' | escape }}</span>
+      <span class="wishlist-button__label wishlist-button__label--remove">{{ settings.wl_text_saved | default: 'Saved to wishlist' | escape }}</span>
+    {%- endif -%}
+  </button>
+{%- endif -%}

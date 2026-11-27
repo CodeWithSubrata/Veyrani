@@ -1,0 +1,311 @@
+/* Veyrani search panel (sections/search-panel.liquid) */
+
+html.vr-sp-open {
+  overflow: hidden;
+}
+
+.vr-sp {
+  width: min(104rem, calc(100vw - 1.6rem));
+  max-height: calc(100dvh - 4.8rem);
+  margin: 3.6rem auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0.8rem;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  box-shadow: 0 0.2rem 0.6rem -0.2rem rgba(0, 0, 0, 0.08), 0 1.8rem 4rem -2.4rem rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.vr-sp[open] {
+  display: flex;
+  animation: vr-sp-in var(--duration-default, 0.2s) ease;
+}
+
+.vr-sp::backdrop {
+  background: rgba(20, 10, 14, 0.5);
+}
+
+@keyframes vr-sp-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-sp[open] {
+    animation: none;
+  }
+}
+
+/* Search bar */
+.vr-sp__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.6rem 1.6rem 0;
+  padding: 0 0.4rem 0 1.4rem;
+  min-height: 5rem;
+  border: 0.1rem solid rgb(var(--color-foreground));
+  border-radius: 0.6rem;
+}
+
+.vr-sp__bar-icon {
+  display: inline-flex;
+  width: 1.8rem;
+  height: 1.8rem;
+  flex-shrink: 0;
+}
+
+.vr-sp__bar-icon .icon,
+.vr-sp__x .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.vr-sp__input {
+  flex: 1;
+  min-width: 0;
+  height: 4.2rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.6rem;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.vr-sp__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.vr-sp__input::placeholder {
+  color: rgba(var(--color-foreground), 0.5);
+}
+
+.vr-sp__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vr-sp__x .svg-wrapper {
+  display: inline-flex;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+vr-search-panel[loading] .vr-sp__bar::after {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: -0.1rem;
+  height: 0.2rem;
+  background: linear-gradient(90deg, transparent, rgb(var(--color-foreground)), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: vr-sp-load 0.9s linear infinite;
+}
+
+@keyframes vr-sp-load {
+  from {
+    background-position: -50% 0;
+  }
+  to {
+    background-position: 150% 0;
+  }
+}
+
+/* Body */
+.vr-sp__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.4rem 1.6rem 2rem;
+}
+
+.vr-sp__group {
+  margin-top: 1.8rem;
+}
+
+.vr-sp__h {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  color: rgb(var(--color-foreground));
+}
+
+.vr-sp__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vr-sp__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3.6rem;
+  padding: 0 1.2rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.2);
+  border-radius: 0.6rem;
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: border-color var(--duration-short) ease;
+}
+
+.vr-sp__chip:hover,
+.vr-sp__chip:focus-visible {
+  border-color: rgb(var(--color-foreground));
+}
+
+.vr-sp__chip .svg-wrapper {
+  display: inline-flex;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.vr-sp__chip .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.vr-sp__chip mark {
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.vr-sp__chip--img {
+  padding: 0.3rem 1.2rem 0.3rem 0.3rem;
+}
+
+.vr-sp__thumb {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+.vr-sp__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vr-sp__dot {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: inset 0 0 0 0.1rem rgba(0, 0, 0, 0.12);
+}
+
+/* Product tiles */
+.vr-sp__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 1.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .vr-sp__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.vr-sp__p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.vr-sp__p-im {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  background-color: rgba(var(--color-foreground), 0.05);
+}
+
+.vr-sp__p-im img,
+.vr-sp__p-im svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.vr-sp__p:hover .vr-sp__p-im img {
+  transform: scale(1.03);
+}
+
+.vr-sp__p-t {
+  font-size: 1.4rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vr-sp__p-pr {
+  font-size: 1.4rem;
+}
+
+.vr-sp__p-pr s {
+  margin-left: 0.6rem;
+  color: rgba(var(--color-foreground), 0.55);
+  font-size: 1.2rem;
+}
+
+.vr-sp__empty {
+  margin: 2rem 0 0;
+  font-size: 1.4rem;
+}
+
+.vr-sp__all {
+  width: 100%;
+  margin-top: 2rem;
+  font-size: 1.4rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Phones: panel fills the screen width */
+@media screen and (max-width: 749px) {
+  .vr-sp {
+    width: calc(100vw - 1.6rem);
+    max-height: calc(100dvh - 1.6rem);
+    margin-top: 0.8rem;
+  }
+
+  .vr-sp__bar {
+    margin: 1.2rem 1.2rem 0;
+  }
+
+  .vr-sp__body {
+    padding: 0.4rem 1.2rem 1.6rem;
+  }
+}
