@@ -1,7 +1,14 @@
 /* Veyrani refinements for Dawn's cart drawer + free-shipping bar */
 
+/* Background: fades in and out instead of switching on instantly */
 .drawer {
+  background-color: rgba(20, 10, 14, 0);
+  transition: background-color 0.4s ease, visibility 0s linear 0.35s;
+}
+
+.drawer.active {
   background-color: rgba(20, 10, 14, 0.45);
+  transition: background-color 0.4s ease, visibility 0s;
 }
 
 .drawer__inner {
@@ -9,7 +16,15 @@
   padding: 0 2.4rem;
   border: 0;
   box-shadow: -1.2rem 0 4rem rgba(0, 0, 0, 0.12);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  /* Closing: quick and soft */
+  transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1), opacity 0.3s ease;
+}
+
+/* Opening: same feel as the phone menu */
+.drawer.active .drawer__inner {
+  opacity: 1;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
 @media screen and (max-width: 749px) {
@@ -131,4 +146,52 @@
 .vr-ship.is-unlocked .vr-ship__text::before {
   content: '✓ ';
   color: var(--vr-ship-color, #c6a472);
+}
+
+/* Contents fade up one after another when the cart opens */
+.drawer .drawer__header,
+.drawer .vr-ship,
+.drawer .cart-item,
+.drawer .drawer__footer {
+  opacity: 0;
+  transform: translateY(0.8rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.drawer.active .drawer__header,
+.drawer.active .vr-ship,
+.drawer.active .cart-item,
+.drawer.active .drawer__footer {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer.active .drawer__header { transition-delay: 0.08s; }
+.drawer.active .vr-ship { transition-delay: 0.12s; }
+.drawer.active .cart-item:nth-child(1) { transition-delay: 0.16s; }
+.drawer.active .cart-item:nth-child(2) { transition-delay: 0.2s; }
+.drawer.active .cart-item:nth-child(3) { transition-delay: 0.24s; }
+.drawer.active .cart-item:nth-child(n + 4) { transition-delay: 0.28s; }
+.drawer.active .drawer__footer { transition-delay: 0.24s; }
+
+/* Devices set to reduce motion: soft fade, no sliding (same as the phone menu) */
+@media (prefers-reduced-motion: reduce) {
+  .drawer__inner,
+  .drawer.active .drawer__inner {
+    transform: none;
+  }
+
+  .drawer.active .drawer__inner {
+    transition: opacity 0.45s cubic-bezier(0.33, 0, 0.2, 1);
+  }
+
+  .drawer .drawer__header,
+  .drawer .vr-ship,
+  .drawer .cart-item,
+  .drawer .drawer__footer {
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+  }
 }
