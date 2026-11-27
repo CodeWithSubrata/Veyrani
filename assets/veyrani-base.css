@@ -896,8 +896,7 @@ h1,
   text-decoration: none;
 }
 
-.vr-drawer-links__item .svg-wrapper,
-.vr-drawer-links__item > .icon {
+.vr-drawer-links__item .svg-wrapper {
   display: inline-flex;
   width: 2rem;
   height: 2rem;
@@ -941,4 +940,8 @@ h1,
   body:has(.vr-bnav) .menu-drawer__inner-container {
     padding-bottom: calc(7rem + env(safe-area-inset-bottom));
   }
+}
+
+.vr-drawer-links__item .svg-wrapper {
+  flex-shrink: 0;
 }
