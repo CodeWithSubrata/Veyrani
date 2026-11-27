@@ -15,7 +15,7 @@
   %}
 {% enddoc %}
 
-<header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
+<header-drawer{% if section.settings.drawer_always_animate %} class="vr-force-motion"{% endif %} data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
   <details id="Details-menu-drawer-container" class="menu-drawer-container">
     <summary
       class="header__icon header__icon--menu header__icon--summary link focus-inset"
@@ -26,7 +26,7 @@
         {{- 'icon-close.svg' | inline_asset_content -}}
       </span>
     </summary>
-    <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
+    <div id="menu-drawer" class="gradient menu-drawer{% unless section.settings.drawer_always_animate %} motion-reduce{% endunless %} color-{{ section.settings.menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
@@ -49,7 +49,7 @@
                       </summary>
                       <div
                         id="link-{{ link.handle | escape }}"
-                        class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                        class="menu-drawer__submenu has-submenu gradient{% unless section.settings.drawer_always_animate %} motion-reduce{% endunless %}"
                         tabindex="-1"
                       >
                         <div class="menu-drawer__inner-submenu">
@@ -89,7 +89,7 @@
                                     </summary>
                                     <div
                                       id="childlink-{{ childlink.handle | escape }}"
-                                      class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                                      class="menu-drawer__submenu has-submenu gradient{% unless section.settings.drawer_always_animate %} motion-reduce{% endunless %}"
                                     >
                                       <button
                                         class="menu-drawer__close-button link link--text focus-inset"

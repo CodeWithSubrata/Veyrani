@@ -958,6 +958,8 @@ h1,
   transition: transform 0.3s var(--vr-ease-in), opacity 0.3s ease, visibility 0.3s;
 }
 
+/* Start from transparent so the menu can fade in (also when it only fades) */
+.js header-drawer .menu-drawer,
 .js header-drawer details[open] > .menu-drawer {
   opacity: 0;
 }
@@ -1012,15 +1014,28 @@ header-drawer > details[open] > summary::before {
   transition: none;
 }
 
+/* Shoppers whose device asks for less motion: no sliding, but a soft fade
+   instead of an instant jump. Skipped when "Always slide the phone menu" is on. */
 @media (prefers-reduced-motion: reduce) {
-  .js header-drawer details[open] > .menu-drawer,
-  .js header-drawer details[open] .menu-drawer__submenu,
-  .js header-drawer details[open].menu-opening > .menu-drawer,
-  .js header-drawer details[open].menu-opening > .menu-drawer__submenu,
-  .js header-drawer .menu-drawer__menu > li,
-  .js header-drawer .vr-drawer-tiles,
-  .js header-drawer .vr-drawer-links,
-  .js header-drawer .menu-drawer__utility-links {
+  .js header-drawer:not(.vr-force-motion) details[open] > .menu-drawer,
+  .js header-drawer:not(.vr-force-motion) details[open] .menu-drawer__submenu {
+    transition: opacity 0.3s ease, visibility 0.3s !important;
+  }
+
+  .js header-drawer:not(.vr-force-motion) details[open].menu-opening > .menu-drawer,
+  .js header-drawer:not(.vr-force-motion) details[open].menu-opening > .menu-drawer__submenu {
+    transition: opacity 0.45s cubic-bezier(0.33, 0, 0.2, 1), visibility 0s !important;
+  }
+
+  .js header-drawer:not(.vr-force-motion) details[open] > .menu-drawer,
+  .js header-drawer:not(.vr-force-motion) details[open].menu-opening > .menu-drawer__submenu {
+    transform: translateX(0);
+  }
+
+  .js header-drawer:not(.vr-force-motion) .menu-drawer__menu > li,
+  .js header-drawer:not(.vr-force-motion) .vr-drawer-tiles,
+  .js header-drawer:not(.vr-force-motion) .vr-drawer-links,
+  .js header-drawer:not(.vr-force-motion) .menu-drawer__utility-links {
     transition: none !important;
     opacity: 1;
     transform: none;
