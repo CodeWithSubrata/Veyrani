@@ -945,3 +945,84 @@ h1,
 .vr-drawer-links__item .svg-wrapper {
   flex-shrink: 0;
 }
+
+/* ---------- Phone menu: smooth open / close ---------- */
+:root {
+  --vr-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --vr-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Closing: quick and soft (Dawn keeps the menu mounted for 400ms while closing) */
+.js header-drawer details[open] > .menu-drawer,
+.js header-drawer details[open] .menu-drawer__submenu {
+  transition: transform 0.3s var(--vr-ease-in), opacity 0.3s ease, visibility 0.3s;
+}
+
+.js header-drawer details[open] > .menu-drawer {
+  opacity: 0;
+}
+
+/* Opening: longer, eased slide with a fade */
+.js header-drawer details[open].menu-opening > .menu-drawer,
+.js header-drawer details[open].menu-opening > .menu-drawer__submenu {
+  opacity: 1;
+  transition: transform 0.45s var(--vr-ease-out), opacity 0.35s ease, visibility 0s;
+}
+
+/* Dim the page behind more gently */
+.js header-drawer menu-drawer > details[open] > summary::before,
+header-drawer > details[open] > summary::before {
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* Menu content fades up, one item after another */
+.js header-drawer .menu-drawer__menu > li,
+.js header-drawer .vr-drawer-tiles,
+.js header-drawer .vr-drawer-links,
+.js header-drawer .menu-drawer__utility-links {
+  opacity: 0;
+  transform: translateY(0.8rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.js header-drawer details.menu-opening > .menu-drawer .menu-drawer__menu > li,
+.js header-drawer details.menu-opening > .menu-drawer .vr-drawer-tiles,
+.js header-drawer details.menu-opening > .menu-drawer .vr-drawer-links,
+.js header-drawer details.menu-opening > .menu-drawer .menu-drawer__utility-links {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease, transform 0.5s var(--vr-ease-out);
+}
+
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(1) { transition-delay: 0.1s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(2) { transition-delay: 0.14s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(3) { transition-delay: 0.18s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(4) { transition-delay: 0.22s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(5) { transition-delay: 0.26s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(6) { transition-delay: 0.3s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(n + 7) { transition-delay: 0.34s; }
+.js header-drawer details.menu-opening > .menu-drawer .vr-drawer-tiles { transition-delay: 0.3s; }
+.js header-drawer details.menu-opening > .menu-drawer .vr-drawer-links { transition-delay: 0.36s; }
+.js header-drawer details.menu-opening > .menu-drawer .menu-drawer__utility-links { transition-delay: 0.4s; }
+
+/* Sub-menu items: visible as soon as the sub-menu slides in */
+.js header-drawer .menu-drawer__submenu .menu-drawer__menu > li {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js header-drawer details[open] > .menu-drawer,
+  .js header-drawer details[open] .menu-drawer__submenu,
+  .js header-drawer details[open].menu-opening > .menu-drawer,
+  .js header-drawer details[open].menu-opening > .menu-drawer__submenu,
+  .js header-drawer .menu-drawer__menu > li,
+  .js header-drawer .vr-drawer-tiles,
+  .js header-drawer .vr-drawer-links,
+  .js header-drawer .menu-drawer__utility-links {
+    transition: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
