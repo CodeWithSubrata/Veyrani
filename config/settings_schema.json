@@ -1547,6 +1547,36 @@
         "label": "t:settings_schema.cart.settings.cart_type.label"
       },
       {
+        "type": "header",
+        "content": "Free shipping bar"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping from",
+        "info": "Order total in your store currency (e.g. 30000). Set 0 to hide the bar. Shown in the cart drawer.",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_text",
+        "label": "Message",
+        "info": "[amount] is replaced by how much more the shopper needs to spend.",
+        "default": "You are [amount] away from free shipping"
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_done",
+        "label": "Message when reached",
+        "default": "You have unlocked free shipping"
+      },
+      {
+        "type": "color",
+        "id": "free_shipping_color",
+        "label": "Bar colour",
+        "default": "#C6A472"
+      },
+      {
         "type": "checkbox",
         "id": "show_vendor",
         "label": "t:settings_schema.cart.settings.show_vendor.label",

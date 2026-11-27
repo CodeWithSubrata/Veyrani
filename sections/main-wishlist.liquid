@@ -212,12 +212,19 @@
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               body: JSON.stringify({
                 items: ids.map((id) => ({ id, quantity: 1 })),
-                sections: 'cart-icon-bubble',
+                sections: document.querySelector('cart-drawer') ? 'cart-drawer,cart-icon-bubble' : 'cart-icon-bubble',
                 sections_url: window.location.pathname,
               }),
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.description || data.message || 'Could not add to cart');
+            // Slide-out cart: show it with the new items, like Add to cart on product pages.
+            const drawer = document.querySelector('cart-drawer');
+            if (drawer && data.sections && data.sections['cart-drawer'] && typeof drawer.renderContents === 'function') {
+              drawer.classList.remove('is-empty');
+              drawer.renderContents(data);
+              return;
+            }
             const bubble = document.getElementById('cart-icon-bubble');
             if (bubble && data.sections && data.sections['cart-icon-bubble']) {
               const section = new DOMParser()
@@ -225,12 +232,14 @@
                 .querySelector('.shopify-section');
               if (section) bubble.innerHTML = section.innerHTML;
             }
-            window.VRWishlist && const t = window.VRText || {};
-            window.VRWishlist.toast(
-              ids.length > 1
-                ? (t.addedMany || '[count] items added to cart').replace('[count]', ids.length)
-                : t.added || 'Added to cart'
-            );
+            const t = window.VRText || {};
+            if (window.VRWishlist) {
+              window.VRWishlist.toast(
+                ids.length > 1
+                  ? (t.addedMany || '[count] items added to cart').replace('[count]', ids.length)
+                  : t.added || 'Added to cart'
+              );
+            }
           } catch (error) {
             window.VRWishlist && window.VRWishlist.toast(error.message);
           } finally {

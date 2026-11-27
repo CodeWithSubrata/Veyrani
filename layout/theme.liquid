@@ -330,6 +330,10 @@
       {{ 'component-totals.css' | asset_url | stylesheet_tag }}
       {{ 'component-price.css' | asset_url | stylesheet_tag }}
       {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+      {{ 'component-vr-cart-drawer.css' | asset_url | stylesheet_tag }}
+      <style>
+        :root { --vr-ship-color: {{ settings.free_shipping_color | default: '#C6A472' }}; }
+      </style>
     {%- endif -%}
 
     {%- unless settings.use_brand_font or settings.type_body_font.system? -%}
