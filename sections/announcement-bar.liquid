@@ -50,6 +50,90 @@
           {%- endif -%}
         {%- endif -%}
       </div>
+    {%- elsif section.blocks.size > 1 and section.settings.transition == 'fade' -%}
+      <vr-announcements
+        class="announcement-bar vr-ann"
+        role="region"
+        aria-roledescription="{{ 'sections.announcements.carousel' | t }}"
+        aria-label="{{ 'sections.announcements.announcement_bar' | t }}"
+        data-autoplay="{{ section.settings.auto_rotate }}"
+        data-speed="{{ section.settings.change_slides_speed }}"
+      >
+        <button type="button" class="vr-ann__btn vr-ann__btn--prev" data-ann-prev aria-label="{{ 'sections.announcements.previous_announcement' | t }}">
+          <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+        </button>
+        <div class="vr-ann__track" aria-live="polite" aria-atomic="true">
+          {%- for block in section.blocks -%}
+            <div
+              class="vr-ann__slide{% if forloop.first %} is-active{% endif %}"
+              role="group"
+              aria-roledescription="{{ 'sections.announcements.announcement' | t }}"
+              aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+              {% unless forloop.first %}aria-hidden="true"{% endunless %}
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" class="announcement-bar__link link link--text focus-inset"{% unless forloop.first %} tabindex="-1"{% endunless %}>
+              {%- endif -%}
+              <p class="announcement-bar__message h5"><span>{{ block.settings.text | escape }}</span></p>
+              {%- if block.settings.link != blank -%}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="vr-ann__btn vr-ann__btn--next" data-ann-next aria-label="{{ 'sections.announcements.next_announcement' | t }}">
+          <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+        </button>
+      </vr-announcements>
+      <script>
+        if (!customElements.get('vr-announcements')) {
+          customElements.define(
+            'vr-announcements',
+            class extends HTMLElement {
+              connectedCallback() {
+                this.slides = [...this.querySelectorAll('.vr-ann__slide')];
+                this.index = 0;
+                this.paused = false;
+                this.querySelector('[data-ann-prev]').addEventListener('click', () => this.go(this.index - 1, true));
+                this.querySelector('[data-ann-next]').addEventListener('click', () => this.go(this.index + 1, true));
+                // Pause while the shopper is reading or using the keyboard here.
+                this.addEventListener('mouseenter', () => (this.paused = true));
+                this.addEventListener('mouseleave', () => (this.paused = false));
+                this.addEventListener('focusin', () => (this.paused = true));
+                this.addEventListener('focusout', () => (this.paused = false));
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (this.dataset.autoplay === 'true' && !reduced && this.slides.length > 1) {
+                  const ms = Math.max(3, Number(this.dataset.speed) || 5) * 1000;
+                  this.timer = setInterval(() => {
+                    if (!this.paused && !document.hidden) this.go(this.index + 1);
+                  }, ms);
+                }
+                // Theme editor: show the message being edited.
+                document.addEventListener('shopify:block:select', (e) => {
+                  const i = this.slides.findIndex((s) => s === e.target || s.contains(e.target));
+                  if (i > -1) this.go(i, true);
+                });
+              }
+              disconnectedCallback() {
+                clearInterval(this.timer);
+              }
+              go(i, byUser) {
+                const n = this.slides.length;
+                this.index = (i + n) % n;
+                this.slides.forEach((slide, k) => {
+                  const on = k === this.index;
+                  slide.classList.toggle('is-active', on);
+                  slide.toggleAttribute('aria-hidden', !on);
+                  const a = slide.querySelector('a');
+                  if (a) a.tabIndex = on ? 0 : -1;
+                });
+                if (byUser) this.paused = true;
+              }
+            }
+          );
+        }
+      </script>
     {%- elsif section.blocks.size > 1 -%}
       <slideshow-component
         class="announcement-bar"
@@ -171,6 +255,16 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "select",
+      "id": "transition",
+      "label": "Message change effect",
+      "default": "fade",
+      "options": [
+        { "value": "fade", "label": "Fade" },
+        { "value": "slide", "label": "Slide" }
+      ]
+    },
     {
       "type": "checkbox",
       "id": "auto_rotate",
