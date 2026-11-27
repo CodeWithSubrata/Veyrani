@@ -83,7 +83,8 @@
         "menu_tiles_max": 3,
         "menu_tile_caption": "Shop now",
         "menu_view_all": "View all",
-        "menu_open_hover": true
+        "menu_open_hover": true,
+        "shrink_on_scroll": true
       },
       "blocks": {
         "menu-promo-1": {

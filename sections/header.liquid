@@ -423,6 +423,74 @@
   </script>
 {%- endif -%}
 
+<script>
+  (() => {
+    const section = document.querySelector('.section-header');
+    const wrap = section && section.querySelector('.header-wrapper');
+    if (!section || !wrap) return;
+
+    {%- if section.settings.shrink_on_scroll and section.settings.sticky_header_type == 'always' %}
+      // Shrink the sticky header after a little scrolling. A bottom margin makes up
+      // the difference in height, so the page underneath never jumps.
+      let fullHeight = wrap.offsetHeight;
+      let scrolled = false;
+      let ticking = false;
+      const sync = () => {
+        if (scrolled) {
+          section.style.marginBottom = Math.max(0, fullHeight - wrap.offsetHeight) + 'px';
+        } else {
+          fullHeight = wrap.offsetHeight;
+          section.style.marginBottom = '';
+        }
+      };
+      const update = () => {
+        ticking = false;
+        const next = window.scrollY > 80;
+        if (next !== scrolled) {
+          scrolled = next;
+          section.classList.toggle('vr-scrolled', scrolled);
+        }
+        sync();
+      };
+      if (window.ResizeObserver) new ResizeObserver(sync).observe(wrap);
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        },
+        { passive: true }
+      );
+      update();
+    {%- endif %}
+
+    // Small bounce on the cart / wishlist count when it goes up.
+    const bump = (el) => {
+      if (!el) return;
+      el.classList.remove('vr-bump');
+      void el.offsetWidth;
+      el.classList.add('vr-bump');
+    };
+    const cart = document.getElementById('cart-icon-bubble');
+    if (cart && window.MutationObserver) {
+      const count = () => parseInt((cart.querySelector('.cart-count-bubble span') || {}).textContent, 10) || 0;
+      let last = count();
+      new MutationObserver(() => {
+        const now = count();
+        if (now > last) bump(cart.querySelector('.cart-count-bubble'));
+        last = now;
+      }).observe(cart, { childList: true, subtree: true });
+    }
+    document.addEventListener('wishlist:change', (e) => {
+      const badge = document.querySelector('.header__icons [data-wishlist-count]');
+      if (badge && e.detail && e.detail.items.length > Number(badge.dataset.last || 0)) bump(badge);
+      if (badge && e.detail) badge.dataset.last = e.detail.items.length;
+    });
+  })();
+</script>
+
 {%- if vr_transparent -%}
   {{ 'header-transparent.css' | asset_url | stylesheet_tag }}
   <script>
@@ -432,7 +500,7 @@
       const root = document.documentElement;
       root.classList.add('vr-transparent-header');
       // The first homepage section slides up under the header by exactly its height.
-      const setHeight = () => root.style.setProperty('--vr-header-h', wrap.offsetHeight + 'px');
+      const setHeight = () => !wrap.closest('.vr-scrolled') && root.style.setProperty('--vr-header-h', wrap.offsetHeight + 'px');
       setHeight();
       if (window.ResizeObserver) new ResizeObserver(setHeight).observe(wrap);
       let ticking = false;
@@ -702,6 +770,13 @@
       ],
       "default": "dropdown",
       "label": "t:sections.header.settings.menu_type_desktop.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "shrink_on_scroll",
+      "label": "Shrink header when scrolling",
+      "info": "Works with the sticky header set to Always.",
+      "default": true
     },
     {
       "type": "checkbox",
