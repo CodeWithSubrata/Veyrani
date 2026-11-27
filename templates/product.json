@@ -41,6 +41,10 @@
           "settings": {
             "share_label": "Share"
           }
+        },
+        "wishlist": {
+          "type": "wishlist",
+          "settings": {}
         }
       },
       "block_order": [
@@ -50,6 +54,7 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "wishlist",
         "description",
         "share"
       ],

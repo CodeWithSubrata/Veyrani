@@ -2,15 +2,46 @@
   Renders the search modal used by the header section.
 
   @param {string} input_id - A unique ID for the search input and its associated label.
+  @param {boolean} [as_link] - Render a plain link to the search page instead of the pop-up. Defaults to false.
+  @param {boolean} [as_panel] - Render a search bar button that opens the search panel section. Defaults to false.
+  @param {string} [bar_text] - Text shown in the search bar button (desktop).
+  @param {string} [tooltip] - Label shown on hover (desktop).
 
   @example
   {% render 'header-search', input_id: 'Search-In-Modal' %}
 {% enddoc %}
 
+{%- if as_panel -%}
+  <button
+    type="button"
+    class="header__icon header__icon--search header__search vr-search-trigger link focus-inset"
+    data-search-panel-open
+    {% if tooltip != blank %}data-tooltip="{{ tooltip | escape }}"{% endif %}
+    aria-haspopup="dialog"
+    aria-label="{{ bar_text | default: 'Search' | escape }}"
+  >
+    <span class="svg-wrapper">
+      {{- 'icon-search.svg' | inline_asset_content -}}
+    </span>
+    <span class="vr-search-trigger__text" aria-hidden="true">{{ bar_text | default: 'Search' | escape }}</span>
+  </button>
+{%- elsif as_link -%}
+  <a
+    href="{{ routes.search_url }}"
+    class="header__icon header__icon--search header__search link focus-inset"
+    {% if tooltip != blank %}data-tooltip="{{ tooltip | escape }}"{% endif %}
+    aria-label="{{ 'general.search.search' | t }}"
+  >
+    <span class="svg-wrapper">
+      {{- 'icon-search.svg' | inline_asset_content -}}
+    </span>
+  </a>
+{%- else -%}
 <details-modal class="header__search">
   <details>
     <summary
       class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle"
+      {% if tooltip != blank %}data-tooltip="{{ tooltip | escape }}"{% endif %}
       aria-haspopup="dialog"
       aria-label="{{ 'general.search.search' | t }}"
     >
@@ -105,3 +136,4 @@
     </div>
   </details>
 </details-modal>
+{%- endif -%}

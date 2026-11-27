@@ -1,0 +1,241 @@
+/* Veyrani search page — banner, search box, presets and results toolbar */
+
+.template-search__header {
+  text-align: center;
+}
+
+.vr-search__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.6rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 2rem;
+  background-color: rgba(var(--color-foreground), 0.5);
+  color: rgb(var(--color-background));
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.vr-search__heading {
+  max-width: 14em;
+  margin: 0 auto 2.8rem;
+  font-size: calc(var(--font-heading-scale) * 3rem);
+  line-height: 1.2;
+}
+
+@media screen and (min-width: 750px) {
+  .vr-search__heading {
+    font-size: calc(var(--font-heading-scale) * 4.4rem);
+  }
+}
+
+.template-search__search.vr-search {
+  max-width: 55rem;
+  margin: 0 auto 3.6rem;
+}
+
+.vr-search .search {
+  margin-top: 0;
+}
+
+/* Search box */
+.vr-search .field {
+  height: 4.8rem;
+  align-items: stretch;
+}
+
+.vr-search .field::before,
+.vr-search .field::after {
+  box-shadow: 0 0 0 0.1rem rgba(var(--color-foreground), 0.15);
+  border-radius: 0;
+}
+
+.vr-search .field:hover.field::after,
+.vr-search .field:focus-within::after {
+  box-shadow: 0 0 0 0.1rem rgba(var(--color-foreground), 0.45);
+}
+
+.vr-search .search__input.field__input {
+  height: 4.8rem;
+  padding: 0 1.2rem 0 4.4rem;
+  font-size: 1.4rem;
+}
+
+.vr-search .search__input.field__input::placeholder {
+  opacity: 1;
+  color: rgba(var(--color-foreground), 0.45);
+}
+
+.vr-search .search__button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4.4rem;
+  height: 4.8rem;
+  right: auto;
+}
+
+.vr-search .search__button .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.vr-search .reset__button {
+  right: 0;
+}
+
+.vr-search .field:has(.vr-search__upload) .reset__button {
+  right: 11rem;
+}
+
+.vr-search__upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+  margin: 0.4rem;
+  padding: 0 1.6rem;
+  border: 0;
+  background-color: #c6a472;
+  color: #fff;
+  font: inherit;
+  font-size: 1.3rem;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+.vr-search__upload .svg-wrapper {
+  display: inline-flex;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.vr-search__upload .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.vr-search__upload:hover {
+  background-color: #b8955f;
+}
+
+/* Big search button: grey until something is typed, like the reference */
+.vr-search__submit {
+  margin-top: 1.2rem;
+  min-height: 4.4rem;
+  font-size: 1.4rem;
+}
+
+.vr-search .search:has(.search__input:placeholder-shown) .vr-search__submit {
+  --color-button: 128, 128, 128;
+}
+
+/* Presets */
+.vr-search__presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+  font-size: 1.2rem;
+}
+
+.vr-search__presets-label {
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.vr-search__chip {
+  padding: 0.3rem 1.2rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.15);
+  border-radius: 2rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  transition: border-color var(--duration-short) ease;
+}
+
+.vr-search__chip:hover,
+.vr-search__chip.is-active {
+  border-color: rgb(var(--color-foreground));
+}
+
+.vr-search__help {
+  margin: 1.2rem 0 0;
+  font-size: 1.2rem;
+}
+
+.vr-search__help a {
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+/* Results toolbar: pill buttons for filters and sort */
+.template-search .mobile-facets__open,
+.template-search .facet-filters__field .select__select,
+.template-search .facets__summary {
+  border: 0.1rem solid rgba(var(--color-foreground), 0.2);
+  border-radius: 2rem;
+  padding: 0.6rem 1.6rem;
+  min-height: 0;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.template-search .mobile-facets__open-label {
+  font-size: 1.2rem;
+}
+
+.template-search .product-count__text {
+  font-size: 1.2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .template-search .product-grid.grid--6-col-desktop {
+    column-gap: 1.6rem;
+  }
+}
+
+/* Results header: count + search box with the button beside it */
+.vr-search__count {
+  margin: -1.6rem 0 2.4rem;
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.vr-search--inline .search {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.vr-search--inline .search > .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.vr-search--inline .vr-search__submit {
+  width: auto;
+  margin-top: 0;
+  flex-shrink: 0;
+  min-height: 4.8rem;
+  padding: 0 2.2rem;
+  border-radius: 0.4rem;
+}
+
+.vr-search--inline .field::before,
+.vr-search--inline .field::after {
+  border-radius: 0.4rem;
+}
+
+.vr-search--inline .search:has(.search__input:placeholder-shown) .vr-search__submit {
+  --color-button: var(--color-foreground);
+}
+
+/* Count is shown under the heading, so hide Dawn's duplicate next to sort */
+.template-search .product-count {
+  display: none;
+}

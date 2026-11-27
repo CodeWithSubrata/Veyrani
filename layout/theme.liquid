@@ -11,7 +11,7 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+    {%- unless settings.use_brand_font or settings.type_header_font.system? and settings.type_body_font.system? -%}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
@@ -278,7 +278,50 @@
       }
     {% endstyle %}
 
+    {%- if settings.use_brand_font -%}
+      {% comment %}theme-check-disable AssetPreload{% endcomment %}
+      <link rel="preload" as="font" href="{{ 'montaga-regular.woff2' | asset_url }}" type="font/woff2" crossorigin>
+      {% comment %}theme-check-enable AssetPreload{% endcomment %}
+      {% style %}
+        @font-face {
+          font-family: 'Montaga';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url('{{ 'montaga-regular.woff2' | asset_url }}') format('woff2');
+        }
+        :root {
+          --font-body-family: 'Montaga', Georgia, 'Times New Roman', serif;
+          --font-body-style: normal;
+          --font-body-weight: 400;
+          --font-body-weight-bold: 400;
+          --font-heading-family: 'Montaga', Georgia, 'Times New Roman', serif;
+          --font-heading-style: normal;
+          --font-heading-weight: 400;
+        }
+      {% endstyle %}
+    {%- endif -%}
+
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'veyrani-base.css' | asset_url | stylesheet_tag }}
+    {%- if settings.enable_wishlist -%}
+      <style>
+        :root {
+          --vr-heart-active: {{ settings.wl_heart_color | default: '#C0392B' }};
+          --vr-toast-bg: {{ settings.wl_toast_bg | default: '#1E161A' }};
+          --vr-toast-text: {{ settings.wl_toast_text | default: '#FFFFFF' }};
+        }
+      </style>
+      <script>
+        window.VRText = {
+          saved: {{ settings.wl_toast_saved | json }},
+          removed: {{ settings.wl_toast_removed | json }},
+          added: {{ settings.wl_toast_added | json }},
+          addedMany: {{ settings.wl_toast_added_many | json }}
+        };
+      </script>
+      <script src="{{ 'wishlist.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}
@@ -289,12 +332,12 @@
       {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 
-    {%- unless settings.type_body_font.system? -%}
+    {%- unless settings.use_brand_font or settings.type_body_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
       <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
     {%- endunless -%}
-    {%- unless settings.type_header_font.system? -%}
+    {%- unless settings.use_brand_font or settings.type_header_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
       <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}

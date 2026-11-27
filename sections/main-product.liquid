@@ -496,6 +496,10 @@
                     section_id: section.id,
                     show_pickup_availability: true
                   -%}
+                {%- when 'wishlist' -%}
+                  <div class="product__wishlist" {{ block.shopify_attributes }}>
+                    {%- render 'wishlist-button', product: product, class: 'wishlist-button--product', show_label: true -%}
+                  </div>
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
                     <div class="rating-wrapper">
@@ -916,6 +920,17 @@
             }
           ],
           "default": "circle"
+        }
+      ]
+    },
+    {
+      "type": "wishlist",
+      "name": "Wishlist button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Heart button that saves this product to the shopper's wishlist. Turn the wishlist on or off in Theme settings > Wishlist."
         }
       ]
     },

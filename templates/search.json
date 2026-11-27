@@ -4,20 +4,68 @@
       "type": "main-search",
       "settings": {
         "columns_desktop": 4,
-        "image_ratio": "adapt",
+        "image_ratio": "portrait",
         "image_shape": "default",
         "show_secondary_image": false,
         "show_vendor": false,
         "show_rating": false,
-        "enable_filtering": true,
+        "enable_filtering": false,
         "filter_type": "horizontal",
         "enable_sorting": true,
         "article_show_date": true,
         "article_show_author": false,
         "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
+        "padding_top": 40,
+        "padding_bottom": 64,
+        "badge": "",
+        "heading": "Search our sarees",
+        "placeholder_phrases": "Search sarees, fabric or colour",
+        "button_label": "Search",
+        "presets_label": "Try searching:",
+        "help_label": "",
+        "help_link": "",
+        "show_upload": false,
+        "upload_label": "Upload",
+        "upload_link": "",
+        "results_heading": "Results for",
+        "inline_button": true
+      },
+      "blocks": {
+        "preset-1": {
+          "type": "preset",
+          "settings": {
+            "label": "Kanjivaram Silks",
+            "query": ""
+          }
+        },
+        "preset-2": {
+          "type": "preset",
+          "settings": {
+            "label": "Banarasi",
+            "query": ""
+          }
+        },
+        "preset-3": {
+          "type": "preset",
+          "settings": {
+            "label": "Tussar Silk",
+            "query": ""
+          }
+        },
+        "preset-4": {
+          "type": "preset",
+          "settings": {
+            "label": "Cotton Sarees",
+            "query": ""
+          }
+        }
+      },
+      "block_order": [
+        "preset-1",
+        "preset-2",
+        "preset-3",
+        "preset-4"
+      ]
     }
   },
   "order": [

@@ -105,6 +105,13 @@
     "name": "t:settings_schema.typography.name",
     "settings": [
       {
+        "type": "checkbox",
+        "id": "use_brand_font",
+        "label": "Use bundled Montaga font",
+        "info": "Loads the Montaga font from the theme files for all text (fast, one small file). Turn off to use the font pickers below.",
+        "default": true
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.typography.settings.header__1.content"
       },
@@ -196,6 +203,123 @@
         "default": 8,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.spacing_grid_vertical.label"
+      }
+    ]
+  },
+  {
+    "name": "Wishlist",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shoppers can save products with a heart. The list is saved in their browser, so no app is needed. Create a page using the \"wishlist\" template to show saved products."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable wishlist",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "wishlist_page",
+        "label": "Wishlist page",
+        "info": "Defaults to /pages/wishlist"
+      },
+      {
+        "type": "color",
+        "id": "wl_heart_color",
+        "label": "Saved heart colour",
+        "info": "Colour of the heart after a product is added to the wishlist.",
+        "default": "#C0392B"
+      },
+      {
+        "type": "color",
+        "id": "wl_toast_bg",
+        "label": "Message background colour",
+        "info": "The message shown when a product is saved, removed or added to cart.",
+        "default": "#1E161A"
+      },
+      {
+        "type": "color",
+        "id": "wl_toast_text",
+        "label": "Message text colour",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "header",
+        "content": "Wishlist texts"
+      },
+      {
+        "type": "text",
+        "id": "wl_text_add",
+        "label": "Product page button",
+        "default": "Add to wishlist"
+      },
+      {
+        "type": "text",
+        "id": "wl_text_saved",
+        "label": "Product page button (saved)",
+        "default": "Saved to wishlist"
+      },
+      {
+        "type": "text",
+        "id": "wl_toast_saved",
+        "label": "Message when saved",
+        "default": "Saved to your wishlist"
+      },
+      {
+        "type": "text",
+        "id": "wl_toast_removed",
+        "label": "Message when removed",
+        "default": "Removed from your wishlist"
+      },
+      {
+        "type": "text",
+        "id": "wl_toast_added",
+        "label": "Message when added to cart",
+        "default": "Added to cart"
+      },
+      {
+        "type": "text",
+        "id": "wl_toast_added_many",
+        "label": "Message when several are added to cart",
+        "default": "[count] items added to cart",
+        "info": "[count] is replaced by the number of items."
+      }
+    ]
+  },
+  {
+    "name": "Search panel texts",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Texts shown in the search panel while shoppers type. The panel content itself is edited in Header > Search panel."
+      },
+      {
+        "type": "text",
+        "id": "sp_suggestions_heading",
+        "label": "Suggestions heading",
+        "default": "Suggestions"
+      },
+      {
+        "type": "text",
+        "id": "sp_products_heading",
+        "label": "Products heading",
+        "default": "Sarees"
+      },
+      {
+        "type": "text",
+        "id": "sp_no_results",
+        "label": "No results message",
+        "default": "No sarees found for [terms]. Try a colour, fabric or occasion.",
+        "info": "[terms] is replaced by what the shopper typed."
+      },
+      {
+        "type": "text",
+        "id": "sp_see_all",
+        "label": "See all button",
+        "default": "See all results for [terms]",
+        "info": "[terms] is replaced by what the shopper typed."
       }
     ]
   },

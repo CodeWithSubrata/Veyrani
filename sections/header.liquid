@@ -166,6 +166,25 @@
   -%}
   <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
     {%- liquid
+      assign tip_search = blank
+      assign tip_wishlist = blank
+      assign tip_account = blank
+      assign tip_cart = blank
+      if section.settings.show_tooltips
+        assign tip_search = section.settings.tooltip_search
+        assign tip_wishlist = section.settings.tooltip_wishlist
+        assign tip_account = section.settings.tooltip_account
+        assign tip_cart = section.settings.tooltip_cart
+      endif
+
+      assign search_as_link = false
+      assign search_as_panel = false
+      if section.settings.search_opens == 'page'
+        assign search_as_link = true
+      elsif section.settings.search_opens == 'panel'
+        assign search_as_panel = true
+      endif
+
       assign render_search_left = false
       if section.settings.logo_position == 'top-center' or section.settings.menu == blank or shop.customer_accounts_enabled
         assign render_search_left = true
@@ -176,7 +195,7 @@
       endif
 
       if render_search_left
-        render 'header-search', input_id: 'Search-In-Modal-1'
+        render 'header-search', input_id: 'Search-In-Modal-1', as_link: search_as_link, as_panel: search_as_panel, bar_text: section.settings.search_bar_text, tooltip: tip_search
       endif
     -%}
 
@@ -256,7 +275,7 @@
       {%- endif -%}
     {%- endif -%}
 
-    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
+    <div class="header__icons{% if section.settings.boxed_icons %} header__icons--boxed{% endif %}{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
       <div class="desktop-localization-wrapper">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
           <localization-form class="small-hide medium-hide" data-prevent-hide>
@@ -280,10 +299,28 @@
           </localization-form>
         {%- endif -%}
       </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
+      {% render 'header-search', input_id: 'Search-In-Modal', as_link: search_as_link, as_panel: search_as_panel, bar_text: section.settings.search_bar_text, tooltip: tip_search %}
+
+      {%- if section.settings.show_wishlist and settings.enable_wishlist -%}
+        {%- liquid
+          assign wishlist_url = section.settings.wishlist_link
+          if wishlist_url == blank
+            assign wishlist_url = settings.wishlist_page
+          endif
+          if wishlist_url == blank
+            assign wishlist_url = routes.root_url | append: '/pages/wishlist' | replace: '//', '/'
+          endif
+        -%}
+        <a href="{{ wishlist_url }}" class="header__icon header__icon--wishlist link focus-inset"{% if tip_wishlist != blank %} data-tooltip="{{ tip_wishlist | escape }}"{% endif %}>
+          <span class="svg-wrapper">{{ 'icon-wishlist.svg' | inline_asset_content }}</span>
+          <span class="visually-hidden">Wishlist</span>
+          <span class="vr-count-bubble" data-wishlist-count aria-hidden="true" hidden></span>
+        </a>
+      {%- endif -%}
 
       {%- if shop.customer_accounts_enabled -%}
         <shopify-account
+          {% if tip_account != blank %}data-tooltip="{{ tip_account | escape }}"{% endif %}
           menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
           class="header__icon header__icon--account link focus-inset"
         >
@@ -299,7 +336,7 @@
         {%- endcase -%}
       {%- endfor -%}
 
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble"{% if tip_cart != blank %} data-tooltip="{{ tip_cart | escape }}"{% endif %}>
         {% if cart == empty %}
           <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
         {% else %}
@@ -638,6 +675,72 @@
     {
       "type": "paragraph",
       "content": "t:sections.header.settings.customer_account_menu.content"
+    },
+    {
+      "type": "select",
+      "id": "search_opens",
+      "label": "Search icon opens",
+      "default": "panel",
+      "options": [
+        { "value": "panel", "label": "Search panel" },
+        { "value": "page", "label": "Search page" },
+        { "value": "popup", "label": "Pop-up search" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "search_bar_text",
+      "label": "Search bar text",
+      "default": "Search sarees, fabric or colour"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "default": true,
+      "label": "Show wishlist icon"
+    },
+    {
+      "type": "url",
+      "id": "wishlist_link",
+      "label": "Wishlist link",
+      "info": "Leave empty to use the Wishlist page from theme settings (/pages/wishlist)."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tooltips",
+      "default": true,
+      "label": "Show labels when hovering icons",
+      "info": "Desktop only. Leave a label empty to hide it for that icon."
+    },
+    {
+      "type": "text",
+      "id": "tooltip_search",
+      "label": "Search label",
+      "default": "Search"
+    },
+    {
+      "type": "text",
+      "id": "tooltip_wishlist",
+      "label": "Wishlist label",
+      "default": "Wishlist"
+    },
+    {
+      "type": "text",
+      "id": "tooltip_account",
+      "label": "Account label",
+      "default": "Account"
+    },
+    {
+      "type": "text",
+      "id": "tooltip_cart",
+      "label": "Cart label",
+      "default": "Cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "boxed_icons",
+      "default": true,
+      "label": "Show icons in rounded boxes"
     },
     {
       "type": "header",

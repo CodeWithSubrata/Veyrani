@@ -1,0 +1,215 @@
+/* Veyrani wishlist page (sections/main-wishlist.liquid) */
+
+vr-wishlist-page {
+  display: block;
+}
+
+.vr-wl__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.vr-wl__crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vr-wl__crumbs a:hover {
+  text-decoration: underline;
+}
+
+.vr-wl__crumbs [aria-current] {
+  color: rgb(var(--color-foreground));
+}
+
+.vr-wl__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6rem 2.4rem;
+  margin-bottom: 2.4rem;
+}
+
+.vr-wl__title {
+  margin: 0;
+  font-size: calc(var(--font-heading-scale) * 3.2rem);
+  line-height: 1.1;
+}
+
+@media screen and (min-width: 750px) {
+  .vr-wl__title {
+    font-size: calc(var(--font-heading-scale) * 4.8rem);
+  }
+}
+
+.vr-wl__n {
+  margin-left: 0.4rem;
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  color: rgba(var(--color-foreground), 0.65);
+  vertical-align: middle;
+}
+
+.vr-wl__note {
+  margin: 0.6rem 0 0;
+  font-size: 1.5rem;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.vr-wl__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.vr-wl__btn {
+  min-height: 4.4rem;
+  gap: 0.8rem;
+  font-size: 1.4rem;
+  text-transform: none;
+  letter-spacing: normal;
+  border-radius: 0.4rem;
+}
+
+.vr-wl__btn::after,
+.vr-wl__btn::before {
+  border-radius: 0.4rem;
+}
+
+.vr-wl__btn[hidden],
+.vr-wl__actions[hidden],
+.vr-wl__note[hidden] {
+  display: none;
+}
+
+/* Cards */
+.vr-wl__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.vr-wl__item .card-wrapper {
+  flex: 1;
+}
+
+.vr-wl__item .wishlist-button--card {
+  display: none;
+}
+
+.vr-wl__remove {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #000;
+  cursor: pointer;
+}
+
+.vr-wl__remove .svg-wrapper {
+  display: inline-flex;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.vr-wl__remove .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.vr-wl__remove:hover {
+  background-color: #fff;
+}
+
+.vr-wl__add {
+  margin-top: 1.2rem;
+  min-height: 4.4rem;
+  font-size: 1.4rem;
+  text-transform: none;
+  letter-spacing: normal;
+  border-radius: 0.4rem;
+}
+
+.vr-wl__add::after,
+.vr-wl__add::before {
+  border-radius: 0.4rem;
+}
+
+.vr-wl__add[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+[data-wl-grid][aria-busy='true'] {
+  opacity: 0.6;
+}
+
+/* Empty state */
+.vr-wl__empty {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4rem 0 2rem;
+  text-align: center;
+}
+
+.vr-wl__empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+.vr-wl__empty-icon .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.vr-wl__empty-title {
+  margin: 1.6rem 0 0.8rem;
+  font-size: calc(var(--font-heading-scale) * 2.4rem);
+}
+
+.vr-wl__empty p {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.vr-wl__empty .button {
+  margin-top: 2rem;
+  text-transform: none;
+  letter-spacing: normal;
+  border-radius: 0.4rem;
+}
+
+/* Recommendations */
+.vr-wl-rec {
+  text-align: center;
+}
+
+.vr-wl-rec__title {
+  margin: 0;
+}
+
+.vr-wl-rec__sub {
+  margin: 0.6rem 0 2.8rem;
+  font-size: 1.5rem;
+}
+
+.vr-wl-rec .product-grid {
+  text-align: left;
+}

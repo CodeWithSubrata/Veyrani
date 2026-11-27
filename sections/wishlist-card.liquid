@@ -1,0 +1,66 @@
+{% comment %}
+  Renders one product card for the wishlist page.
+  Requested by the wishlist page through the Section Rendering API:
+  /products/<handle>?section_id=wishlist-card
+  Not meant to be added in the theme editor.
+{% endcomment %}
+{%- if product != blank -%}
+  {%- liquid
+    assign variant = product.selected_or_first_available_variant
+    assign single_variant = product.has_only_default_variant
+    if product.variants.size == 1
+      assign single_variant = true
+    endif
+  -%}
+  <li
+    class="grid__item vr-wl__item"
+    data-wishlist-item="{{ product.handle }}"
+    data-title="{{ product.title | escape }}"
+    data-price="{{ product.price | money | strip_html | escape }}"
+    data-url="{{ shop.url }}{{ product.url }}"
+    data-variant-id="{{ variant.id }}"
+    data-available="{{ product.available }}"
+    data-single-variant="{{ single_variant }}"
+  >
+    {% render 'card-product',
+      card_product: product,
+      media_aspect_ratio: 'portrait',
+      image_shape: 'default',
+      show_secondary_image: false,
+      show_vendor: false,
+      show_rating: false,
+      section_id: 'wishlist'
+    %}
+
+    <button
+      type="button"
+      class="vr-wl__remove"
+      data-wishlist-remove="{{ product.handle }}"
+      aria-label="Remove from wishlist: {{ product.title | escape }}"
+    >
+      <span class="svg-wrapper" aria-hidden="true">{{ 'icon-close.svg' | inline_asset_content }}</span>
+    </button>
+
+    {%- if product.available == false -%}
+      <button type="button" class="button button--full-width vr-wl__add" disabled>
+        {{- 'products.product.sold_out' | t -}}
+      </button>
+    {%- elsif single_variant -%}
+      <button type="button" class="button button--full-width vr-wl__add" data-wishlist-add="{{ variant.id }}">
+        {{- 'products.product.add_to_cart' | t -}}
+        <span class="visually-hidden">: {{ product.title | escape }}</span>
+      </button>
+    {%- else -%}
+      <a href="{{ product.url }}" class="button button--full-width vr-wl__add">
+        {{- 'products.product.choose_options' | t | default: 'Choose options' -}}
+      </a>
+    {%- endif -%}
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Wishlist card",
+  "settings": []
+}
+{% endschema %}
