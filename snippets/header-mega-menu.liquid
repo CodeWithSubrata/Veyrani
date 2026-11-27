@@ -1,5 +1,10 @@
 {% doc %}
-  Renders the header menu in the mega menu style.
+  Renders the header menu in the mega menu style, with optional image tiles.
+
+  Image tiles per dropdown:
+  - "Menu image" blocks in the header whose "Menu item" matches the top-level title, or
+  - when the header setting "Show collection images in menus" is on, the dropdown's
+    own sub-links that point to collections (their image, or first product image).
 
   @param {object} [section] - The current header section context, supplied implicitly when rendered from that section and used for menu settings.
 
@@ -12,6 +17,23 @@
     {%- for link in section.settings.menu.links -%}
       <li>
         {%- if link.links != blank -%}
+          {%- liquid
+            assign link_key = link.title | downcase | strip
+            assign promo_count = 0
+            for block in section.blocks
+              if block.type == 'menu_promo'
+                assign block_key = block.settings.menu_item | downcase | strip
+                if block_key == link_key
+                  assign promo_count = promo_count | plus: 1
+                endif
+              endif
+            endfor
+
+            assign auto_tiles = false
+            if promo_count == 0 and section.settings.menu_collection_images and link.levels == 1
+              assign auto_tiles = true
+            endif
+          -%}
           <header-menu>
             <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
               <summary
@@ -32,43 +54,116 @@
                 class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
                 tabindex="-1"
               >
-                <ul
-                  class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
-                  role="list"
-                >
-                  {%- for childlink in link.links -%}
-                    <li>
-                      <a
-                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
-                        class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
-                        {% if childlink.current %}
-                          aria-current="page"
-                        {% endif %}
-                      >
-                        {{ childlink.title | escape }}
+                <div class="vr-mega page-width{% if promo_count > 0 or auto_tiles %} vr-mega--with-tiles{% endif %}">
+                  {%- if link.levels == 1 -%}
+                    {%- comment -%} One level: a single titled column {%- endcomment -%}
+                    <div class="vr-mega__col">
+                      <a href="{{ link.url }}" class="mega-menu__link mega-menu__link--level-2 link vr-mega__title">
+                        {{- link.title | escape -}}
                       </a>
-                      {%- if childlink.links != blank -%}
-                        <ul class="list-unstyled" role="list">
-                          {%- for grandchildlink in childlink.links -%}
-                            <li>
-                              <a
-                                id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                href="{{ grandchildlink.url }}"
-                                class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
-                                {% if grandchildlink.current %}
-                                  aria-current="page"
-                                {% endif %}
-                              >
-                                {{ grandchildlink.title | escape }}
-                              </a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
+                      <ul class="list-unstyled" role="list">
+                        {%- for childlink in link.links -%}
+                          <li>
+                            <a
+                              id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                              href="{{ childlink.url }}"
+                              class="mega-menu__link link{% if childlink.current %} mega-menu__link--active{% endif %}"
+                              {% if childlink.current %}
+                                aria-current="page"
+                              {% endif %}
+                            >
+                              {{ childlink.title | escape }}
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                      {%- if section.settings.menu_view_all != blank and link.url != '#' -%}
+                        <a href="{{ link.url }}" class="vr-mega__all link">
+                          {{- section.settings.menu_view_all | escape }}
+                          {{ link.title | escape -}}
+                        </a>
                       {%- endif -%}
-                    </li>
-                  {%- endfor -%}
-                </ul>
+                    </div>
+                  {%- else -%}
+                    <ul class="mega-menu__list vr-mega__cols" role="list">
+                      {%- for childlink in link.links -%}
+                        <li>
+                          <a
+                            id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                            href="{{ childlink.url }}"
+                            class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
+                            {% if childlink.current %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {{ childlink.title | escape }}
+                          </a>
+                          {%- if childlink.links != blank -%}
+                            <ul class="list-unstyled" role="list">
+                              {%- for grandchildlink in childlink.links -%}
+                                <li>
+                                  <a
+                                    id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                    href="{{ grandchildlink.url }}"
+                                    class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
+                                    {% if grandchildlink.current %}
+                                      aria-current="page"
+                                    {% endif %}
+                                  >
+                                    {{ grandchildlink.title | escape }}
+                                  </a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+
+                  {%- if promo_count > 0 -%}
+                    <ul class="vr-mega__tiles" role="list">
+                      {%- for block in section.blocks -%}
+                        {%- if block.type == 'menu_promo' -%}
+                          {%- assign block_key = block.settings.menu_item | downcase | strip -%}
+                          {%- if block_key == link_key -%}
+                            <li {{ block.shopify_attributes }}>
+                              {% render 'mega-menu-tile',
+                                image: block.settings.image,
+                                title: block.settings.heading,
+                                caption: block.settings.caption,
+                                url: block.settings.link
+                              %}
+                            </li>
+                          {%- endif -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  {%- elsif auto_tiles -%}
+                    <ul class="vr-mega__tiles" role="list">
+                      {%- for childlink in link.links limit: section.settings.menu_tiles_max -%}
+                        {%- liquid
+                          assign tile_image = blank
+                          if childlink.type == 'collection_link' and childlink.object != blank
+                            assign tile_image = childlink.object.featured_image | default: childlink.object.products.first.featured_media.preview_image
+                          elsif childlink.type == 'product_link' and childlink.object != blank
+                            assign tile_image = childlink.object.featured_media.preview_image
+                          endif
+                        -%}
+                        {%- if tile_image != blank -%}
+                          <li>
+                            {% render 'mega-menu-tile',
+                              image: tile_image,
+                              title: childlink.title,
+                              caption: section.settings.menu_tile_caption,
+                              url: childlink.url
+                            %}
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
               </div>
             </details>
           </header-menu>

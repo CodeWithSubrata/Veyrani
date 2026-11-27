@@ -57,8 +57,47 @@
         "transparent_home": true,
         "transparent_text": "#FFFFFF",
         "transparent_logo_white": true,
-        "transparent_shade": true
-      }
+        "transparent_shade": true,
+        "menu_collection_images": true,
+        "menu_tiles_max": 3,
+        "menu_tile_caption": "Shop now",
+        "menu_view_all": "View all",
+        "menu_open_hover": true
+      },
+      "blocks": {
+        "menu-promo-1": {
+          "type": "menu_promo",
+          "settings": {
+            "menu_item": "Saree",
+            "heading": "The Wedding Edit",
+            "caption": "Shop now",
+            "link": "shopify://collections/all"
+          }
+        },
+        "menu-promo-2": {
+          "type": "menu_promo",
+          "settings": {
+            "menu_item": "Saree",
+            "heading": "New Arrivals",
+            "caption": "Discover",
+            "link": "shopify://collections/all"
+          }
+        },
+        "menu-promo-3": {
+          "type": "menu_promo",
+          "settings": {
+            "menu_item": "Collections",
+            "heading": "Festive Picks",
+            "caption": "Shop now",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "menu-promo-1",
+        "menu-promo-2",
+        "menu-promo-3"
+      ]
     },
     "search-panel": {
       "type": "search-panel",
