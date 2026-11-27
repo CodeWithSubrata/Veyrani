@@ -1,0 +1,212 @@
+{% comment %}
+  Fixed navigation bar at the bottom of the screen on phones and tablets.
+  Each block is one button: Home, Shop, Search, Wishlist, Cart, Account or a custom link.
+{% endcomment %}
+{%- if section.blocks.size > 0 -%}
+  <style>
+    @media screen and (max-width: 989px) {
+      body {
+        padding-bottom: calc(6.2rem + env(safe-area-inset-bottom));
+      }
+      {%- if section.settings.hide_header_icons %}
+        .header__icons .header__icon--wishlist,
+        .header__icons .header__icon--account {
+          display: none !important;
+        }
+      {%- endif %}
+    }
+  </style>
+
+  <nav class="vr-bnav color-{{ section.settings.color_scheme }}" aria-label="{{ section.settings.label | escape }}">
+    <ul class="vr-bnav__list" role="list" style="--items: {{ section.blocks.size }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign kind = block.settings.kind
+          assign label = block.settings.label
+          assign url = block.settings.link
+          assign icon = 'icon-grid.svg'
+          assign active = false
+
+          case kind
+            when 'home'
+              assign icon = 'icon-home.svg'
+              assign url = routes.root_url
+              if request.page_type == 'index'
+                assign active = true
+              endif
+            when 'shop'
+              assign icon = 'icon-grid.svg'
+              if url == blank
+                assign url = routes.all_products_collection_url
+              endif
+              if request.page_type == 'collection' or request.page_type == 'list-collections'
+                assign active = true
+              endif
+            when 'search'
+              assign icon = 'icon-search.svg'
+              assign url = routes.search_url
+              if request.page_type == 'search'
+                assign active = true
+              endif
+            when 'wishlist'
+              assign icon = 'icon-wishlist.svg'
+              assign url = settings.wishlist_page
+              if url == blank
+                assign url = routes.root_url | append: '/pages/wishlist' | replace: '//', '/'
+              endif
+              if request.page_type == 'page' and page.template_suffix == 'wishlist'
+                assign active = true
+              endif
+            when 'cart'
+              assign icon = 'icon-cart-empty.svg'
+              assign url = routes.cart_url
+              if request.page_type == 'cart'
+                assign active = true
+              endif
+            when 'account'
+              assign icon = 'icon-account.svg'
+              assign url = routes.account_url
+              if request.page_type contains 'customers/'
+                assign active = true
+              endif
+          endcase
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <a
+            href="{{ url | default: '#' }}"
+            class="vr-bnav__item{% if active %} is-active{% endif %}"
+            {% if active %}
+              aria-current="page"
+            {% endif %}
+            {% if kind == 'search' %}
+              data-search-panel-open
+            {% endif %}
+            {% if kind == 'cart' %}
+              data-bnav-cart
+            {% endif %}
+          >
+            <span class="vr-bnav__icon svg-wrapper" aria-hidden="true">
+              {{- icon | inline_asset_content -}}
+              {%- if kind == 'cart' -%}
+                <span class="vr-bnav__count" data-bnav-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>
+                  {{- cart.item_count -}}
+                </span>
+              {%- elsif kind == 'wishlist' -%}
+                <span class="vr-bnav__count" data-wishlist-count hidden></span>
+              {%- endif -%}
+            </span>
+            <span class="vr-bnav__label">{{ label | escape }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  <script>
+    (() => {
+      // Cart button: open the slide-out cart when there is one, and keep the count up to date.
+      const cartLink = document.querySelector('[data-bnav-cart]');
+      if (!cartLink) return;
+      cartLink.addEventListener('click', (event) => {
+        const drawer = document.querySelector('cart-drawer');
+        if (drawer && typeof drawer.open === 'function') {
+          event.preventDefault();
+          drawer.open(cartLink);
+        }
+      });
+      const badge = cartLink.querySelector('[data-bnav-cart-count]');
+      const bubble = document.getElementById('cart-icon-bubble');
+      if (!badge || !bubble || !window.MutationObserver) return;
+      new MutationObserver(() => {
+        const n = parseInt((bubble.querySelector('.cart-count-bubble span') || {}).textContent, 10) || 0;
+        badge.textContent = n;
+        badge.hidden = n === 0;
+      }).observe(bubble, { childList: true, subtree: true });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Phone bottom bar",
+  "tag": "div",
+  "class": "section-mobile-bottom-nav",
+  "limit": 1,
+  "max_blocks": 5,
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shown at the bottom of the screen on phones and tablets only."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Name for screen readers",
+      "default": "Quick links"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_header_icons",
+      "label": "Hide wishlist and account icons in the header on phones",
+      "info": "They are already in this bar.",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Button type",
+          "default": "home",
+          "options": [
+            { "value": "home", "label": "Home" },
+            { "value": "shop", "label": "Shop" },
+            { "value": "search", "label": "Search" },
+            { "value": "wishlist", "label": "Wishlist" },
+            { "value": "cart", "label": "Cart" },
+            { "value": "account", "label": "Account" },
+            { "value": "custom", "label": "Custom link" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Home"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "For Shop and Custom link only."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Phone bottom bar",
+      "blocks": [
+        { "type": "item", "settings": { "kind": "home", "label": "Home" } },
+        { "type": "item", "settings": { "kind": "shop", "label": "Shop" } },
+        { "type": "item", "settings": { "kind": "wishlist", "label": "Wishlist" } },
+        { "type": "item", "settings": { "kind": "cart", "label": "Cart" } },
+        { "type": "item", "settings": { "kind": "account", "label": "Account" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
