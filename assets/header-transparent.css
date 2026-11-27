@@ -1,0 +1,83 @@
+/*
+  Transparent homepage header. Loaded only on the homepage when
+  Header > "Transparent header on homepage" is on.
+  Solid again when: scrolled, hovered, a menu is open, or keyboard focus is inside.
+*/
+
+/* Pull the first homepage section up underneath the header */
+.vr-transparent-header #MainContent > .shopify-section:first-child {
+  margin-top: calc(-1 * var(--vr-header-h, 0px));
+}
+
+.header-wrapper--transparent {
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.header-wrapper--transparent .header__heading-logo,
+.header-wrapper--transparent .header__icon,
+.header-wrapper--transparent .header__menu-item {
+  transition: color 0.35s ease, background-color 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+}
+
+/* Shade behind the header so white text stays readable on bright photos */
+.header-wrapper--shade::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -60% 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.header-wrapper--transparent .header__heading-logo--transparent {
+  display: none;
+}
+
+/* ---- Transparent state ---- */
+.header-wrapper--transparent:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening)) {
+  --color-foreground: var(--vr-th-fg, 255, 255, 255);
+  background: transparent;
+  box-shadow: none;
+}
+
+.header-wrapper--shade:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening))::before {
+  opacity: 1;
+}
+
+.header-wrapper--transparent:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening))
+  .header__icons--boxed
+  .header__icon {
+  background-color: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.header-wrapper--transparent:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening))
+  .header__menu-item {
+  color: rgb(var(--color-foreground));
+}
+
+/* Logo: white version of the main logo */
+.header-wrapper--white-logo:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening))
+  .header__heading-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* Logo: separate light logo */
+.header-wrapper--has-alt-logo:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening))
+  .header__heading-logo:not(.header__heading-logo--transparent) {
+  display: none;
+}
+
+.header-wrapper--has-alt-logo:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening))
+  .header__heading-logo--transparent {
+  display: block;
+}
+
+/* Keep the count bubbles readable on the photo */
+.header-wrapper--transparent:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening))
+  :is(.cart-count-bubble, .vr-count-bubble) {
+  background-color: #fff;
+  color: #000;
+}

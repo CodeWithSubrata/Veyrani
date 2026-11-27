@@ -135,6 +135,11 @@
 -%}
 
 {% liquid
+  assign vr_transparent = false
+  if section.settings.transparent_home and request.page_type == 'index'
+    assign vr_transparent = true
+  endif
+
   assign header_tag = 'div'
 
   if section.settings.sticky_header_type != 'none'
@@ -146,7 +151,10 @@
   {% if header_tag == 'sticky-header' %}
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
-  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
+  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if vr_transparent %} header-wrapper--transparent{% if section.settings.transparent_logo != blank %} header-wrapper--has-alt-logo{% elsif section.settings.transparent_logo_white %} header-wrapper--white-logo{% endif %}{% if section.settings.transparent_shade %} header-wrapper--shade{% endif %}{% endif %}"
+  {% if vr_transparent %}
+    style="--vr-th-fg: {{ section.settings.transparent_text.red }}, {{ section.settings.transparent_text.green }}, {{ section.settings.transparent_text.blue }};"
+  {% endif %}
 >
   {%- liquid
     assign social_links = false
@@ -222,6 +230,19 @@
                 sizes: sizes,
                 preload: true
             }}
+            {%- if vr_transparent and section.settings.transparent_logo != blank -%}
+              {{
+                section.settings.transparent_logo
+                | image_url: width: 600
+                | image_tag:
+                  class: 'header__heading-logo header__heading-logo--transparent',
+                  widths: widths,
+                  height: logo_height,
+                  width: settings.logo_width,
+                  alt: logo_alt,
+                  sizes: sizes
+              }}
+            {%- endif -%}
           </div>
         {%- else -%}
           <span class="h2">{{ shop.name }}</span>
@@ -265,6 +286,19 @@
                 sizes: sizes,
                 preload: true
             }}
+            {%- if vr_transparent and section.settings.transparent_logo != blank -%}
+              {{
+                section.settings.transparent_logo
+                | image_url: width: 600
+                | image_tag:
+                  class: 'header__heading-logo header__heading-logo--transparent',
+                  widths: widths,
+                  height: logo_height,
+                  width: settings.logo_width,
+                  alt: logo_alt,
+                  sizes: sizes
+              }}
+            {%- endif -%}
           </div>
         {%- else -%}
           <span class="h2">{{ shop.name }}</span>
@@ -355,6 +389,34 @@
     </div>
   </header>
 </{{ header_tag }}>
+
+{%- if vr_transparent -%}
+  {{ 'header-transparent.css' | asset_url | stylesheet_tag }}
+  <script>
+    (() => {
+      const wrap = document.querySelector('.header-wrapper--transparent');
+      if (!wrap) return;
+      const root = document.documentElement;
+      root.classList.add('vr-transparent-header');
+      // The first homepage section slides up under the header by exactly its height.
+      const setHeight = () => root.style.setProperty('--vr-header-h', wrap.offsetHeight + 'px');
+      setHeight();
+      if (window.ResizeObserver) new ResizeObserver(setHeight).observe(wrap);
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        wrap.classList.toggle('is-solid', window.scrollY > 10);
+      };
+      update();
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+    })();
+  </script>
+{%- endif -%}
 
 {%- if settings.cart_type == 'notification' -%}
   {%- render 'cart-notification',
@@ -704,6 +766,43 @@
       "id": "wishlist_link",
       "label": "Wishlist link",
       "info": "Leave empty to use the Wishlist page from theme settings (/pages/wishlist)."
+    },
+    {
+      "type": "header",
+      "content": "Transparent header"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_home",
+      "label": "Transparent header on homepage",
+      "info": "The header sits over the first homepage section and turns solid when shoppers scroll. Works best when that section is a full-width image or slideshow.",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "transparent_text",
+      "label": "Text and icon colour",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "image_picker",
+      "id": "transparent_logo",
+      "label": "Logo for transparent header",
+      "info": "Optional. A light version of your logo."
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_logo_white",
+      "label": "Show main logo in white",
+      "info": "Used when no separate logo is chosen. Best for single-colour logos.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_shade",
+      "label": "Soft shade behind header",
+      "info": "Keeps the menu readable on bright images.",
+      "default": true
     },
     {
       "type": "checkbox",
