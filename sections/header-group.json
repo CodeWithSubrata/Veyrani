@@ -84,7 +84,8 @@
         "menu_tile_caption": "Shop now",
         "menu_view_all": "View all",
         "menu_open_hover": true,
-        "shrink_on_scroll": true
+        "shrink_on_scroll": true,
+        "drawer_always_animate": false
       },
       "blocks": {
         "menu-promo-1": {
