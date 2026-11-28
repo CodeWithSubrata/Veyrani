@@ -895,7 +895,7 @@ h1,
   display: grid;
   grid-auto-flow: column;
   /* Three compact tiles side by side (more scroll sideways); photos keep the 4:5 shape of the size guide */
-  grid-auto-columns: 8.8rem;
+  grid-auto-columns: min(8.8rem, calc((100% - 2rem) / 3));
   gap: 1rem;
   margin: 1.6rem 0 0;
   padding: 0 0 0.4rem;
@@ -1022,10 +1022,42 @@ h1,
   transition: transform 0.45s var(--vr-ease-out), opacity 0.35s ease, visibility 0s;
 }
 
-/* Dim the page behind more gently */
-.js header-drawer menu-drawer > details[open] > summary::before,
-header-drawer > details[open] > summary::before {
-  transition: opacity 0.4s ease, visibility 0.4s ease;
+/* Phone menu covers 85% of the width (at most 40rem); the page shows dimmed beside it
+   and tapping the shade closes the menu. */
+@media screen and (max-width: 749px) {
+  header-drawer .menu-drawer {
+    width: min(85%, 40rem);
+  }
+}
+
+/* The shade fades in with the menu and out as it closes (Dawn's shade only switched on/off).
+   Dawn keeps <details> open while the menu closes, so the shade can fade out too. */
+@media screen and (max-width: 989px) {
+  .js header-drawer details[open] > summary.header__icon--menu::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: calc(var(--viewport-height, 100vh) - (var(--header-bottom-position, 100%)));
+    background: rgba(20, 10, 14, 0.45);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .js header-drawer details[open].menu-opening > summary.header__icon--menu::before {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+    /* The shade appears at the same moment it is shown, so fade it in with an animation */
+    animation: vr-shade-in 0.4s ease;
+  }
+}
+
+@keyframes vr-shade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Menu content fades up, one item after another */
