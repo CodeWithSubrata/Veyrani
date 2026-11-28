@@ -132,6 +132,14 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  /* Header icon colours (Header > Header icon colors); empty settings follow the colour scheme */
+  .header-wrapper {
+    {%- if section.settings.header_icon_color != blank %} --vr-hdr-icon: {{ section.settings.header_icon_color }};{% endif -%}
+    {%- if section.settings.header_icon_box_color != blank %} --vr-hdr-box: {{ section.settings.header_icon_box_color }};{% endif -%}
+    {%- if section.settings.header_badge_color != blank %} --vr-hdr-badge: {{ section.settings.header_badge_color }};{% endif -%}
+    {%- if section.settings.header_badge_text_color != blank %} --vr-hdr-badge-text: {{ section.settings.header_badge_text_color }};{% endif %}
+  }
 {%- endstyle -%}
 
 <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
@@ -1043,6 +1051,33 @@
       "id": "boxed_icons",
       "default": true,
       "label": "Show icons in rounded boxes"
+    },
+    {
+      "type": "header",
+      "content": "Header icon colors",
+      "info": "Leave empty to follow the header's color scheme."
+    },
+    {
+      "type": "color",
+      "id": "header_icon_color",
+      "label": "Icons"
+    },
+    {
+      "type": "color",
+      "id": "header_icon_box_color",
+      "label": "Icon boxes",
+      "info": "Used when icons are shown in rounded boxes."
+    },
+    {
+      "type": "color",
+      "id": "header_badge_color",
+      "label": "Count bubble",
+      "info": "The cart and wishlist count."
+    },
+    {
+      "type": "color",
+      "id": "header_badge_text_color",
+      "label": "Count bubble text"
     },
     {
       "type": "header",

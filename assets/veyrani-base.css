@@ -166,8 +166,15 @@ h1,
   width: 4rem;
   height: 4rem;
   border-radius: 0.7rem;
-  background-color: rgb(var(--vr-icon-box));
+  /* A soft tint of the header's own text colour, so the boxes suit any colour scheme */
+  background-color: var(--vr-hdr-box, rgba(var(--color-foreground), 0.08));
   margin: 0 0 0 0.8rem;
+}
+
+/* Header icons follow Header > Header icon colors, else the colour scheme */
+.header__icons .header__icon,
+.header__icon--menu {
+  color: var(--vr-hdr-icon, rgb(var(--color-foreground)));
 }
 
 .header__icons--boxed .header__icon .svg-wrapper {
@@ -196,8 +203,13 @@ h1,
   top: -0.4rem;
   left: auto;
   right: -0.4rem;
-  background-color: rgb(var(--color-button));
-  color: rgb(var(--color-button-text));
+}
+
+/* Count bubbles (cart, wishlist) stand out from the header: its text colour by default */
+.header__icons .header__icon .cart-count-bubble,
+.header__icons .header__icon .vr-count-bubble {
+  background-color: var(--vr-hdr-badge, rgb(var(--color-foreground)));
+  color: var(--vr-hdr-badge-text, rgb(var(--color-background)));
 }
 
 .header__icons--boxed .desktop-localization-wrapper {

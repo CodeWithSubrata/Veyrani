@@ -37,6 +37,9 @@
 /* ---- Transparent state ---- */
 .header-wrapper--transparent:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.menu-opening)) {
   --color-foreground: var(--vr-th-fg, 255, 255, 255);
+  /* While transparent, icons use the transparent text colour, not Header icon colors */
+  --vr-hdr-icon: initial;
+  --vr-hdr-box: initial;
   background: transparent;
   box-shadow: none;
 }
