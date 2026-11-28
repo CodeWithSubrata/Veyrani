@@ -180,9 +180,15 @@ h1,
   height: 1.9rem;
 }
 
+/* The bag icon uses the same 24px grid as the others, so it gets the same size */
+.header__icon--cart .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
 .header__icons--boxed .header__icon--cart .icon {
-  width: 3.4rem;
-  height: 3.4rem;
+  width: 1.9rem;
+  height: 1.9rem;
 }
 
 .header__icons--boxed .cart-count-bubble {
@@ -922,14 +928,6 @@ h1,
   display: none;
 }
 
-/* Dawn's cart icons have built-in padding; size them up to match */
-.vr-bnav__icon .icon-cart-empty,
-.vr-bnav__icon .icon-cart {
-  width: 3.6rem;
-  height: 3.6rem;
-  margin: -0.7rem;
-}
-
 #menu-drawer ul.vr-drawer-tiles {
   padding-left: 3rem;
   padding-right: 3rem;
@@ -1039,5 +1037,22 @@ header-drawer > details[open] > summary::before {
     transition: none !important;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------- Line icons (set A) ---------- */
+.icon.vr-line {
+  overflow: visible;
+}
+
+/* Windows high-contrast mode: Dawn fills every icon solid; keep ours as lines */
+@media screen and (forced-colors: active) {
+  .icon.vr-line {
+    fill: none !important;
+    stroke: CanvasText;
+  }
+
+  .wishlist-button.is-active .icon.vr-line path {
+    fill: CanvasText !important;
   }
 }
