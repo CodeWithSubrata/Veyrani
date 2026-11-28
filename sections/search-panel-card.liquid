@@ -1,0 +1,17 @@
+{% comment %}
+  One product tile for the search panel's "Recently viewed" row.
+  Requested by assets/search-panel.js through /products/<handle>?section_id=search-panel-card
+  Not meant to be added in the theme editor.
+{% endcomment %}
+{%- if product != blank -%}
+  <div data-sp-recent-item="{{ product.handle }}">
+    {% render 'search-panel-product', product: product %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Search panel card",
+  "settings": []
+}
+{% endschema %}

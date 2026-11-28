@@ -1,32 +1,60 @@
 {% doc %}
-  Compact product tile used inside the search panel (start grid and live results).
+  Compact product tile used inside the search panel (trending, recently viewed and live results).
+  On phones, live results show as rows (see .vr-sp__live in component-search-panel.css).
 
   @param {object} product - The product to show.
+  @param {string} [detail] - Line under the title: 'type', 'vendor' or 'none'. Defaults to the theme setting
+    Search panel texts > Line under product name.
 
   @example
   {% render 'search-panel-product', product: product %}
 {% enddoc %}
-<a class="vr-sp__p" href="{{ product.url }}">
-  <span class="vr-sp__p-im">
-    {%- if product.featured_media -%}
-      {{
-        product.featured_media
-        | image_url: width: 400
-        | image_tag:
-          loading: 'lazy',
-          sizes: '(max-width: 749px) 45vw, 240px',
-          widths: '200, 300, 400',
-          alt: product.featured_media.alt
-      }}
-    {%- else -%}
-      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-    {%- endif -%}
-  </span>
-  <span class="vr-sp__p-t">{{ product.title | escape }}</span>
-  <span class="vr-sp__p-pr">
-    {{- product.price | money -}}
-    {%- if product.compare_at_price > product.price -%}
-      <s>{{ product.compare_at_price | money }}</s>
-    {%- endif -%}
-  </span>
-</a>
+{%- liquid
+  assign detail_mode = detail | default: settings.sp_detail | default: 'type'
+  assign detail_text = blank
+  if detail_mode == 'type'
+    assign detail_text = product.type
+  elsif detail_mode == 'vendor'
+    assign detail_text = product.vendor
+  endif
+
+  assign off = 0
+  if product.compare_at_price > product.price
+    assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+  endif
+-%}
+<div class="vr-sp__p">
+  <a class="vr-sp__p-link" href="{{ product.url }}">
+    <span class="vr-sp__p-im">
+      {%- if product.featured_media -%}
+        {{
+          product.featured_media
+          | image_url: width: 400
+          | image_tag:
+            loading: 'lazy',
+            sizes: '(max-width: 749px) 40vw, 200px',
+            widths: '120, 200, 300, 400',
+            alt: product.featured_media.alt
+        }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+      {%- if off > 0 -%}
+        <span class="vr-sp__off">{{ off }}% off</span>
+      {%- endif -%}
+    </span>
+    <span class="vr-sp__p-info">
+      <span class="vr-sp__p-t">{{ product.title | escape }}</span>
+      {%- if detail_text != blank -%}
+        <span class="vr-sp__p-d">{{ detail_text | escape }}</span>
+      {%- endif -%}
+      <span class="vr-sp__p-pr">
+        {{- product.price | money -}}
+        {%- if off > 0 -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </span>
+    </span>
+  </a>
+  {% render 'wishlist-button', product: product, class: 'vr-sp__heart' %}
+</div>

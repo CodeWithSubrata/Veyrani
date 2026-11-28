@@ -2,6 +2,8 @@
   Live results for the search panel. Requested by assets/search-panel.js through
   /search/suggest?q=...&section_id=search-panel-results
   Not meant to be added in the theme editor.
+  With no products, the panel adds its own suggestions and WhatsApp button
+  (from Header > Search panel) into [data-sp-none].
 {% endcomment %}
 {%- if predictive_search.performed -%}
   {%- liquid
@@ -9,8 +11,9 @@
     assign products = predictive_search.resources.products
     assign collections = predictive_search.resources.collections
     assign terms = predictive_search.terms
+    assign quoted_terms = '“' | append: terms | append: '”' | escape
   -%}
-  <div class="vr-sp__live" data-results-count="{{ products.size }}">
+  <div class="vr-sp__live{% if products.size == 0 %} vr-sp__live--none{% endif %}" data-results-count="{{ products.size }}">
     <p class="visually-hidden" role="status">
       {{- products.size }} results for {{ terms | escape -}}
     </p>
@@ -18,8 +21,8 @@
     {%- if queries.size > 0 or collections.size > 0 -%}
       <div class="vr-sp__group">
         <div class="vr-sp__h">{{ settings.sp_suggestions_heading | default: 'Suggestions' | escape }}</div>
-        <ul class="vr-sp__chips" role="list">
-          {%- for query in queries -%}
+        <ul class="vr-sp__chips vr-sp__chips--swipe" role="list">
+          {%- for query in queries limit: 4 -%}
             <li>
               <a class="vr-sp__chip vr-sp__chip--q" href="{{ query.url }}">
                 <span class="svg-wrapper" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
@@ -39,24 +42,27 @@
     {%- if products.size > 0 -%}
       <div class="vr-sp__group">
         <div class="vr-sp__h">{{ settings.sp_products_heading | default: 'Products' | escape }}</div>
-        <div class="vr-sp__grid">
+        <div class="vr-sp__grid vr-sp__grid--results">
           {%- for product in products -%}
             {% render 'search-panel-product', product: product %}
           {%- endfor -%}
         </div>
       </div>
-    {%- else -%}
-      {%- assign quoted_terms = '“' | append: terms | append: '”' | escape -%}
-      <p class="vr-sp__empty">{{ settings.sp_no_results | default: 'No results for [terms]' | escape | replace: '[terms]', quoted_terms }}</p>
-    {%- endif -%}
 
-    <a
-      class="button vr-sp__all"
-      href="{{ routes.search_url }}?q={{ terms | url_encode }}&type=product&options%5Bprefix%5D=last"
-    >
-      {%- assign quoted_terms = '“' | append: terms | append: '”' | escape -%}
-      {{ settings.sp_see_all | default: 'See all results for [terms]' | escape | replace: '[terms]', quoted_terms }}
-    </a>
+      <a
+        class="button vr-sp__all"
+        href="{{ routes.search_url }}?q={{ terms | url_encode }}&type=product&options%5Bprefix%5D=last"
+      >
+        {{- settings.sp_see_all | default: 'See all results for [terms]' | escape | replace: '[terms]', quoted_terms -}}
+      </a>
+    {%- else -%}
+      <div class="vr-sp__none" data-sp-none>
+        <span class="vr-sp__none-icon svg-wrapper" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
+        <p class="vr-sp__none-msg">
+          {{- settings.sp_no_results | default: 'No results for [terms]' | escape | replace: '[terms]', quoted_terms -}}
+        </p>
+      </div>
+    {%- endif -%}
   </div>
 {%- endif -%}
 

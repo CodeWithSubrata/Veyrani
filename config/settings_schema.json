@@ -308,6 +308,27 @@
         "default": "Sarees"
       },
       {
+        "type": "select",
+        "id": "sp_detail",
+        "label": "Line under product name",
+        "info": "Shown on search panel products, e.g. the fabric.",
+        "default": "type",
+        "options": [
+          {
+            "value": "type",
+            "label": "Product type"
+          },
+          {
+            "value": "vendor",
+            "label": "Vendor"
+          },
+          {
+            "value": "none",
+            "label": "Nothing"
+          }
+        ]
+      },
+      {
         "type": "text",
         "id": "sp_no_results",
         "label": "No results message",
