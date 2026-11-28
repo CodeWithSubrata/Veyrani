@@ -17,6 +17,16 @@
 {%- endif -%}
 
 <style>
+  {%- if section.settings.phone_hide_icons %}
+    /* Phones/tablets: wishlist and account live in the bottom bar instead */
+    @media screen and (max-width: 989px) {
+      .header__icons .header__icon--wishlist,
+      .header__icons .header__icon--account {
+        display: none !important;
+      }
+    }
+  {%- endif %}
+
   header-drawer {
     justify-self: start;
     margin-left: -1.2rem;
@@ -774,6 +784,13 @@
     {
       "type": "header",
       "content": "Phone menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "phone_hide_icons",
+      "label": "Hide wishlist and account icons on phones",
+      "info": "Use with the Phone bottom bar, which has these buttons. Turn off if you remove the bar.",
+      "default": true
     },
     {
       "type": "select",

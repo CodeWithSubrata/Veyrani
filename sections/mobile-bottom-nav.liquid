@@ -8,12 +8,6 @@
       body {
         padding-bottom: calc(6.2rem + env(safe-area-inset-bottom));
       }
-      {%- if section.settings.hide_header_icons %}
-        .header__icons .header__icon--wishlist,
-        .header__icons .header__icon--account {
-          display: none !important;
-        }
-      {%- endif %}
     }
   </style>
 
@@ -146,13 +140,6 @@
       "id": "label",
       "label": "Name for screen readers",
       "default": "Quick links"
-    },
-    {
-      "type": "checkbox",
-      "id": "hide_header_icons",
-      "label": "Hide wishlist and account icons in the header on phones",
-      "info": "They are already in this bar.",
-      "default": true
     },
     {
       "type": "color_scheme",

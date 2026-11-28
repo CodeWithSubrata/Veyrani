@@ -86,7 +86,8 @@
         "menu_open_hover": true,
         "shrink_on_scroll": true,
         "drawer_always_animate": false,
-        "vr_mobile_layout": "menu-left-center"
+        "vr_mobile_layout": "menu-left-center",
+        "phone_hide_icons": true
       },
       "blocks": {
         "menu-promo-1": {
