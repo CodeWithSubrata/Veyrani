@@ -1114,3 +1114,13 @@ header-drawer > details[open] > summary::before {
 span.vr-h {
   display: block;
 }
+
+/* ---------- Speed: no hover photos on touch screens ----------
+   Phones can't hover, so the second card photo was downloaded but never seen.
+   A lazy image that is display:none is not downloaded. */
+@media (hover: none) {
+  /* beats Dawn base.css `.media > :not(.zoom):not(...)` */
+  .media.media--hover-effect > img.card__media-hover {
+    display: none;
+  }
+}
