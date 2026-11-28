@@ -133,6 +133,30 @@
     }
   }
 
+  /* Header icon size and line thickness (Header > Icon size / Icon line thickness) */
+  {%- liquid
+    case section.settings.header_icon_size
+      when 'small'
+        assign vr_icon_size = '1.9rem'
+      when 'large'
+        assign vr_icon_size = '2.4rem'
+      else
+        assign vr_icon_size = '2.2rem'
+    endcase
+    case section.settings.header_icon_stroke
+      when 'light'
+        assign vr_icon_stroke = '1.25'
+      when 'bold'
+        assign vr_icon_stroke = '2'
+      else
+        assign vr_icon_stroke = '1.6'
+    endcase
+  -%}
+  .header-wrapper {
+    --vr-hdr-icon-size: {{ vr_icon_size }};
+    --vr-hdr-stroke: {{ vr_icon_stroke }};
+  }
+
   /* Header icon colours (Header > Header icon colors); empty settings follow the colour scheme */
   .header-wrapper {
     {%- if section.settings.header_icon_color != blank %} --vr-hdr-icon: {{ section.settings.header_icon_color }};{% endif -%}
@@ -1051,6 +1075,46 @@
       "id": "boxed_icons",
       "default": true,
       "label": "Show icons in rounded boxes"
+    },
+    {
+      "type": "select",
+      "id": "header_icon_size",
+      "label": "Icon size",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_icon_stroke",
+      "label": "Icon line thickness",
+      "default": "regular",
+      "options": [
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "regular",
+          "label": "Regular"
+        },
+        {
+          "value": "bold",
+          "label": "Bold"
+        }
+      ]
     },
     {
       "type": "header",

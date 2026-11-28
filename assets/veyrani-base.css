@@ -183,8 +183,8 @@ h1,
 }
 
 .header__icons--boxed .header__icon .icon {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: var(--vr-hdr-icon-size, 1.9rem);
+  height: var(--vr-hdr-icon-size, 1.9rem);
 }
 
 /* The bag icon uses the same 24px grid as the others, so it gets the same size */
@@ -194,8 +194,19 @@ h1,
 }
 
 .header__icons--boxed .header__icon--cart .icon {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: var(--vr-hdr-icon-size, 1.9rem);
+  height: var(--vr-hdr-icon-size, 1.9rem);
+}
+
+/* Icons without boxes follow Header > Icon size too */
+.header__icons:not(.header__icons--boxed) .header__icon .icon {
+  width: var(--vr-hdr-icon-size, 2rem);
+  height: var(--vr-hdr-icon-size, 2rem);
+}
+
+/* Header > Icon line thickness (also the menu button and the phone menu's icons) */
+.header-wrapper .icon.vr-line {
+  stroke-width: var(--vr-hdr-stroke, 1.25);
 }
 
 .header__icons--boxed .cart-count-bubble {
