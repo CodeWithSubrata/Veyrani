@@ -220,17 +220,49 @@ h1,
     margin-left: 0.6rem;
   }
 
-  /* Phones/tablets: logo, then menu button, then boxed icons (matches reference) */
+  /*
+    Phone layouts (Header > Phone layout):
+    - menu-left-center: menu far left, logo centred, icons right (default)
+    - menu-left:        menu far left, logo beside it, icons right
+    - logo-first:       logo, then menu, then icons (reference style)
+  */
   .header {
+    column-gap: 1.2rem;
+  }
+
+  .header.header--vr-mobile-logo-first {
     grid-template-areas: 'heading left-icons icons';
     grid-template-columns: minmax(0, auto) auto 1fr;
-    column-gap: 1.2rem;
+  }
+
+  .header.header--vr-mobile-menu-left {
+    grid-template-areas: 'left-icons heading icons';
+    grid-template-columns: auto minmax(0, auto) 1fr;
+  }
+
+  .header.header--vr-mobile-menu-left-center {
+    grid-template-areas: 'left-icons heading icons';
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
   }
 
   .header__heading,
   .header__heading-link {
     justify-self: start;
     text-align: left;
+  }
+
+  .header--vr-mobile-menu-left-center .header__heading,
+  .header--vr-mobile-menu-left-center .header__heading-link {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .header--vr-mobile-menu-left .header-drawer,
+  .header--vr-mobile-menu-left-center .header-drawer,
+  .header--vr-mobile-menu-left header-drawer,
+  .header--vr-mobile-menu-left-center header-drawer {
+    justify-self: start;
+    margin-left: -0.6rem;
   }
 
   .header__heading-link {

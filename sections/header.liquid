@@ -172,7 +172,7 @@
       assign language_selector = true
     endif
   -%}
-  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
+  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} header--vr-mobile-{{ section.settings.vr_mobile_layout | default: 'menu-left-center' }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
     {%- liquid
       assign tip_search = blank
       assign tip_wishlist = blank
@@ -774,6 +774,18 @@
     {
       "type": "header",
       "content": "Phone menu"
+    },
+    {
+      "type": "select",
+      "id": "vr_mobile_layout",
+      "label": "Phone layout",
+      "info": "How the logo and menu button are arranged on phones and tablets.",
+      "default": "menu-left-center",
+      "options": [
+        { "value": "menu-left-center", "label": "Menu left, logo centred" },
+        { "value": "menu-left", "label": "Menu left, logo beside it" },
+        { "value": "logo-first", "label": "Logo first, then menu" }
+      ]
     },
     {
       "type": "checkbox",
