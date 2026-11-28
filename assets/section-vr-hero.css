@@ -1,0 +1,518 @@
+/* Veyrani hero slideshow (sections/vr-hero.liquid, assets/vr-hero.js) */
+
+.vr-hero {
+  --hero-top: 0px;
+  position: relative;
+  display: block;
+  height: var(--hero-h, 88svh);
+  min-height: 42rem;
+  overflow: hidden;
+  color: rgb(var(--color-foreground));
+}
+
+/* Under the transparent homepage header: keep the bars and text clear of it */
+.vr-transparent-header #MainContent > .shopify-section:first-child .vr-hero {
+  --hero-top: var(--vr-header-h, 0px);
+}
+
+.vr-hero--h-small {
+  --hero-h: 56svh;
+}
+
+.vr-hero--h-medium {
+  --hero-h: 72svh;
+}
+
+.vr-hero--h-large {
+  --hero-h: 88svh;
+}
+
+.vr-hero--h-full {
+  --hero-h: 100svh;
+}
+
+@media screen and (max-width: 749px) {
+  .vr-hero--mh-small {
+    --hero-h: 60svh;
+  }
+
+  .vr-hero--mh-medium {
+    --hero-h: 74svh;
+  }
+
+  .vr-hero--mh-large {
+    --hero-h: 86svh;
+  }
+
+  .vr-hero--mh-full {
+    --hero-h: 100svh;
+  }
+
+  .vr-hero {
+    min-height: 48rem;
+  }
+}
+
+/* ---------- Slides: crossfade ---------- */
+.vr-hero__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.vr-hero__slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+/* Only the showing slide and the next one are laid out, so other photos don't download yet */
+.vr-hero__slide.is-active,
+.vr-hero__slide.is-leaving,
+.vr-hero__slide.is-next {
+  display: block;
+}
+
+.vr-hero__slide.is-active {
+  z-index: 2;
+  opacity: 1;
+}
+
+.vr-hero__slide.is-leaving {
+  z-index: 1;
+  opacity: 1;
+  transition: none;
+}
+
+.vr-hero__slide.is-next {
+  z-index: 0;
+}
+
+/* Per-slide text colour for bright or dark photos */
+.vr-hero__slide--text-light {
+  --color-foreground: 255, 255, 255;
+  --color-button: 255, 255, 255;
+  --color-button-text: 28, 26, 27;
+  color: rgb(255, 255, 255);
+}
+
+.vr-hero__slide--text-dark {
+  --color-foreground: 28, 26, 27;
+  --color-button: 28, 26, 27;
+  --color-button-text: 255, 255, 255;
+  color: rgb(28, 26, 27);
+}
+
+/* ---------- Media ---------- */
+.vr-hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.vr-hero__media picture,
+.vr-hero__media img,
+.vr-hero__media video,
+.vr-hero__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vr-hero__media img,
+.vr-hero__media video {
+  object-fit: cover;
+  object-position: var(--focal, center);
+}
+
+@media screen and (max-width: 749px) {
+  .vr-hero__media img {
+    object-position: var(--focal-m, var(--focal, center));
+  }
+}
+
+.vr-hero__placeholder {
+  background-color: rgba(var(--color-foreground), 0.06);
+  fill: rgba(var(--color-foreground), 0.35);
+}
+
+/* Slow zoom on the showing photo */
+.vr-hero--zoom .vr-hero__slide.is-active .vr-hero__media > * {
+  animation: vr-hero-zoom calc(var(--hero-speed, 6s) + 2s) ease-out both;
+}
+
+@keyframes vr-hero-zoom {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ---------- Shade behind the text ---------- */
+.vr-hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vr-hero--overlay-even .vr-hero__overlay {
+  background: rgba(0, 0, 0, var(--hero-overlay, 0.4));
+}
+
+.vr-hero--overlay-fade .vr-hero__overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, var(--hero-overlay, 0.4)) 0%,
+    rgba(0, 0, 0, calc(var(--hero-overlay, 0.4) * 0.45)) 45%,
+    rgba(0, 0, 0, 0) 78%
+  );
+}
+
+.vr-hero--overlay-fade.vr-hero--middle-left .vr-hero__overlay,
+.vr-hero--overlay-fade.vr-hero--bottom-left .vr-hero__overlay {
+  background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, var(--hero-overlay, 0.4)) 0%,
+      rgba(0, 0, 0, 0) 60%
+    ),
+    linear-gradient(to right, rgba(0, 0, 0, calc(var(--hero-overlay, 0.4) * 0.6)) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+.vr-hero__slide--text-dark .vr-hero__overlay {
+  filter: invert(1);
+}
+
+/* ---------- Text ---------- */
+.vr-hero__inner {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-top: calc(var(--hero-top) + 6rem);
+  padding-bottom: 6.4rem;
+  text-align: left;
+  pointer-events: none;
+}
+
+.vr-hero--bars-bottom .vr-hero__inner {
+  padding-bottom: 9.6rem;
+}
+
+.vr-hero--bottom-center .vr-hero__inner {
+  align-items: center;
+  text-align: center;
+}
+
+.vr-hero--middle-left .vr-hero__inner,
+.vr-hero--middle-center .vr-hero__inner {
+  justify-content: center;
+}
+
+.vr-hero--middle-center .vr-hero__inner {
+  align-items: center;
+  text-align: center;
+}
+
+.vr-hero__content {
+  max-width: 64rem;
+  pointer-events: auto;
+}
+
+.vr-hero__eyebrow {
+  margin: 0 0 1.2rem;
+  color: rgb(var(--vr-accent, var(--color-foreground)));
+  font-size: 1.2rem;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.vr-hero__title.vr-h {
+  margin: 0;
+  color: inherit;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+}
+
+.vr-hero__title.vr-h--small {
+  font-size: clamp(3rem, 3.6vw, 4.6rem);
+}
+
+.vr-hero__title.vr-h--medium {
+  font-size: clamp(3.4rem, 4.8vw, 6.2rem);
+}
+
+.vr-hero__title.vr-h--large {
+  font-size: clamp(3.8rem, 6.2vw, 8.4rem);
+}
+
+.vr-hero__text {
+  max-width: 48rem;
+  margin: 1.6rem 0 0;
+  font-size: 1.6rem;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+.vr-hero--bottom-center .vr-hero__text,
+.vr-hero--middle-center .vr-hero__text {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.vr-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem 2.4rem;
+  margin-top: 2.8rem;
+}
+
+.vr-hero--bottom-center .vr-hero__actions,
+.vr-hero--middle-center .vr-hero__actions {
+  justify-content: center;
+}
+
+.vr-hero__button {
+  min-width: 18rem;
+}
+
+.vr-hero__link {
+  color: inherit;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.6rem;
+  transition: text-underline-offset 0.2s ease;
+}
+
+.vr-hero__link:hover {
+  text-underline-offset: 0.9rem;
+}
+
+/* Text rises in after the slide appears */
+.vr-hero__slide.is-active .vr-hero__content > * {
+  animation: vr-hero-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--i, 0) * 0.09s);
+}
+
+@keyframes vr-hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem);
+  }
+}
+
+@keyframes vr-hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Progress bars ---------- */
+.vr-hero__nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--hero-top) + 1.2rem);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.vr-hero--bars-bottom .vr-hero__nav {
+  top: auto;
+  bottom: 2rem;
+}
+
+.vr-hero__bars {
+  display: flex;
+  flex: 1;
+  gap: 0.6rem;
+  /* stays visible on bright photos */
+  filter: drop-shadow(0 0 0.2rem rgba(0, 0, 0, 0.35));
+}
+
+.vr-hero:has(.vr-hero__slide--text-dark.is-active) .vr-hero__bars {
+  filter: none;
+}
+
+.vr-hero__bar {
+  position: relative;
+  flex: 1;
+  height: 2.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.vr-hero__bar::before,
+.vr-hero__fill {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 0.2rem;
+  margin-top: -0.1rem;
+  border-radius: 0.2rem;
+}
+
+.vr-hero__bar::before {
+  right: 0;
+  background: rgba(var(--color-foreground), 0.3);
+}
+
+.vr-hero__fill {
+  width: 0;
+  background: rgb(var(--color-foreground));
+}
+
+.vr-hero__bar.is-done .vr-hero__fill {
+  width: 100%;
+}
+
+.vr-hero__bar.is-current .vr-hero__fill {
+  width: 100%;
+}
+
+.vr-hero[data-autoplay] .vr-hero__bar.is-current .vr-hero__fill {
+  width: 0;
+  animation: vr-hero-fill var(--hero-speed, 6s) linear forwards;
+}
+
+.vr-hero.is-paused .vr-hero__bar.is-current .vr-hero__fill {
+  animation-play-state: paused;
+}
+
+/* Text colour of the showing slide also colours the bars */
+.vr-hero:has(.vr-hero__slide--text-dark.is-active) .vr-hero__nav {
+  --color-foreground: 28, 26, 27;
+  color: rgb(28, 26, 27);
+}
+
+.vr-hero:has(.vr-hero__slide--text-light.is-active) .vr-hero__nav {
+  --color-foreground: 255, 255, 255;
+  color: rgb(255, 255, 255);
+}
+
+@keyframes vr-hero-fill {
+  to {
+    width: 100%;
+  }
+}
+
+.vr-hero__bar:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.6);
+  outline-offset: 0.2rem;
+  box-shadow: none;
+}
+
+.vr-hero__pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.35);
+  border-radius: 50%;
+  background: none;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.vr-hero__pause:hover {
+  border-color: rgb(var(--color-foreground));
+  background-color: rgba(var(--color-foreground), 0.08);
+}
+
+.vr-hero__icon-play,
+.vr-hero.is-user-paused .vr-hero__icon-pause {
+  display: none;
+}
+
+.vr-hero.is-user-paused .vr-hero__icon-play {
+  display: block;
+}
+
+/* ---------- Phones ---------- */
+@media screen and (max-width: 749px) {
+  .vr-hero__inner {
+    padding-bottom: 4rem;
+  }
+
+  .vr-hero--bars-bottom .vr-hero__inner {
+    padding-bottom: 7.2rem;
+  }
+
+  .vr-hero--m-center .vr-hero__inner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .vr-hero--m-center .vr-hero__actions {
+    justify-content: center;
+  }
+
+  .vr-hero--m-left .vr-hero__inner {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .vr-hero--m-left .vr-hero__actions {
+    justify-content: flex-start;
+  }
+
+  .vr-hero__text {
+    font-size: 1.5rem;
+  }
+
+  .vr-hero__actions {
+    gap: 1.4rem 2rem;
+    margin-top: 2.2rem;
+  }
+
+  .vr-hero__button {
+    min-width: 0;
+  }
+
+  /* Phones: stronger shade from the bottom where the text sits */
+  .vr-hero--overlay-fade .vr-hero__overlay {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, var(--hero-overlay, 0.4)) 0%,
+      rgba(0, 0, 0, calc(var(--hero-overlay, 0.4) * 0.5)) 50%,
+      rgba(0, 0, 0, 0) 80%
+    );
+  }
+
+  .vr-hero__nav {
+    top: calc(var(--hero-top) + 0.8rem);
+  }
+}
+
+/* ---------- Reduced motion: soft crossfade only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vr-hero--zoom .vr-hero__slide.is-active .vr-hero__media > * {
+    animation: none;
+  }
+
+  .vr-hero__slide.is-active .vr-hero__content > * {
+    animation-name: vr-hero-fade;
+  }
+
+  .vr-hero__link {
+    transition: none;
+  }
+}

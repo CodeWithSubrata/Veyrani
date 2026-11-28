@@ -1,0 +1,626 @@
+{% comment %}
+  Veyrani hero slideshow: full-bleed photos (or videos) with text bottom-left and
+  timed "story" progress bars. Script: assets/vr-hero.js. Styles: assets/section-vr-hero.css.
+  Speed: the first photo downloads first; other slides load only just before they show.
+{% endcomment %}
+{{ 'section-vr-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'vr-hero.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign slides = section.blocks | where: 'type', 'slide'
+  assign slide_count = slides.size
+  assign is_first_section = false
+  if section.index == 1
+    assign is_first_section = true
+  endif
+
+  assign cc_selector = '#shopify-section-' | append: section.id | append: ' .vr-hero'
+  render 'vr-custom-colors', settings: section.settings, selector: cc_selector, icons: '.vr-hero__pause'
+-%}
+
+<vr-hero
+  class="vr-hero color-{{ section.settings.color_scheme }} gradient vr-hero--h-{{ section.settings.desktop_height }} vr-hero--mh-{{ section.settings.mobile_height }} vr-hero--{{ section.settings.content_position }} vr-hero--m-{{ section.settings.mobile_alignment }} vr-hero--bars-{{ section.settings.bars_position }} vr-hero--overlay-{{ section.settings.overlay_style }}{% if section.settings.slow_zoom %} vr-hero--zoom{% endif %}"
+  style="--hero-speed: {{ section.settings.speed }}s; --hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ section.settings.label | default: 'Featured' | escape }}"
+  {% if section.settings.autoplay and slide_count > 1 %}
+    data-autoplay
+  {% endif %}
+>
+  <div class="vr-hero__slides">
+    {%- for block in slides -%}
+      {%- liquid
+        assign first = forloop.first
+        assign img = block.settings.image
+        assign img_m = block.settings.mobile_image | default: img
+        assign tag = 'h2'
+        if first
+          assign tag = section.settings.heading_tag
+        endif
+        assign eager = false
+        if first and is_first_section
+          assign eager = true
+        endif
+      -%}
+      <div
+        class="vr-hero__slide vr-hero__slide--text-{{ block.settings.text_tone }}{% if first %} is-active{% endif %}"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="{{ forloop.index }} / {{ slide_count }}"
+        data-index="{{ forloop.index0 }}"
+        {% unless first %}
+          aria-hidden="true" inert
+        {% endunless %}
+        {{ block.shopify_attributes }}
+      >
+        <div class="vr-hero__media">
+          {%- if block.settings.video != blank -%}
+            {{
+              block.settings.video
+              | video_tag:
+                autoplay: false,
+                loop: true,
+                muted: true,
+                playsinline: true,
+                controls: false,
+                preload: 'none',
+                image_size: '1500x',
+                class: 'vr-hero__video'
+            }}
+          {%- elsif img != blank -%}
+            <picture style="--focal: {{ img.presentation.focal_point | default: 'center' }}; --focal-m: {{ img_m.presentation.focal_point | default: 'center' }};">
+              {%- if block.settings.mobile_image != blank -%}
+                <source
+                  media="(max-width: 749px)"
+                  srcset="{{ img_m | image_url: width: 375 }} 375w, {{ img_m | image_url: width: 550 }} 550w, {{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1100 }} 1100w"
+                  sizes="100vw"
+                  width="{{ img_m.width }}"
+                  height="{{ img_m.height }}"
+                >
+              {%- endif -%}
+              {%- if eager -%}
+                {{
+                  img
+                  | image_url: width: 3000
+                  | image_tag:
+                    widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000',
+                    sizes: '100vw',
+                    fetchpriority: 'high',
+                    alt: img.alt
+                }}
+              {%- else -%}
+                {{
+                  img
+                  | image_url: width: 3000
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000',
+                    sizes: '100vw',
+                    alt: img.alt
+                }}
+              {%- endif -%}
+            </picture>
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'vr-hero__placeholder' }}
+          {%- endif -%}
+        </div>
+        <div class="vr-hero__overlay" aria-hidden="true"></div>
+
+        <div class="vr-hero__inner page-width">
+          <div class="vr-hero__content">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="vr-hero__eyebrow" style="--i: 0">{{ block.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              <div class="vr-hero__heading" style="--i: 1">
+                {% render 'vr-heading',
+                  text: block.settings.heading,
+                  tag: tag,
+                  size: section.settings.heading_size,
+                  align: 'inherit',
+                  class: 'vr-hero__title'
+                %}
+              </div>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="vr-hero__text" style="--i: 2">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank or block.settings.link_label != blank -%}
+              <div class="vr-hero__actions" style="--i: 3">
+                {%- if block.settings.button_label != blank -%}
+                  <a
+                    class="button vr-hero__button"
+                    {% if block.settings.button_link != blank %}
+                      href="{{ block.settings.button_link }}"
+                    {% else %}
+                      role="link" aria-disabled="true"
+                    {% endif %}
+                  >
+                    {{- block.settings.button_label | escape -}}
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.link_label != blank -%}
+                  <a
+                    class="vr-hero__link"
+                    {% if block.settings.link_link != blank %}
+                      href="{{ block.settings.link_link }}"
+                    {% else %}
+                      role="link" aria-disabled="true"
+                    {% endif %}
+                  >
+                    {{- block.settings.link_label | escape -}}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if slide_count > 1 and section.settings.show_bars -%}
+    <div class="vr-hero__nav page-width">
+      <div class="vr-hero__bars" role="group" aria-label="Slides">
+        {%- for block in slides -%}
+          <button
+            type="button"
+            class="vr-hero__bar{% if forloop.first %} is-current{% endif %}"
+            data-go="{{ forloop.index0 }}"
+            aria-label="Show slide {{ forloop.index }} of {{ slide_count }}"
+            {% if forloop.first %}
+              aria-current="true"
+            {% endif %}
+          >
+            <span class="vr-hero__fill"></span>
+          </button>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.autoplay -%}
+        <button
+          type="button"
+          class="vr-hero__pause"
+          data-pause
+          aria-label="Pause slideshow"
+          data-label-pause="Pause slideshow"
+          data-label-play="Play slideshow"
+        >
+          <svg class="vr-hero__icon-pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
+            <rect x="3" y="2" width="3" height="12" rx="0.6" fill="currentColor"/><rect x="10" y="2" width="3" height="12" rx="0.6" fill="currentColor"/>
+          </svg>
+          <svg class="vr-hero__icon-play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
+            <path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/>
+          </svg>
+        </button>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</vr-hero>
+
+{% schema %}
+{
+  "name": "Hero slideshow",
+  "tag": "section",
+  "class": "section section-vr-hero",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Name for screen readers",
+      "default": "Featured"
+    },
+    {
+      "type": "header",
+      "content": "Slideshow"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Change slides automatically",
+      "info": "Pauses while the shopper points at the text or bars, and has a pause button.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Time per slide",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bars",
+      "label": "Show progress bars",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "bars_position",
+      "label": "Progress bars position",
+      "default": "top",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "slow_zoom",
+      "label": "Slow zoom on photos",
+      "info": "Off for shoppers who prefer reduced motion.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Height on desktop",
+      "default": "large",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "full",
+          "label": "Full screen"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Height on phones",
+      "default": "large",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "full",
+          "label": "Full screen"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Text position",
+      "default": "bottom-left",
+      "options": [
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom centre"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle centre"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_alignment",
+      "label": "Text alignment on phones",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "overlay_style",
+      "label": "Shade behind text",
+      "default": "fade",
+      "options": [
+        {
+          "value": "fade",
+          "label": "Fade from the text side"
+        },
+        {
+          "value": "even",
+          "label": "Even"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Shade strength",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 45
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "large",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "First slide heading tag",
+      "info": "For SEO. H1 suits the homepage hero. Other slides use H2.",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        },
+        {
+          "value": "p",
+          "label": "p"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set. Background shows only on slides without a photo."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Use custom colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "colors_icon",
+      "label": "Icon",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "colors_button_label",
+      "label": "Solid button label",
+      "default": "#641E35"
+    },
+    {
+      "type": "color",
+      "id": "colors_button_background",
+      "label": "Solid button background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "colors_text",
+      "label": "Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "colors_background",
+      "label": "Background",
+      "default": "#641E35"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient_background",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "colors_highlight",
+      "label": "Highlight",
+      "info": "Small label above the heading.",
+      "default": "#EBD8D5"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Landscape, at least 2000 px wide. Set the focal point so faces stay in view."
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Photo on phones",
+          "info": "Optional. Portrait works best, e.g. 1100 × 1600 px."
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Optional. Plays muted on a loop instead of the photo."
+        },
+        {
+          "type": "select",
+          "id": "text_tone",
+          "label": "Text colour on this slide",
+          "info": "Use Dark on bright photos.",
+          "default": "scheme",
+          "options": [
+            {
+              "value": "scheme",
+              "label": "From colour scheme"
+            },
+            {
+              "value": "light",
+              "label": "Light"
+            },
+            {
+              "value": "dark",
+              "label": "Dark"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Small label",
+          "default": "Since 1993"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Handwoven sarees, made to be kept"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Pure silks and pashminas, each with its blouse piece."
+        },
+        {
+          "type": "header",
+          "content": "Buttons"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button",
+          "default": "Explore collection"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Second link",
+          "info": "Shown as underlined text next to the button.",
+          "default": "Wedding edit"
+        },
+        {
+          "type": "url",
+          "id": "link_link",
+          "label": "Second link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero slideshow",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "The wedding edit",
+            "heading": "Silks for the big day",
+            "text": "Banarasi and Kanjivaram weaves in rich, festive colours.",
+            "button_label": "Shop wedding sarees",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "New arrivals",
+            "heading": "Soft pashminas for every day",
+            "text": "Light, warm and easy to drape.",
+            "button_label": "Shop new arrivals",
+            "link_label": ""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
