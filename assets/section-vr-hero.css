@@ -167,9 +167,11 @@
 }
 
 /* ---------- Shade behind the text ---------- */
-.vr-hero__overlay {
+/* .vr-hero prefix beats Dawn's "div:empty { display: none }", which hid this empty layer */
+.vr-hero .vr-hero__overlay {
   position: absolute;
   inset: 0;
+  display: block;
   pointer-events: none;
 }
 
