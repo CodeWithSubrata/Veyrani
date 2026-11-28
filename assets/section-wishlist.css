@@ -501,3 +501,12 @@ vr-rail[hidden],
   scroll-snap-align: start;
   min-width: 0;
 }
+
+/* Recently viewed cards come from recent-card.liquid with Dawn's .grid__item class,
+   which sets width: 25%. Inside a rail column the card must fill its column instead. */
+.vr-rail__track > .vr-rail__item,
+.vr-rail__track > .grid__item {
+  width: auto;
+  max-width: none;
+  flex: none;
+}
