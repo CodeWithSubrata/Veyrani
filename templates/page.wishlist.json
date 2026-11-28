@@ -38,7 +38,10 @@
         "share_intro": "Help me choose! My saree shortlist from [store]:",
         "summary_note": "Share your shortlist and decide together.",
         "recommend_eyebrow": "Picked for you",
-        "recent_eyebrow": "You looked at"
+        "recent_eyebrow": "You looked at",
+        "hero_align": "left",
+        "hero_padding_top": 56,
+        "hero_padding_bottom": 48
       }
     }
   },

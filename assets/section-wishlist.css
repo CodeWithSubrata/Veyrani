@@ -19,15 +19,20 @@ vr-rail[hidden],
 }
 
 /* ---------- Editorial header ---------- */
+/* Height comes from the section settings (--hero-pt / --hero-pb); phones use about 2/3 */
 .vr-trunk__hero {
-  padding: 3.6rem 0 3.2rem;
+  padding: calc(var(--hero-pt, 56px) * 0.65) 0 calc(var(--hero-pb, 48px) * 0.65);
   border-bottom: 0.1rem solid rgba(var(--vr-accent), 0.55);
 }
 
 @media screen and (min-width: 750px) {
   .vr-trunk__hero {
-    padding: 5.6rem 0 4.8rem;
+    padding: var(--hero-pt, 56px) 0 var(--hero-pb, 48px);
   }
+}
+
+.vr-trunk__hero--center {
+  text-align: center;
 }
 
 .vr-trunk__title {
