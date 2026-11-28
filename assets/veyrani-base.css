@@ -926,6 +926,28 @@ h1,
   display: none;
 }
 
+/* Square photos keep the phone menu row compact; faces stay in view */
+.vr-drawer-tiles .vr-tile__media {
+  aspect-ratio: 1 / 1;
+}
+
+.vr-drawer-tiles .vr-tile__media img {
+  object-position: center 20%;
+}
+
+/* Stack the phone menu from the top: spare screen space goes below the links,
+   not between the menu items and the tiles */
+#menu-drawer .menu-drawer__navigation-container {
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  align-content: start;
+}
+
+/* Same gap above the tiles as below them */
+#menu-drawer .menu-drawer__navigation:has(+ .vr-drawer-tiles-wrap) {
+  padding-bottom: 0.8rem;
+}
+
 .vr-drawer-links {
   margin: 2rem 3rem 0;
   padding: 1.2rem 0 0;
