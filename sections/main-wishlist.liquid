@@ -372,15 +372,16 @@
           if (this.total) this.total.textContent = this.formatMoney(cents);
         }
 
-        // Formats cents with the store's money format, e.g. "Rs. {{amount}}" or "${{amount}}".
+        // Formats cents with the store's money format (the shop setting with an amount placeholder).
+        // Curly braces are written as \x7b / \x7d so Shopify's Liquid does not treat them as its own code.
         formatMoney(cents) {
-          const format = this.dataset.moneyFormat || '{{amount}}';
+          const format = this.dataset.moneyFormat || '\x7b\x7bamount\x7d\x7d';
           const group = (value, decimals, thousands, decimal) => {
             const [whole, frac] = (value / 100).toFixed(decimals).split('.');
             const withSep = whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
             return frac ? withSep + decimal + frac : withSep;
           };
-          return format.replace(/\{\{\s*(\w+)\s*\}\}/, (match, key) => {
+          return format.replace(/\x7b\x7b\s*(\w+)\s*\x7d\x7d/, (match, key) => {
             switch (key) {
               case 'amount_no_decimals':
                 return group(cents, 0, ',', '.');
