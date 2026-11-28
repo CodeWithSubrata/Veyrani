@@ -12,6 +12,9 @@
   if section.blocks.size > 0
     assign announcement_bar = true
   endif
+
+  assign cc_selector = '#shopify-section-' | append: section.id | append: ' .utility-bar'
+  render 'vr-custom-colors', settings: section.settings, selector: cc_selector, icons: '.vr-ann__btn, .slider-button, .list-social__link'
 -%}
 
 {% if social_icons %}
@@ -252,7 +255,9 @@
   "max_blocks": 12,
   "class": "announcement-bar-section",
   "enabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "settings": [
     {
@@ -261,8 +266,14 @@
       "label": "Message change effect",
       "default": "fade",
       "options": [
-        { "value": "fade", "label": "Fade" },
-        { "value": "slide", "label": "Slide" }
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "slide",
+          "label": "Slide"
+        }
       ]
     },
     {
@@ -280,13 +291,7 @@
       "unit": "s",
       "label": "t:sections.announcement-bar.settings.change_slides_speed.label",
       "default": 5
-    },    
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "scheme-4"
-    },  
+    },
     {
       "type": "checkbox",
       "id": "show_line_separator",
@@ -295,12 +300,53 @@
     },
     {
       "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-4"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Use custom colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "colors_text",
+      "label": "Text",
+      "default": "#E8C98A"
+    },
+    {
+      "type": "color",
+      "id": "colors_background",
+      "label": "Background",
+      "default": "#240A38"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient_background",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "colors_icon",
+      "label": "Arrows and icons",
+      "info": "The arrows beside the messages and the social icons.",
+      "default": "#E8C98A"
+    },
+    {
+      "type": "header",
       "content": "t:sections.announcement-bar.settings.heading_utilities.content"
     },
     {
       "type": "paragraph",
-         "content": "t:sections.announcement-bar.settings.paragraph.content"
-    },             
+      "content": "t:sections.announcement-bar.settings.paragraph.content"
+    },
     {
       "type": "checkbox",
       "id": "show_social",
