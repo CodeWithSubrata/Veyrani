@@ -185,24 +185,55 @@ vr-rail[hidden] {
   color: rgba(var(--color-foreground), 0.6);
 }
 
-/* Theme editor, Recently viewed with no history: slim notice instead of a row */
-.vr-rail--editor-empty .vr-rail__head,
-.vr-rail--editor-empty .vr-rail__track {
-  display: none;
+/* Theme editor, Recently viewed with no history: faded outline cards + "Preview" label */
+.vr-rail--editor-preview {
+  position: relative;
 }
 
-.vr-rail__editor-notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 1.2rem;
-  padding: 1.4rem 1.8rem;
-  border: 0.1rem dashed rgba(var(--color-foreground), 0.3);
+.vr-rail--editor-preview .vr-rail__arrows {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.vr-rail__skeleton {
+  opacity: 0.35;
+}
+
+.vr-rail__skeleton-img {
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.4rem;
+  background-color: rgba(var(--color-foreground), 0.12);
+}
+
+.vr-rail__skeleton-line {
+  display: block;
+  width: 85%;
+  height: 0.9rem;
+  margin-top: 1rem;
+  border-radius: 0.4rem;
+  background-color: rgba(var(--color-foreground), 0.12);
+}
+
+.vr-rail__skeleton-line--short {
+  width: 45%;
+  margin-top: 0.6rem;
+}
+
+.vr-rail__preview-label {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  max-width: calc(100% - 3.2rem);
+  margin: 0;
+  padding: 0.6rem 1.4rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.25);
+  border-radius: 0.4rem;
+  background-color: rgb(var(--color-background));
   font-size: 1.3rem;
-  color: rgba(var(--color-foreground), 0.65);
-}
-
-.vr-rail__editor-notice strong {
-  font-weight: 400;
-  color: rgb(var(--color-foreground));
+  text-align: center;
+  color: rgba(var(--color-foreground), 0.7);
+  pointer-events: none;
 }

@@ -34,7 +34,7 @@
 {%- if source == 'recently_viewed' or has_server_products or request.design_mode -%}
   <div class="color-{{ section.settings.color_scheme }} gradient">
     <vr-rail
-      class="vr-rail page-width section-{{ section.id }}-padding{% if request.design_mode and source == 'recently_viewed' %} vr-rail--editor-empty{% endif %}"
+      class="vr-rail page-width section-{{ section.id }}-padding{% if request.design_mode and source == 'recently_viewed' %} vr-rail--editor-preview{% endif %}"
       style="--rail-desktop: {{ section.settings.columns_desktop }}; --rail-mobile: {{ section.settings.columns_mobile }};"
       {% if source == 'recently_viewed' %}
         data-recent
@@ -85,6 +85,19 @@
               %}
             </li>
           {%- endfor -%}
+        {%- elsif request.design_mode and source == 'recently_viewed' -%}
+          {%- comment -%}
+            Theme editor only: faded outline cards that show the row's layout.
+            Real recently viewed products replace them when there is history.
+          {%- endcomment -%}
+          {%- assign preview_count = section.settings.columns_desktop | plus: 1 -%}
+          {%- for i in (1..preview_count) -%}
+            <li class="vr-rail__item vr-rail__skeleton" aria-hidden="true">
+              <span class="vr-rail__skeleton-img"></span>
+              <span class="vr-rail__skeleton-line"></span>
+              <span class="vr-rail__skeleton-line vr-rail__skeleton-line--short"></span>
+            </li>
+          {%- endfor -%}
         {%- elsif request.design_mode and source == 'collection' -%}
           {%- comment -%} Theme editor only: no collection chosen yet {%- endcomment -%}
           {%- for i in (1..4) -%}
@@ -104,10 +117,9 @@
           Theme editor only: a slim notice instead of fake cards. Shoppers never see this;
           the row stays hidden for them until they have viewed products.
         {%- endcomment -%}
-        <div class="vr-rail__editor-notice" data-rail-editor-notice>
-          <strong>{{ section.settings.heading | strip_html | default: 'Recently viewed' }}</strong>
-          <span>Hidden until the shopper has viewed products. Only visible here in the editor.</span>
-        </div>
+        <p class="vr-rail__preview-label" data-rail-editor-notice>
+          Preview · shoppers see their own viewed products here. Hidden until they have viewed some.
+        </p>
       {%- endif -%}
     </vr-rail>
   </div>
