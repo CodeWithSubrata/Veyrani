@@ -34,7 +34,7 @@
 {%- if source == 'recently_viewed' or has_server_products or request.design_mode -%}
   <div class="color-{{ section.settings.color_scheme }} gradient">
     <vr-rail
-      class="vr-rail page-width section-{{ section.id }}-padding"
+      class="vr-rail page-width section-{{ section.id }}-padding{% if request.design_mode and source == 'recently_viewed' %} vr-rail--editor-empty{% endif %}"
       style="--rail-desktop: {{ section.settings.columns_desktop }}; --rail-mobile: {{ section.settings.columns_mobile }};"
       {% if source == 'recently_viewed' %}
         data-recent
@@ -85,8 +85,8 @@
               %}
             </li>
           {%- endfor -%}
-        {%- elsif request.design_mode -%}
-          {%- comment -%} Theme editor preview: placeholder cards {%- endcomment -%}
+        {%- elsif request.design_mode and source == 'collection' -%}
+          {%- comment -%} Theme editor only: no collection chosen yet {%- endcomment -%}
           {%- for i in (1..4) -%}
             <li class="vr-rail__item">
               <div class="vr-rail__placeholder">{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
@@ -95,10 +95,19 @@
         {%- endif -%}
       </ul>
 
+      {%- if request.design_mode and source == 'collection' and has_server_products == false -%}
+        <p class="vr-rail__editor-note">Choose a collection to show its products here.</p>
+      {%- endif -%}
+
       {%- if request.design_mode and source == 'recently_viewed' -%}
-        <p class="vr-rail__editor-note">
-          Shown to shoppers after they open a few products. Placeholder cards appear here in the editor only.
-        </p>
+        {%- comment -%}
+          Theme editor only: a slim notice instead of fake cards. Shoppers never see this;
+          the row stays hidden for them until they have viewed products.
+        {%- endcomment -%}
+        <div class="vr-rail__editor-notice" data-rail-editor-notice>
+          <strong>{{ section.settings.heading | strip_html | default: 'Recently viewed' }}</strong>
+          <span>Hidden until the shopper has viewed products. Only visible here in the editor.</span>
+        </div>
       {%- endif -%}
     </vr-rail>
   </div>

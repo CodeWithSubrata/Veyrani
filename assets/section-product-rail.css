@@ -184,3 +184,25 @@ vr-rail[hidden] {
   font-size: 1.3rem;
   color: rgba(var(--color-foreground), 0.6);
 }
+
+/* Theme editor, Recently viewed with no history: slim notice instead of a row */
+.vr-rail--editor-empty .vr-rail__head,
+.vr-rail--editor-empty .vr-rail__track {
+  display: none;
+}
+
+.vr-rail__editor-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.2rem;
+  padding: 1.4rem 1.8rem;
+  border: 0.1rem dashed rgba(var(--color-foreground), 0.3);
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.vr-rail__editor-notice strong {
+  font-weight: 400;
+  color: rgb(var(--color-foreground));
+}

@@ -63,6 +63,10 @@ if (!customElements.get('vr-rail')) {
         if (!found.length) return this.updateArrows();
         found.forEach((li) => li.classList.add('vr-rail__item'));
         this.track.replaceChildren(...found);
+        // Theme editor: swap the "hidden until viewed" notice for the real row.
+        this.classList.remove('vr-rail--editor-empty');
+        const notice = this.querySelector('[data-rail-editor-notice]');
+        if (notice) notice.remove();
         this.hidden = false;
         requestAnimationFrame(() => this.updateArrows());
       }
