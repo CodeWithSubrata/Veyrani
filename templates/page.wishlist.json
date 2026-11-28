@@ -15,17 +15,9 @@
         "empty_text": "Tap the heart on any saree to keep it here while you decide.",
         "button_label": "Shop sarees",
         "button_link": "",
-        "recommend_collection": "sarees",
-        "recommend_count": 8,
-        "recommend_heading": "Sarees you might like",
-        "recommend_text": "Handpicked sarees, each with a blouse piece.",
         "color_scheme": "scheme-1",
         "padding_top": 32,
         "padding_bottom": 40,
-        "recent_show": true,
-        "recent_heading": "Recently viewed",
-        "recent_text": "",
-        "recent_count": 8,
         "eyebrow": "Your trunk",
         "empty_meta": "Nothing saved yet",
         "hero_scheme": "scheme-2",
@@ -37,8 +29,6 @@
         "summary_eyebrow": "Your selection",
         "share_intro": "Help me choose! My saree shortlist from [store]:",
         "summary_note": "Share your shortlist and decide together.",
-        "recommend_eyebrow": "Picked for you",
-        "recent_eyebrow": "You looked at",
         "hero_align": "left",
         "hero_padding_top": 56,
         "hero_padding_bottom": 48,
@@ -46,17 +36,51 @@
         "heading_tag": "h1",
         "empty_heading_size": "medium",
         "empty_heading_tag": "h2",
-        "empty_align": "left",
-        "recommend_heading_size": "medium",
-        "recommend_heading_tag": "h2",
-        "recommend_align": "left",
-        "recent_heading_size": "medium",
-        "recent_heading_tag": "h2",
-        "recent_align": "left"
+        "empty_align": "left"
+      }
+    },
+    "picked-for-you": {
+      "type": "vr-product-rail",
+      "settings": {
+        "source": "collection",
+        "collection": "sarees",
+        "products_to_show": 8,
+        "eyebrow": "Picked for you",
+        "heading": "Sarees you might like",
+        "heading_size": "medium",
+        "heading_align": "left",
+        "heading_tag": "h2",
+        "text": "Handpicked sarees, each with a blouse piece.",
+        "columns_desktop": 4,
+        "columns_mobile": "2.2",
+        "color_scheme": "scheme-1",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "recently-viewed": {
+      "type": "vr-product-rail",
+      "settings": {
+        "source": "recently_viewed",
+        "collection": "",
+        "products_to_show": 8,
+        "eyebrow": "You looked at",
+        "heading": "Recently viewed",
+        "heading_size": "medium",
+        "heading_align": "left",
+        "heading_tag": "h2",
+        "text": "",
+        "columns_desktop": 4,
+        "columns_mobile": "2.2",
+        "color_scheme": "scheme-1",
+        "padding_top": 32,
+        "padding_bottom": 48
       }
     }
   },
   "order": [
-    "main"
+    "main",
+    "picked-for-you",
+    "recently-viewed"
   ]
 }

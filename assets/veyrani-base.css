@@ -1088,3 +1088,24 @@ header-drawer > details[open] > summary::before {
     fill: CanvasText !important;
   }
 }
+
+/* ---------- Shared heading (snippets/vr-heading.liquid) ---------- */
+.vr-h {
+  margin: 0;
+}
+
+.vr-h--left {
+  text-align: left;
+}
+
+.vr-h--center {
+  text-align: center;
+}
+
+.vr-h--right {
+  text-align: right;
+}
+
+.vr-h em {
+  font-style: italic;
+}
