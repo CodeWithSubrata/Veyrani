@@ -7,7 +7,8 @@
   colors_button_label, colors_button_background, colors_text, colors_background (color),
   gradient_background (color_background), colors_highlight. Every picker is optional:
   a section only adds the ones it uses, and an empty picker keeps the scheme's colour.
-  A gradient replaces the solid background when set.
+  A gradient replaces the solid background when set. Outline (secondary) buttons follow
+  Text and Background, the same way Dawn's colour schemes set them.
 
   @param {object} settings - section.settings
   @param {string} selector - CSS selector of the element that carries the colour scheme class.
@@ -42,9 +43,11 @@
       {%- if c_text != blank %}
         --color-foreground: {{ c_text.red }}, {{ c_text.green }}, {{ c_text.blue }};
         --color-link: {{ c_text.red }}, {{ c_text.green }}, {{ c_text.blue }};
+        --color-secondary-button-text: {{ c_text.red }}, {{ c_text.green }}, {{ c_text.blue }};
       {%- endif -%}
       {%- if c_bg != blank %}
         --color-background: {{ c_bg.red }}, {{ c_bg.green }}, {{ c_bg.blue }};
+        --color-secondary-button: {{ c_bg.red }}, {{ c_bg.green }}, {{ c_bg.blue }};
         --gradient-background: {{ c_bg }};
       {%- endif -%}
       {%- if c_gradient != blank %}
