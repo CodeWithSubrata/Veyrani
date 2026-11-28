@@ -358,14 +358,20 @@
   gap: 1.2rem;
 }
 
+.vr-hero--bottom-center .vr-hero__nav,
+.vr-hero--middle-center .vr-hero__nav {
+  justify-content: center;
+}
+
 .vr-hero--bars-bottom .vr-hero__nav {
   top: auto;
   bottom: 2rem;
 }
 
+/* A third of the content width (the space beside the pause button), lined up with the text */
 .vr-hero__bars {
   display: flex;
-  flex: 1;
+  flex: 0 0 calc((100% - 4.4rem) / 3);
   gap: 0.6rem;
   /* stays visible on bright photos */
   filter: drop-shadow(0 0 0.2rem rgba(0, 0, 0, 0.35));
@@ -529,6 +535,14 @@
 
   .vr-hero__nav {
     top: calc(var(--hero-top) + 0.8rem);
+  }
+
+  .vr-hero--m-left .vr-hero__nav {
+    justify-content: flex-start;
+  }
+
+  .vr-hero--m-center .vr-hero__nav {
+    justify-content: center;
   }
 }
 
