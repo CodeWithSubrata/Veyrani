@@ -8,6 +8,8 @@
   min-height: 42rem;
   overflow: hidden;
   color: rgb(var(--color-foreground));
+  /* Keep the slides, text and bars layered inside the hero, so they never show above the header or its menus */
+  isolation: isolate;
 }
 
 /* Under the transparent homepage header: keep the bars and text clear of it */
