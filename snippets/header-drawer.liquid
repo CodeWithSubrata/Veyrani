@@ -165,6 +165,22 @@
               {%- endfor -%}
             </ul>
             </div>
+            <script>
+              // Phones: load the menu tile photos quietly after the page has loaded, so the
+              // first menu opening doesn't stall while they download (that caused a flicker).
+              (() => {
+                if (!window.matchMedia('(max-width: 989px)').matches) return;
+                const load = () =>
+                  document.querySelectorAll('.vr-drawer-tiles img[loading="lazy"]').forEach((img) => {
+                    img.addEventListener('load', () => img.decode && img.decode().catch(() => {}), { once: true });
+                    img.loading = 'eager';
+                  });
+                const idle = () =>
+                  'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1500);
+                if (document.readyState === 'complete') idle();
+                else window.addEventListener('load', idle, { once: true });
+              })();
+            </script>
           {%- endif -%}
 
           <ul class="vr-drawer-links list-unstyled" role="list">

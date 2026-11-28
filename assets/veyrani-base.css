@@ -1022,6 +1022,33 @@ h1,
   transition: transform 0.45s var(--vr-ease-out), opacity 0.35s ease, visibility 0s;
 }
 
+/* Dawn opens <details> and adds .menu-opening a moment later; if both land in the same
+   frame a transition has nothing to start from and the menu pops in (a flicker).
+   An animation always plays from the start. */
+.js header-drawer details[open].menu-opening > .menu-drawer {
+  animation: vr-menu-in 0.45s var(--vr-ease-out) both;
+}
+
+@keyframes vr-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes vr-menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vr-item-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+}
+
 /* Phone menu covers 85% of the width (at most 40rem); the page shows dimmed beside it
    and tapping the shade closes the menu. */
 @media screen and (max-width: 749px) {
@@ -1030,10 +1057,10 @@ h1,
   }
 }
 
-/* The shade fades in with the menu and out as it closes (Dawn's shade only switched on/off).
-   Dawn keeps <details> open while the menu closes, so the shade can fade out too. */
+/* The shade always exists (invisible) and fades in and out together with the menu,
+   so it never pops in late. Tapping it closes the menu. */
 @media screen and (max-width: 989px) {
-  .js header-drawer details[open] > summary.header__icon--menu::before {
+  .js header-drawer summary.header__icon--menu::before {
     content: '';
     position: absolute;
     top: 100%;
@@ -1043,20 +1070,16 @@ h1,
     height: calc(var(--viewport-height, 100vh) - (var(--header-bottom-position, 100%)));
     background: rgba(20, 10, 14, 0.45);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
   }
 
-  .js header-drawer details[open].menu-opening > summary.header__icon--menu::before {
+  .js header-drawer details.menu-opening > summary.header__icon--menu::before {
     opacity: 1;
-    transition: opacity 0.4s ease;
-    /* The shade appears at the same moment it is shown, so fade it in with an animation */
-    animation: vr-shade-in 0.4s ease;
-  }
-}
-
-@keyframes vr-shade-in {
-  from {
-    opacity: 0;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.4s ease, visibility 0s;
   }
 }
 
@@ -1077,18 +1100,19 @@ h1,
   opacity: 1;
   transform: none;
   transition: opacity 0.5s ease, transform 0.5s var(--vr-ease-out);
+  animation: vr-item-up 0.5s var(--vr-ease-out) both;
 }
 
-.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(1) { transition-delay: 0.1s; }
-.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(2) { transition-delay: 0.14s; }
-.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(3) { transition-delay: 0.18s; }
-.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(4) { transition-delay: 0.22s; }
-.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(5) { transition-delay: 0.26s; }
-.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(6) { transition-delay: 0.3s; }
-.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(n + 7) { transition-delay: 0.34s; }
-.js header-drawer details.menu-opening > .menu-drawer .vr-drawer-tiles { transition-delay: 0.3s; }
-.js header-drawer details.menu-opening > .menu-drawer .vr-drawer-links { transition-delay: 0.36s; }
-.js header-drawer details.menu-opening > .menu-drawer .menu-drawer__utility-links { transition-delay: 0.4s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(1) { transition-delay: 0.1s; animation-delay: 0.1s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(2) { transition-delay: 0.14s; animation-delay: 0.14s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(3) { transition-delay: 0.18s; animation-delay: 0.18s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(4) { transition-delay: 0.22s; animation-delay: 0.22s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(5) { transition-delay: 0.26s; animation-delay: 0.26s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(6) { transition-delay: 0.3s; animation-delay: 0.3s; }
+.js header-drawer details.menu-opening .menu-drawer__menu > li:nth-child(n + 7) { transition-delay: 0.34s; animation-delay: 0.34s; }
+.js header-drawer details.menu-opening > .menu-drawer .vr-drawer-tiles { transition-delay: 0.3s; animation-delay: 0.3s; }
+.js header-drawer details.menu-opening > .menu-drawer .vr-drawer-links { transition-delay: 0.36s; animation-delay: 0.36s; }
+.js header-drawer details.menu-opening > .menu-drawer .menu-drawer__utility-links { transition-delay: 0.4s; animation-delay: 0.4s; }
 
 /* Sub-menu items: visible as soon as the sub-menu slides in */
 .js header-drawer .menu-drawer__submenu .menu-drawer__menu > li {
@@ -1100,6 +1124,10 @@ h1,
 /* Shoppers whose device asks for less motion: no sliding, but a soft fade
    instead of an instant jump. Skipped when "Always slide the phone menu" is on. */
 @media (prefers-reduced-motion: reduce) {
+  .js header-drawer:not(.vr-force-motion) details[open].menu-opening > .menu-drawer {
+    animation-name: vr-menu-fade;
+  }
+
   .js header-drawer:not(.vr-force-motion) details[open] > .menu-drawer,
   .js header-drawer:not(.vr-force-motion) details[open] .menu-drawer__submenu {
     transition: opacity 0.3s ease, visibility 0.3s !important;
@@ -1120,6 +1148,7 @@ h1,
   .js header-drawer:not(.vr-force-motion) .vr-drawer-links,
   .js header-drawer:not(.vr-force-motion) .menu-drawer__utility-links {
     transition: none !important;
+    animation: none !important;
     opacity: 1;
     transform: none;
   }
