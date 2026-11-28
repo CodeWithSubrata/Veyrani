@@ -44,6 +44,7 @@
     },
     "picked-for-you": {
       "type": "vr-product-rail",
+      "name": "Sarees you might like",
       "settings": {
         "source": "collection",
         "collection": "sarees",
@@ -63,6 +64,7 @@
     },
     "recently-viewed": {
       "type": "vr-product-rail",
+      "name": "Recently viewed",
       "settings": {
         "source": "recently_viewed",
         "collection": "",
