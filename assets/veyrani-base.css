@@ -1109,3 +1109,8 @@ header-drawer > details[open] > summary::before {
 .vr-h em {
   font-style: italic;
 }
+
+/* span/div headings should still sit on their own line like a heading */
+span.vr-h {
+  display: block;
+}

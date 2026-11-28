@@ -2,7 +2,7 @@
   Shared heading with editable size, alignment and HTML tag (for SEO).
 
   @param {string} text - Heading text (plain or inline rich text).
-  @param {string} [tag] - h1, h2, h3, h4, h5, h6 or p. Defaults to h2.
+  @param {string} [tag] - h1, h2, h3, h4, h5, h6, div, span or p. Defaults to h2.
   @param {string} [size] - small, medium or large. Defaults to medium.
   @param {string} [align] - left, center or right. Defaults to left.
   @param {string} [class] - Extra classes for the element.
@@ -12,7 +12,8 @@
 {% enddoc %}
 {%- liquid
   assign h_tag = tag | default: 'h2'
-  unless 'h1,h2,h3,h4,h5,h6,p' contains h_tag
+  assign allowed_tags = 'h1,h2,h3,h4,h5,h6,div,span,p' | split: ','
+  unless allowed_tags contains h_tag
     assign h_tag = 'h2'
   endunless
   assign h_size = size | default: 'medium'
