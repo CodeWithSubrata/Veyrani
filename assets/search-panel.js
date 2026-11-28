@@ -49,8 +49,11 @@ if (!customElements.get('vr-search-panel')) {
           if (event.target === this.dialog) this.close();
         });
 
-        // Escape key: let the dialog close itself, then tidy up.
-        this.dialog.addEventListener('cancel', () => this.afterClose());
+        // Escape key: close with the fade-out instead of the browser's instant close.
+        this.dialog.addEventListener('cancel', (event) => {
+          event.preventDefault();
+          this.close();
+        });
         this.dialog.addEventListener('close', () => this.afterClose());
 
         this.input.addEventListener('input', () => {
@@ -65,6 +68,8 @@ if (!customElements.get('vr-search-panel')) {
 
       open(trigger) {
         this.trigger = trigger;
+        // Reopened while the close fade is still running: stop closing.
+        if (this.closing) this.finishClose(false);
         if (!this.dialog.open) this.dialog.showModal();
         document.documentElement.classList.add('vr-sp-open');
         this.input.focus();
@@ -73,9 +78,30 @@ if (!customElements.get('vr-search-panel')) {
         if (!this.recentLoaded) this.loadRecent();
       }
 
+      // Plays the fade-out (.is-closing in component-search-panel.css), then closes the dialog.
       close() {
-        if (this.dialog.open) this.dialog.close();
-        this.afterClose();
+        if (!this.dialog.open) return this.afterClose();
+        if (this.closing) return;
+        this.closing = true;
+        this.dialog.classList.add('is-closing');
+        const done = (event) => {
+          if (event && event.target !== this.dialog) return;
+          this.finishClose(true);
+        };
+        this.onCloseEnd = done;
+        this.dialog.addEventListener('animationend', done);
+        // Fallback if no animation runs (e.g. animations switched off).
+        this.closeTimer = setTimeout(done, 350);
+      }
+
+      finishClose(closeDialog) {
+        clearTimeout(this.closeTimer);
+        if (this.onCloseEnd) this.dialog.removeEventListener('animationend', this.onCloseEnd);
+        this.onCloseEnd = null;
+        this.closing = false;
+        this.dialog.classList.remove('is-closing');
+        if (closeDialog && this.dialog.open) this.dialog.close();
+        if (closeDialog) this.afterClose();
       }
 
       afterClose() {

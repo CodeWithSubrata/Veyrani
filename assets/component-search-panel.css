@@ -18,25 +18,69 @@ html.vr-sp-open {
   flex-direction: column;
 }
 
+/* Open: fade in and settle down. Close (.is-closing, set by search-panel.js): fade out and lift.
+   The dark backdrop fades with it. Reduced motion keeps a soft fade with no movement. */
 .vr-sp[open] {
   display: flex;
-  animation: vr-sp-in var(--duration-default, 0.2s) ease;
+  animation: vr-sp-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .vr-sp::backdrop {
   background: rgba(20, 10, 14, 0.5);
 }
 
+.vr-sp[open]::backdrop {
+  animation: vr-sp-fade 0.3s ease both;
+}
+
+.vr-sp.is-closing {
+  animation: vr-sp-out 0.2s ease-in both;
+  pointer-events: none;
+}
+
+.vr-sp.is-closing::backdrop {
+  animation: vr-sp-fade-out 0.2s ease-in both;
+}
+
+/* Swapping between the starting view and results */
+.vr-sp__idle:not([hidden]),
+.vr-sp__results:not([hidden]) {
+  animation: vr-sp-fade 0.15s ease both;
+}
+
 @keyframes vr-sp-in {
   from {
+    opacity: 0;
+    transform: translateY(-1.2rem) scale(0.985);
+  }
+}
+
+@keyframes vr-sp-out {
+  to {
     opacity: 0;
     transform: translateY(-0.8rem);
   }
 }
 
+@keyframes vr-sp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vr-sp-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vr-sp[open] {
-    animation: none;
+    animation-name: vr-sp-fade;
+  }
+
+  .vr-sp.is-closing {
+    animation-name: vr-sp-fade-out;
   }
 }
 
