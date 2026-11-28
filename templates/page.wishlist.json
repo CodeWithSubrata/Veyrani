@@ -30,13 +30,16 @@
         "share_intro": "Help me choose! My saree shortlist from [store]:",
         "summary_note": "Share your shortlist and decide together.",
         "hero_align": "left",
-        "hero_padding_top": 56,
-        "hero_padding_bottom": 48,
+        "hero_padding_top": 4,
+        "hero_padding_bottom": 8,
         "heading_size": "medium",
         "heading_tag": "h1",
         "empty_heading_size": "medium",
         "empty_heading_tag": "h2",
-        "empty_align": "left"
+        "empty_align": "left",
+        "empty_collections": [
+          "sarees"
+        ]
       }
     },
     "picked-for-you": {
