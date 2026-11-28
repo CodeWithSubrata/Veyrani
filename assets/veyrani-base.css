@@ -894,8 +894,8 @@ h1,
 .vr-drawer-tiles {
   display: grid;
   grid-auto-flow: column;
-  /* Three tiles fit across the menu (more scroll sideways) */
-  grid-auto-columns: calc((100% - 2rem) / 3);
+  /* Three compact tiles side by side (more scroll sideways); photos keep the 4:5 shape of the size guide */
+  grid-auto-columns: 8.8rem;
   gap: 1rem;
   margin: 1.6rem 0 0;
   padding: 0 0 0.4rem;
@@ -924,15 +924,6 @@ h1,
 /* The whole tile is a link, so the phone menu shows only the title */
 .vr-drawer-tiles .vr-tile__caption {
   display: none;
-}
-
-/* Square photos keep the phone menu row compact; faces stay in view */
-.vr-drawer-tiles .vr-tile__media {
-  aspect-ratio: 1 / 1;
-}
-
-.vr-drawer-tiles .vr-tile__media img {
-  object-position: center 20%;
 }
 
 /* Stack the phone menu from the top: spare screen space goes below the links,
