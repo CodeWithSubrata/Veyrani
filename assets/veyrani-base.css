@@ -894,8 +894,9 @@ h1,
 .vr-drawer-tiles {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 42%;
-  gap: 1.2rem;
+  /* Three tiles fit across the menu (more scroll sideways) */
+  grid-auto-columns: calc((100% - 2rem) / 3);
+  gap: 1rem;
   margin: 1.6rem 0 0;
   padding: 0 0 0.4rem;
   padding-inline: 3rem;
@@ -916,7 +917,13 @@ h1,
 }
 
 .vr-drawer-tiles .vr-tile__title {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+/* The whole tile is a link, so the phone menu shows only the title */
+.vr-drawer-tiles .vr-tile__caption {
+  display: none;
 }
 
 .vr-drawer-links {
