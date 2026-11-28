@@ -18,7 +18,10 @@
 
 <div class="vr-trunk color-{{ section.settings.color_scheme }} gradient">
   {%- comment -%} Editorial header {%- endcomment -%}
-  <header class="vr-trunk__hero color-{{ section.settings.hero_scheme }} gradient">
+  <header
+    class="vr-trunk__hero vr-trunk__hero--{{ section.settings.hero_align | default: 'left' }} color-{{ section.settings.hero_scheme }} gradient"
+    style="--hero-pt: {{ section.settings.hero_padding_top | default: 56 }}px; --hero-pb: {{ section.settings.hero_padding_bottom | default: 48 }}px;"
+  >
     <div class="page-width">
       {%- if section.settings.eyebrow != blank -%}
         <p class="vr-trunk__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -514,6 +517,37 @@
       "id": "hero_scheme",
       "label": "Header colour scheme",
       "default": "scheme-2"
+    },
+    {
+      "type": "select",
+      "id": "hero_align",
+      "label": "Header text alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Centre" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_top",
+      "label": "Header space above",
+      "info": "Phones use about two thirds of this.",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_bottom",
+      "label": "Header space below",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
     },
     {
       "type": "header",
