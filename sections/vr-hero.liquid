@@ -193,7 +193,7 @@
           </button>
         {%- endfor -%}
       </div>
-      {%- if section.settings.autoplay -%}
+      {%- if section.settings.autoplay and section.settings.show_pause -%}
         <button
           type="button"
           class="vr-hero__pause"
@@ -285,6 +285,13 @@
           "label": "Left"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pause",
+      "label": "Show pause button",
+      "info": "Recommended for accessibility. Without it, the slideshow still pauses while shoppers point at or tab to the text and bars.",
+      "default": true
     },
     {
       "type": "checkbox",
