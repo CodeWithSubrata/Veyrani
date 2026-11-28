@@ -16,56 +16,85 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div class="vr-trunk color-{{ section.settings.color_scheme }} gradient">
+  {%- comment -%} Editorial header {%- endcomment -%}
+  <header class="vr-trunk__hero color-{{ section.settings.hero_scheme }} gradient">
+    <div class="page-width">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="vr-trunk__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="vr-trunk__title">{{ section.settings.heading | escape }}</h1>
+      <p class="vr-trunk__meta" data-wl-meta>{{ section.settings.empty_meta | escape }}</p>
+    </div>
+  </header>
+
   <vr-wishlist-page
-    class="vr-wl page-width section-{{ section.id }}-padding"
-    data-share-title="{{ section.settings.share_title | default: shop.name | escape }}"
+    class="vr-trunk__body page-width section-{{ section.id }}-padding"
+    data-default-view="{{ section.settings.default_view }}"
+    data-meta="{{ section.settings.note | escape }}"
+    data-empty-meta="{{ section.settings.empty_meta | escape }}"
     data-item-singular="{{ section.settings.item_singular | escape }}"
     data-item-plural="{{ section.settings.item_plural | escape }}"
+    data-label-add="{{ section.settings.item_add_label | escape }}"
+    data-label-remove="{{ section.settings.item_remove_label | escape }}"
+    data-share-intro="{{ section.settings.share_intro | escape }}"
+    data-share-title="{{ section.settings.share_title | default: shop.name | escape }}"
+    data-money-format="{{ shop.money_format | strip_html | escape }}"
   >
-    {%- if section.settings.show_breadcrumb -%}
-      <nav class="vr-wl__crumbs" aria-label="Breadcrumb">
-        <a href="{{ routes.root_url }}">{{ section.settings.home_label | default: 'Home' | escape }}</a>
-        <span class="sep" aria-hidden="true">/</span>
-        <span aria-current="page">{{ page.title | default: section.settings.heading | escape }}</span>
-      </nav>
-    {%- endif -%}
-
-    <div class="vr-wl__head">
-      <div>
-        <h1 class="vr-wl__title">
-          {{ section.settings.heading | escape }}
-          <span class="vr-wl__n" data-wl-count hidden></span>
-        </h1>
-        {%- if section.settings.note != blank -%}
-          <p class="vr-wl__note" data-wl-has-items hidden>{{ section.settings.note | escape }}</p>
-        {%- endif -%}
+    <div class="vr-trunk__layout" data-wl-has-items hidden>
+      <div class="vr-trunk__main">
+        <div class="vr-trunk__toolbar">
+          <div class="vr-trunk__views" role="group" aria-label="View">
+            <button type="button" class="vr-trunk__view" data-view="list" aria-pressed="true">
+              {{- section.settings.list_label | escape -}}
+            </button>
+            <button type="button" class="vr-trunk__view" data-view="grid" aria-pressed="false">
+              {{- section.settings.grid_label | escape -}}
+            </button>
+          </div>
+        </div>
+        <ul class="vr-trunk__list" role="list" data-wl-grid aria-label="{{ section.settings.heading | escape }}"></ul>
       </div>
-      <div class="vr-wl__actions" data-wl-has-items hidden>
-        <button type="button" class="button vr-wl__btn" data-wl-add-all>{{ section.settings.add_all_label | escape }}</button>
+
+      <aside class="vr-trunk__summary" aria-label="{{ section.settings.summary_eyebrow | escape }}">
+        <p class="vr-trunk__eyebrow">{{ section.settings.summary_eyebrow | escape }}</p>
+        <dl class="vr-trunk__totals">
+          <dt data-wl-count></dt>
+          <dd data-wl-total></dd>
+        </dl>
+        <button type="button" class="button button--full-width vr-trunk__cta" data-wl-add-all>
+          {{- section.settings.add_all_label | escape -}}
+        </button>
         {%- if section.settings.show_whatsapp -%}
-          <a class="button button--secondary vr-wl__btn" href="#" target="_blank" rel="noopener" data-wl-share>
+          <a
+            class="button button--secondary button--full-width vr-trunk__cta"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            data-wl-share
+          >
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16">
               <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>
             </svg>
             {{ section.settings.whatsapp_label | escape }}
           </a>
         {%- endif -%}
-      </div>
+        {%- if section.settings.summary_note != blank -%}
+          <p class="vr-trunk__note">{{ section.settings.summary_note | escape }}</p>
+        {%- endif -%}
+      </aside>
     </div>
 
-    <ul
-      class="grid product-grid vr-wl__grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
-      role="list"
-      data-wl-grid
-      aria-label="Saved products"
-    ></ul>
-
-    <div class="vr-wl__empty" data-wl-empty hidden>
-      <span class="vr-wl__empty-icon" aria-hidden="true">{{ 'icon-wishlist.svg' | inline_asset_content }}</span>
-      <h2 class="vr-wl__empty-title">{{ section.settings.empty_heading | escape }}</h2>
-      <p>{{ section.settings.empty_text | escape }}</p>
-      {%- if section.settings.button_label != blank -%}
+    <div class="vr-trunk__empty" data-wl-empty hidden>
+      <h2 class="vr-trunk__empty-title">{{ section.settings.empty_heading | escape }}</h2>
+      <p class="vr-trunk__empty-text">{{ section.settings.empty_text | escape }}</p>
+      {%- if section.settings.empty_collections.size > 0 -%}
+        <ul class="vr-trunk__chips" role="list">
+          {%- for c in section.settings.empty_collections limit: 4 -%}
+            <li><a class="vr-trunk__chip" href="{{ c.url }}">{{ c.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- elsif section.settings.button_label != blank -%}
         <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="button">
           {{- section.settings.button_label | escape -}}
         </a>
@@ -73,23 +102,36 @@
     </div>
 
     <noscript>
-      <p class="vr-wl__empty">Please turn on JavaScript to see your wishlist.</p>
+      <p class="vr-trunk__empty-text">Please turn on JavaScript to see your saved sarees.</p>
     </noscript>
   </vr-wishlist-page>
 
+  {%- comment -%} Picked for you {%- endcomment -%}
   {%- assign rec = section.settings.recommend_collection -%}
   {%- if rec != blank and rec.products.size > 0 and section.settings.recommend_count > 0 -%}
-    <div class="vr-wl-rec page-width section-{{ section.id }}-padding">
-      <h2 class="vr-wl-rec__title">{{ section.settings.recommend_heading | escape }}</h2>
-      {%- if section.settings.recommend_text != blank -%}
-        <p class="vr-wl-rec__sub">{{ section.settings.recommend_text | escape }}</p>
-      {%- endif -%}
-      <ul
-        class="grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--4-col-desktop"
-        role="list"
-      >
+    <vr-rail class="vr-rail page-width section-{{ section.id }}-padding">
+      <div class="vr-rail__head">
+        <div>
+          {%- if section.settings.recommend_eyebrow != blank -%}
+            <p class="vr-trunk__eyebrow">{{ section.settings.recommend_eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 class="vr-rail__title">{{ section.settings.recommend_heading | escape }}</h2>
+          {%- if section.settings.recommend_text != blank -%}
+            <p class="vr-rail__sub">{{ section.settings.recommend_text | escape }}</p>
+          {%- endif -%}
+        </div>
+        <div class="vr-rail__arrows">
+          <button type="button" class="vr-rail__arrow" data-rail-prev aria-label="Previous">
+            <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+          </button>
+          <button type="button" class="vr-rail__arrow" data-rail-next aria-label="Next">
+            <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+          </button>
+        </div>
+      </div>
+      <ul class="vr-rail__track" role="list" data-rail-track>
         {%- for product in rec.products limit: section.settings.recommend_count -%}
-          <li class="grid__item">
+          <li class="vr-rail__item">
             {% render 'card-product',
               card_product: product,
               media_aspect_ratio: 'portrait',
@@ -99,47 +141,75 @@
           </li>
         {%- endfor -%}
       </ul>
-    </div>
+    </vr-rail>
   {%- endif -%}
 
+  {%- comment -%} Recently viewed (filled in the browser) {%- endcomment -%}
   {%- if section.settings.recent_show -%}
-    <vr-recently-viewed
-      class="vr-wl-rec vr-wl-recent page-width section-{{ section.id }}-padding"
+    <vr-rail
+      class="vr-rail page-width section-{{ section.id }}-padding"
+      data-recent
       data-limit="{{ section.settings.recent_count }}"
       hidden
     >
-      <h2 class="vr-wl-rec__title">{{ section.settings.recent_heading | escape }}</h2>
-      {%- if section.settings.recent_text != blank -%}
-        <p class="vr-wl-rec__sub">{{ section.settings.recent_text | escape }}</p>
-      {%- endif -%}
-      <ul
-        class="grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--4-col-desktop"
-        role="list"
-        data-recent-grid
-        aria-label="{{ section.settings.recent_heading | escape }}"
-      ></ul>
-    </vr-recently-viewed>
+      <div class="vr-rail__head">
+        <div>
+          {%- if section.settings.recent_eyebrow != blank -%}
+            <p class="vr-trunk__eyebrow">{{ section.settings.recent_eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 class="vr-rail__title">{{ section.settings.recent_heading | escape }}</h2>
+          {%- if section.settings.recent_text != blank -%}
+            <p class="vr-rail__sub">{{ section.settings.recent_text | escape }}</p>
+          {%- endif -%}
+        </div>
+        <div class="vr-rail__arrows">
+          <button type="button" class="vr-rail__arrow" data-rail-prev aria-label="Previous">
+            <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+          </button>
+          <button type="button" class="vr-rail__arrow" data-rail-next aria-label="Next">
+            <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+          </button>
+        </div>
+      </div>
+      <ul class="vr-rail__track" role="list" data-rail-track></ul>
+    </vr-rail>
   {%- endif -%}
 </div>
 
 <script>
-  // Recently viewed: product handles saved by layout/theme.liquid on product pages.
-  if (!customElements.get('vr-recently-viewed')) {
+  // Swipeable product rows with arrow buttons. Rows marked data-recent are filled
+  // from the "Recently viewed" list that product pages save in this browser.
+  if (!customElements.get('vr-rail')) {
     customElements.define(
-      'vr-recently-viewed',
+      'vr-rail',
       class extends HTMLElement {
-        async connectedCallback() {
+        connectedCallback() {
+          this.track = this.querySelector('[data-rail-track]');
+          this.prev = this.querySelector('[data-rail-prev]');
+          this.next = this.querySelector('[data-rail-next]');
+          const page = (dir) => this.track.scrollBy({ left: dir * this.track.clientWidth * 0.9, behavior: 'smooth' });
+          this.prev.addEventListener('click', () => page(-1));
+          this.next.addEventListener('click', () => page(1));
+          this.track.addEventListener('scroll', () => this.updateArrows(), { passive: true });
+          if (this.hasAttribute('data-recent')) this.loadRecent();
+          else this.updateArrows();
+        }
+
+        updateArrows() {
+          const max = this.track.scrollWidth - this.track.clientWidth - 2;
+          this.prev.disabled = this.track.scrollLeft <= 2;
+          this.next.disabled = this.track.scrollLeft >= max;
+          this.classList.toggle('vr-rail--static', max <= 0);
+        }
+
+        async loadRecent() {
           const KEY = 'vr-recent';
           let handles = [];
           try {
             handles = JSON.parse(localStorage.getItem(KEY)) || [];
-          } catch (e) {
-            handles = [];
-          }
-          const limit = Number(this.dataset.limit) || 4;
-          handles = handles.slice(0, limit);
+          } catch (e) {}
+          handles = handles.slice(0, Number(this.dataset.limit) || 8);
           if (!handles.length) return;
-
           const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
           const cards = await Promise.all(
             handles.map((h) =>
@@ -151,8 +221,6 @@
                 .catch(() => null)
             )
           );
-
-          // Forget products that were deleted or unpublished.
           const missing = handles.filter((h, i) => !cards[i]);
           if (missing.length) {
             try {
@@ -160,35 +228,51 @@
               localStorage.setItem(KEY, JSON.stringify(all.filter((h) => !missing.includes(h))));
             } catch (e) {}
           }
-
           const found = cards.filter(Boolean);
           if (!found.length) return;
-          this.querySelector('[data-recent-grid]').replaceChildren(...found);
+          found.forEach((li) => li.classList.add('vr-rail__item'));
+          this.track.replaceChildren(...found);
           this.hidden = false;
+          requestAnimationFrame(() => this.updateArrows());
         }
       }
     );
   }
-</script>
 
-<script>
   if (!customElements.get('vr-wishlist-page')) {
     customElements.define(
       'vr-wishlist-page',
       class extends HTMLElement {
         connectedCallback() {
-          this.grid = this.querySelector('[data-wl-grid]');
+          this.list = this.querySelector('[data-wl-grid]');
+          this.layout = this.querySelector('.vr-trunk__layout');
           this.empty = this.querySelector('[data-wl-empty]');
           this.count = this.querySelector('[data-wl-count]');
-          this.withItems = this.querySelectorAll('[data-wl-has-items]');
+          this.total = this.querySelector('[data-wl-total]');
           this.share = this.querySelector('[data-wl-share]');
+          this.meta = this.closest('.vr-trunk').querySelector('[data-wl-meta]');
           this.cache = new Map();
           this.root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+
+          // List / grid view, remembered in this browser.
+          let view = this.dataset.defaultView || 'list';
+          try {
+            view = localStorage.getItem('vr-trunk-view') || view;
+          } catch (e) {}
+          this.setView(view);
 
           this.onChange = () => this.render();
           document.addEventListener('wishlist:change', this.onChange);
 
           this.addEventListener('click', (event) => {
+            const viewButton = event.target.closest('.vr-trunk__view');
+            if (viewButton) {
+              this.setView(viewButton.dataset.view);
+              try {
+                localStorage.setItem('vr-trunk-view', viewButton.dataset.view);
+              } catch (e) {}
+              return;
+            }
             const remove = event.target.closest('[data-wishlist-remove]');
             if (remove) {
               event.preventDefault();
@@ -204,7 +288,7 @@
             const addAll = event.target.closest('[data-wl-add-all]');
             if (addAll) {
               event.preventDefault();
-              const ids = [...this.grid.querySelectorAll('[data-wishlist-add]')].map((b) => Number(b.dataset.wishlistAdd));
+              const ids = [...this.list.querySelectorAll('[data-wishlist-add]')].map((b) => Number(b.dataset.wishlistAdd));
               this.addToCart(ids, addAll);
             }
           });
@@ -216,6 +300,12 @@
 
         disconnectedCallback() {
           document.removeEventListener('wishlist:change', this.onChange);
+        }
+
+        setView(view) {
+          const v = view === 'grid' ? 'grid' : 'list';
+          this.dataset.view = v;
+          this.querySelectorAll('.vr-trunk__view').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
         }
 
         fetchCard(handle) {
@@ -230,14 +320,16 @@
 
         async render() {
           const handles = window.VRWishlist ? window.VRWishlist.read() : [];
-          this.setCount(handles.length);
           if (!handles.length) {
-            this.grid.replaceChildren();
+            this.list.replaceChildren();
+            this.layout.hidden = true;
             this.empty.hidden = false;
+            this.setMeta(0);
             return;
           }
           this.empty.hidden = true;
-          this.grid.setAttribute('aria-busy', 'true');
+          this.layout.hidden = false;
+          this.list.setAttribute('aria-busy', 'true');
           const cards = await Promise.all(handles.map((h) => this.fetchCard(h)));
           const missing = handles.filter((h, i) => !cards[i]);
           // Products that were deleted or unpublished are dropped from the list.
@@ -246,28 +338,74 @@
             window.VRWishlist.write(handles.filter((h) => !missing.includes(h)));
             return;
           }
-          this.grid.replaceChildren(...cards.map((card) => card.cloneNode(true)));
-          this.grid.removeAttribute('aria-busy');
-          this.updateShare();
+          const items = cards.map((card) => {
+            const li = card.cloneNode(true);
+            const add = li.querySelector('[data-label-add]');
+            const rem = li.querySelector('[data-label-remove]');
+            if (add && this.dataset.labelAdd) add.textContent = this.dataset.labelAdd;
+            if (rem && this.dataset.labelRemove) rem.textContent = this.dataset.labelRemove;
+            return li;
+          });
+          this.list.replaceChildren(...items);
+          this.list.removeAttribute('aria-busy');
+          this.setMeta(items.length);
+          this.updateTotals(items);
+          this.updateShare(items);
           const addAll = this.querySelector('[data-wl-add-all]');
-          if (addAll) addAll.disabled = !this.grid.querySelector('[data-wishlist-add]');
+          if (addAll) addAll.disabled = !this.list.querySelector('[data-wishlist-add]');
         }
 
-        setCount(n) {
-          this.withItems.forEach((el) => (el.hidden = n === 0));
-          if (!this.count) return;
-          this.count.hidden = n === 0;
-          const word = n === 1 ? this.dataset.itemSingular : this.dataset.itemPlural;
-          this.count.textContent = `${n} ${word}`;
+        words(n) {
+          return `${n} ${n === 1 ? this.dataset.itemSingular : this.dataset.itemPlural}`;
         }
 
-        updateShare() {
+        setMeta(n) {
+          if (!this.meta) return;
+          this.meta.textContent = n
+            ? (this.dataset.meta || '[count]').replace('[count]', this.words(n))
+            : this.dataset.emptyMeta || '';
+        }
+
+        updateTotals(items) {
+          const cents = items.reduce((sum, li) => sum + (Number(li.dataset.priceCents) || 0), 0);
+          if (this.count) this.count.textContent = this.words(items.length);
+          if (this.total) this.total.textContent = this.formatMoney(cents);
+        }
+
+        // Formats cents with the store's money format, e.g. "Rs. {{amount}}" or "${{amount}}".
+        formatMoney(cents) {
+          const format = this.dataset.moneyFormat || '{{amount}}';
+          const group = (value, decimals, thousands, decimal) => {
+            const [whole, frac] = (value / 100).toFixed(decimals).split('.');
+            const withSep = whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
+            return frac ? withSep + decimal + frac : withSep;
+          };
+          return format.replace(/\{\{\s*(\w+)\s*\}\}/, (match, key) => {
+            switch (key) {
+              case 'amount_no_decimals':
+                return group(cents, 0, ',', '.');
+              case 'amount_with_comma_separator':
+                return group(cents, 2, '.', ',');
+              case 'amount_no_decimals_with_comma_separator':
+                return group(cents, 0, '.', ',');
+              case 'amount_with_apostrophe_separator':
+                return group(cents, 2, "'", '.');
+              default:
+                return group(cents, 2, ',', '.');
+            }
+          });
+        }
+
+        updateShare(items) {
           if (!this.share) return;
-          const lines = [...this.grid.querySelectorAll('[data-wishlist-item]')].map(
+          const lines = items.map(
             (item, i) => `${i + 1}. ${item.dataset.title}, ${item.dataset.price}\n${item.dataset.url}`
           );
-          const text = `My ${this.dataset.shareTitle} wishlist:\n\n${lines.join('\n\n')}`;
-          this.share.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+          const intro = (this.dataset.shareIntro || 'My saree shortlist from [store]:').replace(
+            '[store]',
+            this.dataset.shareTitle
+          );
+          this.share.href = `https://wa.me/?text=${encodeURIComponent(`${intro}\n\n${lines.join('\n\n')}`)}`;
         }
 
         async addToCart(ids, button) {
@@ -330,22 +468,33 @@
   },
   "settings": [
     {
-      "type": "checkbox",
-      "id": "show_breadcrumb",
-      "label": "Show breadcrumb",
-      "default": true
+      "type": "header",
+      "content": "Header"
     },
     {
       "type": "text",
-      "id": "home_label",
-      "label": "Breadcrumb home label",
-      "default": "Home"
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Your trunk"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Wishlist"
+      "default": "Saved for you"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Line under heading",
+      "info": "[count] is replaced by the number of sarees, e.g. 3 sarees.",
+      "default": "[count], kept on this device"
+    },
+    {
+      "type": "text",
+      "id": "empty_meta",
+      "label": "Line under heading when empty",
+      "default": "Nothing saved yet"
     },
     {
       "type": "text",
@@ -360,55 +509,124 @@
       "default": "sarees"
     },
     {
+      "type": "color_scheme",
+      "id": "hero_scheme",
+      "label": "Header colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Saved sarees"
+    },
+    {
+      "type": "select",
+      "id": "default_view",
+      "label": "Default view",
+      "info": "Shoppers can switch; their choice is remembered.",
+      "default": "list",
+      "options": [
+        { "value": "list", "label": "List" },
+        { "value": "grid", "label": "Grid" }
+      ]
+    },
+    {
       "type": "text",
-      "id": "note",
-      "label": "Note under heading",
-      "default": "Saved on this phone or computer."
+      "id": "list_label",
+      "label": "List button text",
+      "default": "List"
+    },
+    {
+      "type": "text",
+      "id": "grid_label",
+      "label": "Grid button text",
+      "default": "Grid"
+    },
+    {
+      "type": "text",
+      "id": "item_add_label",
+      "label": "Add button text",
+      "default": "Add to bag"
+    },
+    {
+      "type": "text",
+      "id": "item_remove_label",
+      "label": "Remove link text",
+      "default": "Remove"
+    },
+    {
+      "type": "header",
+      "content": "Summary panel"
+    },
+    {
+      "type": "text",
+      "id": "summary_eyebrow",
+      "label": "Small label",
+      "default": "Your selection"
     },
     {
       "type": "text",
       "id": "add_all_label",
-      "label": "Add all button label",
-      "default": "Add all to cart"
+      "label": "Add all button text",
+      "default": "Add all to bag"
     },
     {
       "type": "checkbox",
       "id": "show_whatsapp",
-      "label": "Show Share on WhatsApp",
+      "label": "Show WhatsApp share button",
       "default": true
     },
     {
       "type": "text",
       "id": "whatsapp_label",
-      "label": "WhatsApp button label",
-      "default": "Share on WhatsApp"
+      "label": "WhatsApp button text",
+      "default": "Ask family on WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "share_intro",
+      "label": "WhatsApp message opening",
+      "info": "[store] is replaced by your store name.",
+      "default": "Help me choose! My saree shortlist from [store]:"
     },
     {
       "type": "text",
       "id": "share_title",
-      "label": "Name used in shared message",
+      "label": "Store name in message",
       "info": "Defaults to your store name."
     },
     {
+      "type": "text",
+      "id": "summary_note",
+      "label": "Note under buttons",
+      "default": "Share your shortlist and decide together."
+    },
+    {
       "type": "header",
-      "content": "Empty wishlist"
+      "content": "When nothing is saved"
     },
     {
       "type": "text",
       "id": "empty_heading",
       "label": "Heading",
-      "default": "Your wishlist is empty"
+      "default": "Begin your trunk"
     },
     {
       "type": "text",
       "id": "empty_text",
       "label": "Text",
-      "default": "Tap the heart on any saree to save it here. Come back when you are ready to buy."
+      "default": "Tap the heart on any saree to keep it here while you decide."
+    },
+    {
+      "type": "collection_list",
+      "id": "empty_collections",
+      "label": "Quick links",
+      "info": "Up to 4 collections shown as buttons.",
+      "limit": 4
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
+      "label": "Button text (when no quick links)",
       "default": "Shop sarees"
     },
     {
@@ -418,7 +636,7 @@
     },
     {
       "type": "header",
-      "content": "Recommendations"
+      "content": "Picked for you"
     },
     {
       "type": "collection",
@@ -430,9 +648,15 @@
       "id": "recommend_count",
       "label": "Number of products",
       "min": 0,
-      "max": 8,
-      "step": 4,
-      "default": 4
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "recommend_eyebrow",
+      "label": "Small label",
+      "default": "Picked for you"
     },
     {
       "type": "text",
@@ -443,8 +667,7 @@
     {
       "type": "text",
       "id": "recommend_text",
-      "label": "Text",
-      "default": "Handpicked sarees, each with a blouse piece."
+      "label": "Text"
     },
     {
       "type": "header",
@@ -456,6 +679,12 @@
       "label": "Show recently viewed sarees",
       "info": "Products the shopper opened on this phone or computer, newest first. Hidden until they have viewed something.",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "recent_eyebrow",
+      "label": "Small label",
+      "default": "You looked at"
     },
     {
       "type": "text",
@@ -475,35 +704,16 @@
       "min": 2,
       "max": 12,
       "step": 1,
-      "default": 4
+      "default": 8
     },
     {
       "type": "header",
       "content": "Layout"
     },
     {
-      "type": "range",
-      "id": "columns_desktop",
-      "min": 2,
-      "max": 6,
-      "step": 1,
-      "default": 4,
-      "label": "Products per row on desktop"
-    },
-    {
-      "type": "select",
-      "id": "columns_mobile",
-      "label": "Products per row on mobile",
-      "default": "2",
-      "options": [
-        { "value": "1", "label": "1" },
-        { "value": "2", "label": "2" }
-      ]
-    },
-    {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme",
+      "label": "Colour scheme",
       "default": "scheme-1"
     },
     {
@@ -514,7 +724,7 @@
       "step": 4,
       "unit": "px",
       "label": "Top padding",
-      "default": 24
+      "default": 32
     },
     {
       "type": "range",
@@ -524,7 +734,7 @@
       "step": 4,
       "unit": "px",
       "label": "Bottom padding",
-      "default": 48
+      "default": 40
     }
   ],
   "presets": [

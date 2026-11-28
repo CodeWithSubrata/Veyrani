@@ -1,60 +1,89 @@
 {% comment %}
-  Renders one product card for the wishlist page.
-  Requested by the wishlist page through the Section Rendering API:
-  /products/<handle>?section_id=wishlist-card
+  One saved saree for the wishlist ("Your Trunk") page. Works as a list row or a grid card.
+  Requested through the Section Rendering API: /products/<handle>?section_id=wishlist-card
   Not meant to be added in the theme editor.
 {% endcomment %}
 {%- if product != blank -%}
   {%- liquid
     assign variant = product.selected_or_first_available_variant
-    assign single_variant = product.has_only_default_variant
-    if product.variants.size == 1
+    assign single_variant = false
+    if product.has_only_default_variant or product.variants.size == 1
       assign single_variant = true
+    endif
+    assign detail = product.type
+    if detail == blank
+      assign detail = product.collections.first.title
     endif
   -%}
   <li
-    class="grid__item vr-wl__item"
+    class="vr-trunk__item"
     data-wishlist-item="{{ product.handle }}"
     data-title="{{ product.title | escape }}"
     data-price="{{ product.price | money | strip_html | escape }}"
+    data-price-cents="{% if product.available %}{{ product.price }}{% else %}0{% endif %}"
     data-url="{{ shop.url }}{{ product.url }}"
-    data-variant-id="{{ variant.id }}"
     data-available="{{ product.available }}"
-    data-single-variant="{{ single_variant }}"
   >
-    {% render 'card-product',
-      card_product: product,
-      media_aspect_ratio: 'portrait',
-      image_shape: 'default',
-      show_secondary_image: false,
-      show_vendor: false,
-      show_rating: false,
-      section_id: 'wishlist'
-    %}
+    <a class="vr-trunk__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_media -%}
+        {{
+          product.featured_media
+          | image_url: width: 600
+          | image_tag:
+            loading: 'lazy',
+            widths: '180, 300, 450, 600',
+            sizes: '(min-width: 990px) 240px, 45vw',
+            alt: ''
+        }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+      {%- if product.compare_at_price > product.price and product.available -%}
+        {%- assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+        <span class="vr-trunk__badge">{{ off }}% off</span>
+      {%- endif -%}
+    </a>
 
-    <button
-      type="button"
-      class="vr-wl__remove"
-      data-wishlist-remove="{{ product.handle }}"
-      aria-label="Remove from wishlist: {{ product.title | escape }}"
-    >
-      <span class="svg-wrapper" aria-hidden="true">{{ 'icon-close.svg' | inline_asset_content }}</span>
-    </button>
+    <div class="vr-trunk__info">
+      <a class="vr-trunk__name" href="{{ product.url }}">{{ product.title | escape }}</a>
+      {%- if detail != blank -%}
+        <p class="vr-trunk__detail">{{ detail | escape }}</p>
+      {%- endif -%}
+      <p class="vr-trunk__price">
+        <span>{{ product.price | money }}</span>
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </p>
+      {%- unless product.available -%}
+        <p class="vr-trunk__stock">{{ 'products.product.sold_out' | t }}</p>
+      {%- endunless -%}
+    </div>
 
-    {%- if product.available == false -%}
-      <button type="button" class="button button--full-width vr-wl__add" disabled>
-        {{- 'products.product.sold_out' | t -}}
+    <div class="vr-trunk__actions">
+      {%- if product.available == false -%}
+        <button type="button" class="button button--secondary vr-trunk__add" disabled>
+          {{- 'products.product.sold_out' | t -}}
+        </button>
+      {%- elsif single_variant -%}
+        <button type="button" class="button vr-trunk__add" data-wishlist-add="{{ variant.id }}">
+          <span data-label-add>Add to bag</span>
+          <span class="visually-hidden">: {{ product.title | escape }}</span>
+        </button>
+      {%- else -%}
+        <a href="{{ product.url }}" class="button button--secondary vr-trunk__add">
+          {{- 'products.product.choose_options' | t -}}
+        </a>
+      {%- endif -%}
+      <button
+        type="button"
+        class="vr-trunk__remove"
+        data-wishlist-remove="{{ product.handle }}"
+        aria-label="Remove from wishlist: {{ product.title | escape }}"
+      >
+        <span data-label-remove>Remove</span>
       </button>
-    {%- elsif single_variant -%}
-      <button type="button" class="button button--full-width vr-wl__add" data-wishlist-add="{{ variant.id }}">
-        {{- 'products.product.add_to_cart' | t -}}
-        <span class="visually-hidden">: {{ product.title | escape }}</span>
-      </button>
-    {%- else -%}
-      <a href="{{ product.url }}" class="button button--full-width vr-wl__add">
-        {{- 'products.product.choose_options' | t | default: 'Choose options' -}}
-      </a>
-    {%- endif -%}
+    </div>
   </li>
 {%- endif -%}
 
