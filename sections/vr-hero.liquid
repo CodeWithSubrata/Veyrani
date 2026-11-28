@@ -14,13 +14,18 @@
     assign is_first_section = true
   endif
 
+  # Shape of the first slide, for "Adapt to first image"
+  assign first_settings = slides.first.settings
+  assign hero_ratio = first_settings.image.aspect_ratio | default: first_settings.video.aspect_ratio | default: 1.78
+  assign hero_ratio_m = first_settings.mobile_image.aspect_ratio | default: hero_ratio
+
   assign cc_selector = '#shopify-section-' | append: section.id | append: ' .vr-hero'
   render 'vr-custom-colors', settings: section.settings, selector: cc_selector, icons: '.vr-hero__pause'
 -%}
 
 <vr-hero
   class="vr-hero color-{{ section.settings.color_scheme }} gradient vr-hero--h-{{ section.settings.desktop_height }} vr-hero--mh-{{ section.settings.mobile_height }} vr-hero--{{ section.settings.content_position }} vr-hero--m-{{ section.settings.mobile_alignment }} vr-hero--bars-{{ section.settings.bars_position }} vr-hero--overlay-{{ section.settings.overlay_style }}{% if section.settings.slow_zoom %} vr-hero--zoom{% endif %}"
-  style="--hero-speed: {{ section.settings.speed }}s; --hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+  style="--hero-ratio: {{ hero_ratio }}; --hero-ratio-m: {{ hero_ratio_m }}; --hero-speed: {{ section.settings.speed }}s; --hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
   role="region"
   aria-roledescription="carousel"
   aria-label="{{ section.settings.label | default: 'Featured' | escape }}"
@@ -106,6 +111,17 @@
           {%- endif -%}
         </div>
         <div class="vr-hero__overlay" aria-hidden="true"></div>
+        {%- if block.settings.slide_link != blank -%}
+          <a
+            class="vr-hero__cover"
+            href="{{ block.settings.slide_link }}"
+          >
+            {%- comment -%} Text keeps the link from being empty (Dawn hides empty links) and names it for screen readers {%- endcomment -%}
+            <span class="visually-hidden">
+              {{- block.settings.heading | strip_html | default: block.settings.button_label | default: 'View' | escape -}}
+            </span>
+          </a>
+        {%- endif -%}
 
         <div class="vr-hero__inner page-width">
           <div class="vr-hero__content">
@@ -286,8 +302,13 @@
         {
           "value": "full",
           "label": "Full screen"
+        },
+        {
+          "value": "adapt",
+          "label": "Adapt to first image"
         }
-      ]
+      ],
+      "info": "Adapt to first image shows the first slide's photo in full, with no cropping."
     },
     {
       "type": "select",
@@ -310,8 +331,13 @@
         {
           "value": "full",
           "label": "Full screen"
+        },
+        {
+          "value": "adapt",
+          "label": "Adapt to first image"
         }
-      ]
+      ],
+      "info": "Adapt uses the first slide's phone photo (or its photo). For slides with text, add a portrait Photo on phones so the text fits."
     },
     {
       "type": "select",
@@ -505,19 +531,25 @@
           "type": "image_picker",
           "id": "image",
           "label": "Photo",
-          "info": "Landscape, at least 2000 px wide. Set the focal point so faces stay in view."
+          "info": "2000 × 1100 px recommended. With Adapt to first image, any size shows in full. Set a focal point to keep faces in view."
         },
         {
           "type": "image_picker",
           "id": "mobile_image",
           "label": "Photo on phones",
-          "info": "Optional. Portrait works best, e.g. 1100 × 1600 px."
+          "info": "1080 × 1620 px recommended (portrait). Optional: uses the photo above when empty."
         },
         {
           "type": "video",
           "id": "video",
           "label": "Video",
           "info": "Optional. Plays muted on a loop instead of the photo."
+        },
+        {
+          "type": "url",
+          "id": "slide_link",
+          "label": "Slide link",
+          "info": "Makes the whole slide clickable. Handy for banners with text in the photo."
         },
         {
           "type": "select",

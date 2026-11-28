@@ -31,7 +31,22 @@
   --hero-h: 100svh;
 }
 
+/* Adapt to first image: the hero takes the first photo's shape, so it shows in full */
+@media screen and (min-width: 750px) {
+  .vr-hero--h-adapt {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: var(--hero-ratio, 1.78);
+  }
+}
+
 @media screen and (max-width: 749px) {
+  .vr-hero--mh-adapt {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: var(--hero-ratio-m, var(--hero-ratio, 1.78));
+  }
+
   .vr-hero--mh-small {
     --hero-h: 60svh;
   }
@@ -48,7 +63,7 @@
     --hero-h: 100svh;
   }
 
-  .vr-hero {
+  .vr-hero:not(.vr-hero--mh-adapt) {
     min-height: 48rem;
   }
 }
@@ -183,6 +198,19 @@
 
 .vr-hero__slide--text-dark .vr-hero__overlay {
   filter: invert(1);
+}
+
+/* Whole-slide link (Slide link setting); text and buttons stay clickable above it */
+.vr-hero__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.vr-hero__cover:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: -0.4rem;
+  box-shadow: none;
 }
 
 /* ---------- Text ---------- */
