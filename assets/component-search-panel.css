@@ -40,17 +40,29 @@ html.vr-sp-open {
   }
 }
 
-/* Search bar */
+/* Search bar: soft field at rest, darker on hover, clean white with a soft ring while typing */
 .vr-sp__bar {
   position: relative;
   display: flex;
   align-items: center;
   gap: 1rem;
   margin: 1.6rem 1.6rem 0;
-  padding: 0 0.4rem 0 1.4rem;
-  min-height: 5rem;
-  border: 0.1rem solid rgb(var(--color-foreground));
-  border-radius: 0.6rem;
+  padding: 0 0.6rem 0 1.6rem;
+  min-height: 5.2rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.16);
+  border-radius: 1.2rem;
+  background-color: rgba(var(--color-foreground), 0.035);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vr-sp__bar:hover {
+  border-color: rgba(var(--color-foreground), 0.42);
+}
+
+.vr-sp__bar:focus-within {
+  border-color: rgb(var(--color-foreground));
+  background-color: rgb(var(--color-background));
+  box-shadow: 0 0 0 0.4rem rgba(var(--color-foreground), 0.07);
 }
 
 .vr-sp__bar-icon {
@@ -58,6 +70,12 @@ html.vr-sp-open {
   width: 1.8rem;
   height: 1.8rem;
   flex-shrink: 0;
+  color: rgba(var(--color-foreground), 0.6);
+  transition: color 0.2s ease;
+}
+
+.vr-sp__bar:focus-within .vr-sp__bar-icon {
+  color: rgb(var(--color-foreground));
 }
 
 .vr-sp__bar-icon .icon,
@@ -69,7 +87,7 @@ html.vr-sp-open {
 .vr-sp__input {
   flex: 1;
   min-width: 0;
-  height: 4.2rem;
+  height: 4.4rem;
   border: 0;
   background: none;
   color: inherit;
@@ -80,6 +98,14 @@ html.vr-sp-open {
   appearance: none;
 }
 
+/* Dawn's global focus glow drew a grey box inside the bar; the bar shows focus instead. */
+.vr-sp__bar .vr-sp__input:focus,
+.vr-sp__bar .vr-sp__input:focus-visible {
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
+}
+
 .vr-sp__input::-webkit-search-cancel-button {
   -webkit-appearance: none;
 }
@@ -88,17 +114,71 @@ html.vr-sp-open {
   color: rgba(var(--color-foreground), 0.5);
 }
 
+/* Clear: only while there is text */
+.vr-sp__clear {
+  flex-shrink: 0;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  background: none;
+  color: rgba(var(--color-foreground), 0.7);
+  font: inherit;
+  font-size: 1.3rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+}
+
+.vr-sp__clear:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.vr-sp__input:placeholder-shown ~ .vr-sp__clear {
+  display: none;
+}
+
+/* Esc hint: desktop only, while the box is empty */
+.vr-sp__esc {
+  display: none;
+  flex-shrink: 0;
+  padding: 0.1rem 0.7rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.2);
+  border-radius: 0.4rem;
+  color: rgba(var(--color-foreground), 0.6);
+  font-family: var(--font-body-family);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+@media screen and (min-width: 750px) and (hover: hover) {
+  .vr-sp__input:placeholder-shown ~ .vr-sp__esc {
+    display: inline-block;
+  }
+}
+
+/* Close: round, soft background on hover */
 .vr-sp__x {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 4.4rem;
-  height: 4.4rem;
+  width: 4rem;
+  height: 4rem;
   border: 0;
+  border-radius: 50%;
   background: none;
   color: inherit;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.vr-sp__x:hover {
+  background-color: rgba(var(--color-foreground), 0.07);
+}
+
+.vr-sp__x:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
+  box-shadow: none;
 }
 
 .vr-sp__x .svg-wrapper {
@@ -107,11 +187,19 @@ html.vr-sp-open {
   height: 1.4rem;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .vr-sp__bar,
+  .vr-sp__bar-icon,
+  .vr-sp__x {
+    transition: none;
+  }
+}
+
 vr-search-panel[loading] .vr-sp__bar::after {
   content: '';
   position: absolute;
-  left: 0.6rem;
-  right: 0.6rem;
+  left: 1.2rem;
+  right: 1.2rem;
   bottom: -0.1rem;
   height: 0.2rem;
   background: linear-gradient(90deg, transparent, rgb(var(--color-foreground)), transparent);
@@ -131,6 +219,7 @@ vr-search-panel[loading] .vr-sp__bar::after {
 
 /* Body */
 .vr-sp__body {
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0.4rem 1.6rem 2rem;
@@ -230,6 +319,10 @@ vr-search-panel[loading] .vr-sp__bar::after {
 
   .vr-sp__cols--single {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vr-sp__col--products .vr-sp__grid {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   }
 
   .vr-sp__col--products {
@@ -412,11 +505,14 @@ vr-search-panel[loading] .vr-sp__bar::after {
 }
 
 .vr-sp__p-pr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6rem;
   font-size: 1.4rem;
 }
 
 .vr-sp__p-pr s {
-  margin-left: 0.6rem;
   color: rgba(var(--color-foreground), 0.55);
   font-size: 1.2rem;
 }
@@ -520,7 +616,18 @@ vr-search-panel[loading] .vr-sp__bar::after {
   }
 
   .vr-sp__bar {
+    gap: 0.8rem;
     margin: 1.2rem 1.2rem 0;
+    padding: 0 0.2rem 0 1.2rem;
+  }
+
+  .vr-sp__x {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .vr-sp__clear {
+    padding: 0.4rem 0.2rem;
   }
 
   .vr-sp__body {

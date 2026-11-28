@@ -54,6 +54,9 @@
       >
       <input type="hidden" name="type" value="product">
       <input type="hidden" name="options[prefix]" value="last">
+      {%- comment -%} Clear shows while there is text; Esc hint shows on desktop while empty (CSS) {%- endcomment -%}
+      <button type="button" class="vr-sp__clear" data-sp-clear>{{ section.settings.clear_label | default: 'Clear' | escape }}</button>
+      <kbd class="vr-sp__esc" aria-hidden="true">Esc</kbd>
       <button type="button" class="vr-sp__x" data-sp-close aria-label="{{ 'accessibility.close' | t }}">
         <span class="svg-wrapper" aria-hidden="true">{{ 'icon-close.svg' | inline_asset_content }}</span>
       </button>
@@ -236,6 +239,13 @@
       "id": "placeholder",
       "label": "Search box text",
       "default": "Search sarees, fabric or colour"
+    },
+    {
+      "type": "text",
+      "id": "clear_label",
+      "label": "Clear button",
+      "info": "Appears in the search box once the shopper types.",
+      "default": "Clear"
     },
     {
       "type": "header",

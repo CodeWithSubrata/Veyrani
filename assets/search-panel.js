@@ -33,6 +33,17 @@ if (!customElements.get('vr-search-panel')) {
 
         this.querySelector('[data-sp-close]').addEventListener('click', () => this.close());
 
+        // "Clear" empties the box and goes back to the starting view.
+        const clear = this.querySelector('[data-sp-clear]');
+        if (clear) {
+          clear.addEventListener('click', () => {
+            clearTimeout(this.timer);
+            this.input.value = '';
+            this.showIdle();
+            this.input.focus();
+          });
+        }
+
         // Clicking the dimmed backdrop closes the panel.
         this.dialog.addEventListener('click', (event) => {
           if (event.target === this.dialog) this.close();
