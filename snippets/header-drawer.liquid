@@ -27,6 +27,32 @@
       </span>
     </summary>
     <div id="menu-drawer" class="gradient menu-drawer{% unless section.settings.drawer_always_animate %} motion-reduce{% endunless %} color-{{ section.settings.menu_color_scheme }}">
+      {%- comment -%} Phones and tablets: the menu covers the full height, with its own top bar {%- endcomment -%}
+      <div class="vr-drawer-bar">
+        <a href="{{ routes.root_url }}" class="vr-drawer-bar__logo">
+          {%- if settings.logo != blank -%}
+            {{
+              settings.logo
+              | image_url: width: 400
+              | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: shop.name
+            }}
+          {%- else -%}
+            <span>{{ shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+        <button type="button" class="vr-drawer-bar__close" data-vr-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+          <span class="svg-wrapper" aria-hidden="true">{{- 'icon-close.svg' | inline_asset_content -}}</span>
+        </button>
+        <script>
+          (() => {
+            const bar = document.currentScript.parentElement;
+            bar.querySelector('[data-vr-drawer-close]').addEventListener('click', (event) => {
+              const drawer = bar.closest('header-drawer');
+              if (drawer && drawer.closeMenuDrawer) drawer.closeMenuDrawer(event, drawer.querySelector('summary'));
+            });
+          })();
+        </script>
+      </div>
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
