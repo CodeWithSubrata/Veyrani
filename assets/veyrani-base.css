@@ -986,7 +986,7 @@ h1,
   padding-right: 3rem;
 }
 
-/* The full-height menu covers the bottom bar; keep clear of the phone's home indicator */
+/* The menu covers the bottom bar; keep clear of the phone's home indicator */
 @media screen and (max-width: 989px) {
   header-drawer .menu-drawer__inner-container {
     padding-bottom: env(safe-area-inset-bottom);
@@ -1049,98 +1049,19 @@ h1,
   }
 }
 
-/* Phones and tablets: the menu covers the full screen height (over the announcement bar
-   and header, like an app) and 85% of the width (at most 40rem), with its own top bar.
-   The page shows dimmed beside it; tapping the shade closes the menu. */
-.vr-drawer-bar {
-  display: none;
+/* Phone menu covers 85% of the width (at most 40rem) below the header; the page shows dimmed
+   beside it and tapping the shade closes the menu. */
+@media screen and (max-width: 749px) {
+  header-drawer .menu-drawer {
+    width: min(85%, 40rem);
+  }
 }
 
+/* While the menu is open, lift the header (and so the menu and its shade) above the
+   phone bottom bar, so the menu covers it */
 @media screen and (max-width: 989px) {
-  /* While the menu is open, lift the header above the announcement bar and bottom bar */
   .section-header:has(header-drawer details[open]) {
     z-index: 950;
-  }
-
-  header-drawer .menu-drawer,
-  .js header-drawer .menu-drawer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 2;
-    width: min(85%, 40rem);
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  header-drawer .menu-drawer__inner-container {
-    flex: 1;
-    min-height: 0;
-    height: auto;
-  }
-
-  .vr-drawer-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.2rem;
-    flex-shrink: 0;
-    height: 6.4rem;
-    padding: 0 1.2rem 0 3rem;
-    padding-top: env(safe-area-inset-top);
-    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
-  }
-
-  .vr-drawer-bar__logo {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    color: rgb(var(--color-foreground));
-    font-family: var(--font-heading-family);
-    font-size: 2rem;
-    text-decoration: none;
-  }
-
-  .vr-drawer-bar__logo img {
-    display: block;
-    width: auto;
-    max-width: 16rem;
-    height: auto;
-    max-height: 3.4rem;
-    object-fit: contain;
-  }
-
-  .vr-drawer-bar__close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 4.4rem;
-    height: 4.4rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: rgb(var(--color-foreground));
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-
-  .vr-drawer-bar__close:hover {
-    background-color: rgba(var(--color-foreground), 0.07);
-  }
-
-  .vr-drawer-bar__close .svg-wrapper {
-    display: inline-flex;
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-
-  .vr-drawer-bar__close .icon {
-    width: 100%;
-    height: 100%;
   }
 }
 
@@ -1149,12 +1070,12 @@ h1,
 @media screen and (max-width: 989px) {
   .js header-drawer summary.header__icon--menu::before {
     content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 1;
+    position: absolute;
+    top: 100%;
+    left: 0;
     display: block;
     width: 100%;
-    height: 100%;
+    height: calc(var(--viewport-height, 100vh) - (var(--header-bottom-position, 100%)));
     background: rgba(20, 10, 14, 0.45);
     opacity: 0;
     visibility: hidden;
