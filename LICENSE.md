@@ -1,3 +1,9 @@
+# Licence
+
+Veyrani is built on Dawn by Shopify. Dawn's licence below applies to this theme, including the requirement to keep this notice.
+
+---
+
 Copyright (c) 2021-present Shopify Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, sell and/or create derivative works of the Software or any part thereof, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
