@@ -26,7 +26,13 @@
       {%- if section.settings.eyebrow != blank -%}
         <p class="vr-trunk__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
-      <h1 class="vr-trunk__title">{{ section.settings.heading | escape }}</h1>
+      {% render 'vr-heading',
+        text: section.settings.heading,
+        tag: section.settings.heading_tag,
+        size: section.settings.heading_size,
+        align: section.settings.hero_align,
+        class: 'vr-trunk__title'
+      %}
       <p class="vr-trunk__meta" data-wl-meta>{{ section.settings.empty_meta | escape }}</p>
     </div>
   </header>
@@ -56,7 +62,7 @@
             </button>
           </div>
         </div>
-        <ul class="vr-trunk__list" role="list" data-wl-grid aria-label="{{ section.settings.heading | escape }}"></ul>
+        <ul class="vr-trunk__list" role="list" data-wl-grid aria-label="{{ section.settings.heading | strip_html | escape }}"></ul>
       </div>
 
       <aside class="vr-trunk__summary" aria-label="{{ section.settings.summary_eyebrow | escape }}">
@@ -88,8 +94,14 @@
       </aside>
     </div>
 
-    <div class="vr-trunk__empty" data-wl-empty hidden>
-      <h2 class="vr-trunk__empty-title">{{ section.settings.empty_heading | escape }}</h2>
+    <div class="vr-trunk__empty vr-trunk__empty--{{ section.settings.empty_align | default: 'left' }}" data-wl-empty hidden>
+      {% render 'vr-heading',
+        text: section.settings.empty_heading,
+        tag: section.settings.empty_heading_tag,
+        size: section.settings.empty_heading_size,
+        align: section.settings.empty_align,
+        class: 'vr-trunk__empty-title'
+      %}
       <p class="vr-trunk__empty-text">{{ section.settings.empty_text | escape }}</p>
       {%- if section.settings.empty_collections.size > 0 -%}
         <ul class="vr-trunk__chips" role="list">
@@ -113,12 +125,18 @@
   {%- assign rec = section.settings.recommend_collection -%}
   {%- if rec != blank and rec.products.size > 0 and section.settings.recommend_count > 0 -%}
     <vr-rail class="vr-rail page-width section-{{ section.id }}-padding">
-      <div class="vr-rail__head">
+      <div class="vr-rail__head vr-rail__head--{{ section.settings.recommend_align | default: 'left' }}">
         <div>
           {%- if section.settings.recommend_eyebrow != blank -%}
             <p class="vr-trunk__eyebrow">{{ section.settings.recommend_eyebrow | escape }}</p>
           {%- endif -%}
-          <h2 class="vr-rail__title">{{ section.settings.recommend_heading | escape }}</h2>
+          {% render 'vr-heading',
+            text: section.settings.recommend_heading,
+            tag: section.settings.recommend_heading_tag,
+            size: section.settings.recommend_heading_size,
+            align: section.settings.recommend_align,
+            class: 'vr-rail__title'
+          %}
           {%- if section.settings.recommend_text != blank -%}
             <p class="vr-rail__sub">{{ section.settings.recommend_text | escape }}</p>
           {%- endif -%}
@@ -155,12 +173,18 @@
       data-limit="{{ section.settings.recent_count }}"
       hidden
     >
-      <div class="vr-rail__head">
+      <div class="vr-rail__head vr-rail__head--{{ section.settings.recent_align | default: 'left' }}">
         <div>
           {%- if section.settings.recent_eyebrow != blank -%}
             <p class="vr-trunk__eyebrow">{{ section.settings.recent_eyebrow | escape }}</p>
           {%- endif -%}
-          <h2 class="vr-rail__title">{{ section.settings.recent_heading | escape }}</h2>
+          {% render 'vr-heading',
+            text: section.settings.recent_heading,
+            tag: section.settings.recent_heading_tag,
+            size: section.settings.recent_heading_size,
+            align: section.settings.recent_align,
+            class: 'vr-rail__title'
+          %}
           {%- if section.settings.recent_text != blank -%}
             <p class="vr-rail__sub">{{ section.settings.recent_text | escape }}</p>
           {%- endif -%}
@@ -468,7 +492,9 @@
   "tag": "section",
   "class": "section",
   "enabled_on": {
-    "templates": ["page"]
+    "templates": [
+      "page"
+    ]
   },
   "settings": [
     {
@@ -482,10 +508,67 @@
       "default": "Your trunk"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
       "default": "Saved for you"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "info": "For SEO. Use H1 only for the main page heading.",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "Paragraph"
+        }
+      ]
     },
     {
       "type": "text",
@@ -521,11 +604,21 @@
     {
       "type": "select",
       "id": "hero_align",
-      "label": "Header text alignment",
+      "label": "Header alignment",
       "default": "left",
       "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "center", "label": "Centre" }
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
       ]
     },
     {
@@ -560,8 +653,14 @@
       "info": "Shoppers can switch; their choice is remembered.",
       "default": "list",
       "options": [
-        { "value": "list", "label": "List" },
-        { "value": "grid", "label": "Grid" }
+        {
+          "value": "list",
+          "label": "List"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
       ]
     },
     {
@@ -640,10 +739,87 @@
       "content": "When nothing is saved"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "empty_heading",
       "label": "Heading",
       "default": "Begin your trunk"
+    },
+    {
+      "type": "select",
+      "id": "empty_heading_size",
+      "label": "Heading size",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "empty_heading_tag",
+      "label": "Heading tag",
+      "info": "For SEO. Use H1 only for the main page heading.",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "Paragraph"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "empty_align",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
     },
     {
       "type": "text",
@@ -694,10 +870,83 @@
       "default": "Picked for you"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "recommend_heading",
       "label": "Heading",
       "default": "Sarees you might like"
+    },
+    {
+      "type": "select",
+      "id": "recommend_heading_size",
+      "label": "Heading size",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "recommend_heading_tag",
+      "label": "Heading tag",
+      "info": "For SEO. Use H1 only for the main page heading.",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "Paragraph"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "recommend_align",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ]
     },
     {
       "type": "text",
@@ -722,10 +971,83 @@
       "default": "You looked at"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "recent_heading",
       "label": "Heading",
       "default": "Recently viewed"
+    },
+    {
+      "type": "select",
+      "id": "recent_heading_size",
+      "label": "Heading size",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "recent_heading_tag",
+      "label": "Heading tag",
+      "info": "For SEO. Use H1 only for the main page heading.",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "Paragraph"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "recent_align",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ]
     },
     {
       "type": "text",
