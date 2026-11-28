@@ -213,3 +213,11 @@ vr-wishlist-page {
 .vr-wl-rec .product-grid {
   text-align: left;
 }
+
+vr-recently-viewed {
+  display: block;
+}
+
+vr-recently-viewed[hidden] {
+  display: none;
+}

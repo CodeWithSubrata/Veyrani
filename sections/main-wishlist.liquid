@@ -101,7 +101,75 @@
       </ul>
     </div>
   {%- endif -%}
+
+  {%- if section.settings.recent_show -%}
+    <vr-recently-viewed
+      class="vr-wl-rec vr-wl-recent page-width section-{{ section.id }}-padding"
+      data-limit="{{ section.settings.recent_count }}"
+      hidden
+    >
+      <h2 class="vr-wl-rec__title">{{ section.settings.recent_heading | escape }}</h2>
+      {%- if section.settings.recent_text != blank -%}
+        <p class="vr-wl-rec__sub">{{ section.settings.recent_text | escape }}</p>
+      {%- endif -%}
+      <ul
+        class="grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--4-col-desktop"
+        role="list"
+        data-recent-grid
+        aria-label="{{ section.settings.recent_heading | escape }}"
+      ></ul>
+    </vr-recently-viewed>
+  {%- endif -%}
 </div>
+
+<script>
+  // Recently viewed: product handles saved by layout/theme.liquid on product pages.
+  if (!customElements.get('vr-recently-viewed')) {
+    customElements.define(
+      'vr-recently-viewed',
+      class extends HTMLElement {
+        async connectedCallback() {
+          const KEY = 'vr-recent';
+          let handles = [];
+          try {
+            handles = JSON.parse(localStorage.getItem(KEY)) || [];
+          } catch (e) {
+            handles = [];
+          }
+          const limit = Number(this.dataset.limit) || 4;
+          handles = handles.slice(0, limit);
+          if (!handles.length) return;
+
+          const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+          const cards = await Promise.all(
+            handles.map((h) =>
+              fetch(`${root}products/${encodeURIComponent(h)}?section_id=recent-card`)
+                .then((res) => (res.ok ? res.text() : null))
+                .then((html) =>
+                  html ? new DOMParser().parseFromString(html, 'text/html').querySelector('[data-recent-item]') : null
+                )
+                .catch(() => null)
+            )
+          );
+
+          // Forget products that were deleted or unpublished.
+          const missing = handles.filter((h, i) => !cards[i]);
+          if (missing.length) {
+            try {
+              const all = JSON.parse(localStorage.getItem(KEY)) || [];
+              localStorage.setItem(KEY, JSON.stringify(all.filter((h) => !missing.includes(h))));
+            } catch (e) {}
+          }
+
+          const found = cards.filter(Boolean);
+          if (!found.length) return;
+          this.querySelector('[data-recent-grid]').replaceChildren(...found);
+          this.hidden = false;
+        }
+      }
+    );
+  }
+</script>
 
 <script>
   if (!customElements.get('vr-wishlist-page')) {
@@ -377,6 +445,37 @@
       "id": "recommend_text",
       "label": "Text",
       "default": "Handpicked sarees, each with a blouse piece."
+    },
+    {
+      "type": "header",
+      "content": "Recently viewed"
+    },
+    {
+      "type": "checkbox",
+      "id": "recent_show",
+      "label": "Show recently viewed sarees",
+      "info": "Products the shopper opened on this phone or computer, newest first. Hidden until they have viewed something.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "recent_heading",
+      "label": "Heading",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "text",
+      "id": "recent_text",
+      "label": "Text"
+    },
+    {
+      "type": "range",
+      "id": "recent_count",
+      "label": "Number of products",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
     },
     {
       "type": "header",

@@ -1,0 +1,22 @@
+{% comment %}
+  One product card for "Recently viewed" (wishlist page).
+  Requested through the Section Rendering API: /products/<handle>?section_id=recent-card
+  Not meant to be added in the theme editor.
+{% endcomment %}
+{%- if product != blank -%}
+  <li class="grid__item" data-recent-item="{{ product.handle }}">
+    {% render 'card-product',
+      card_product: product,
+      media_aspect_ratio: 'portrait',
+      show_secondary_image: false,
+      section_id: 'recent'
+    %}
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Recently viewed card",
+  "settings": []
+}
+{% endschema %}
