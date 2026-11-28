@@ -20,7 +20,7 @@
   assign cc_hero = cc_root | append: ' .vr-trunk__hero'
   assign cc_body = cc_root | append: ' .vr-trunk'
   render 'vr-custom-colors', settings: section.settings, prefix: 'hero_', selector: cc_hero
-  render 'vr-custom-colors', settings: section.settings, selector: cc_body, icons: '.vr-trunk__summary svg'
+  render 'vr-custom-colors', settings: section.settings, selector: cc_body
 -%}
 
 <div class="vr-trunk color-{{ section.settings.color_scheme }} gradient">
@@ -469,47 +469,6 @@
       "default": "sarees"
     },
     {
-      "type": "color_scheme",
-      "id": "hero_scheme",
-      "label": "Header colour scheme",
-      "default": "scheme-2"
-    },
-    {
-      "type": "checkbox",
-      "id": "hero_custom_colors",
-      "label": "Use custom colours",
-      "info": "Overrides the colour scheme for this part only.",
-      "default": false
-    },
-    {
-      "type": "color",
-      "id": "hero_color_text",
-      "label": "Text",
-      "default": "#641E35",
-      "visible_if": "{{ section.settings.hero_custom_colors }}"
-    },
-    {
-      "type": "color",
-      "id": "hero_color_background",
-      "label": "Background",
-      "default": "#F8F3EC",
-      "visible_if": "{{ section.settings.hero_custom_colors }}"
-    },
-    {
-      "type": "color_background",
-      "id": "hero_color_gradient",
-      "label": "Background gradient",
-      "visible_if": "{{ section.settings.hero_custom_colors }}"
-    },
-    {
-      "type": "color",
-      "id": "hero_color_highlight",
-      "label": "Highlight",
-      "info": "Small labels and accent lines.",
-      "default": "#D99550",
-      "visible_if": "{{ section.settings.hero_custom_colors }}"
-    },
-    {
       "type": "select",
       "id": "hero_align",
       "label": "Header alignment",
@@ -549,6 +508,50 @@
       "step": 4,
       "unit": "px",
       "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Header colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color_scheme",
+      "id": "hero_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "checkbox",
+      "id": "hero_use_custom_colors",
+      "label": "Use custom colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "hero_colors_text",
+      "label": "Text",
+      "default": "#641E35",
+      "visible_if": "{{ section.settings.hero_use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "hero_colors_background",
+      "label": "Background",
+      "default": "#F8F3EC",
+      "visible_if": "{{ section.settings.hero_use_custom_colors }}"
+    },
+    {
+      "type": "color_background",
+      "id": "hero_gradient_background",
+      "label": "Background gradient",
+      "visible_if": "{{ section.settings.hero_use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "hero_colors_highlight",
+      "label": "Highlight",
+      "default": "#D99550",
+      "visible_if": "{{ section.settings.hero_use_custom_colors }}"
     },
     {
       "type": "header",
@@ -763,55 +766,65 @@
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
+      "label": "Color scheme",
       "default": "scheme-1"
     },
     {
       "type": "checkbox",
-      "id": "custom_colors",
-      "label": "Use custom colours",
-      "info": "Overrides the colour scheme for this part only.",
+      "id": "use_custom_colors",
+      "label": "Use custom colors",
       "default": false
     },
     {
       "type": "color",
-      "id": "color_icon",
-      "label": "Icon",
-      "default": "#641E35",
-      "visible_if": "{{ section.settings.custom_colors }}"
+      "id": "colors_button_label",
+      "label": "Solid button label",
+      "default": "#FFFFFF",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
     },
     {
       "type": "color",
-      "id": "color_text",
+      "id": "colors_button_background",
+      "label": "Solid button background",
+      "default": "#641E35",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "colors_text",
       "label": "Text",
       "default": "#641E35",
-      "visible_if": "{{ section.settings.custom_colors }}"
+      "visible_if": "{{ section.settings.use_custom_colors }}"
     },
     {
       "type": "color",
-      "id": "color_background",
+      "id": "colors_background",
       "label": "Background",
       "default": "#F8F3EC",
-      "visible_if": "{{ section.settings.custom_colors }}"
+      "visible_if": "{{ section.settings.use_custom_colors }}"
     },
     {
       "type": "color_background",
-      "id": "color_gradient",
+      "id": "gradient_background",
       "label": "Background gradient",
-      "visible_if": "{{ section.settings.custom_colors }}"
+      "visible_if": "{{ section.settings.use_custom_colors }}"
     },
     {
       "type": "color",
-      "id": "color_highlight",
+      "id": "colors_highlight",
       "label": "Highlight",
-      "info": "Small labels and accent lines.",
       "default": "#D99550",
-      "visible_if": "{{ section.settings.custom_colors }}"
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
     },
     {
       "type": "range",

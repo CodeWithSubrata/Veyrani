@@ -1,30 +1,36 @@
 {% doc %}
   Optional per-section colours that override the colour scheme.
-  The section adds a "Use custom colours" checkbox plus colour pickers (hidden until it's on),
-  all with the same prefix. When the checkbox is off, nothing is output.
+  The section's "Colors" group has a "Use custom colors" checkbox plus colour pickers
+  (shown only while it's on), all with the same prefix. When it's off, nothing is output.
 
-  Setting ids (prefix + name): custom_colors (checkbox), color_icon, color_text,
-  color_background (color), color_gradient (color_background), color_highlight.
-  Any picker left empty keeps the colour scheme's value.
+  Setting ids (prefix + name): use_custom_colors (checkbox), colors_icon,
+  colors_button_label, colors_button_background, colors_text, colors_background (color),
+  gradient_background (color_background), colors_highlight. Every picker is optional:
+  a section only adds the ones it uses, and an empty picker keeps the scheme's colour.
+  A gradient replaces the solid background when set.
 
   @param {object} settings - section.settings
   @param {string} selector - CSS selector of the element that carries the colour scheme class.
   @param {string} [prefix] - Prefix of the setting ids, e.g. 'hero_'.
-  @param {string} [icons] - Selector (inside `selector`) of icons that take the Icon colour.
+  @param {string} [icons] - Comma-separated selectors (inside `selector`) of icons that take the Icon colour.
 
   @example
-  {% render 'vr-custom-colors', settings: section.settings, selector: '#shopify-section-{{ section.id }} .vr-rail' %}
+  {% render 'vr-custom-colors', settings: section.settings, selector: '#shopify-section-x .vr-rail-bg', icons: '.vr-rail__arrow' %}
 {% enddoc %}
 {%- liquid
   assign p = prefix | default: ''
-  assign k_on = p | append: 'custom_colors'
-  assign k_icon = p | append: 'color_icon'
-  assign k_text = p | append: 'color_text'
-  assign k_bg = p | append: 'color_background'
-  assign k_gradient = p | append: 'color_gradient'
-  assign k_highlight = p | append: 'color_highlight'
+  assign k_on = p | append: 'use_custom_colors'
+  assign k_icon = p | append: 'colors_icon'
+  assign k_button_label = p | append: 'colors_button_label'
+  assign k_button_bg = p | append: 'colors_button_background'
+  assign k_text = p | append: 'colors_text'
+  assign k_bg = p | append: 'colors_background'
+  assign k_gradient = p | append: 'gradient_background'
+  assign k_highlight = p | append: 'colors_highlight'
 
   assign c_icon = settings[k_icon]
+  assign c_button_label = settings[k_button_label]
+  assign c_button_bg = settings[k_button_bg]
   assign c_text = settings[k_text]
   assign c_bg = settings[k_bg]
   assign c_gradient = settings[k_gradient]
@@ -43,6 +49,12 @@
       {%- endif -%}
       {%- if c_gradient != blank %}
         --gradient-background: {{ c_gradient }};
+      {%- endif -%}
+      {%- if c_button_bg != blank %}
+        --color-button: {{ c_button_bg.red }}, {{ c_button_bg.green }}, {{ c_button_bg.blue }};
+      {%- endif -%}
+      {%- if c_button_label != blank %}
+        --color-button-text: {{ c_button_label.red }}, {{ c_button_label.green }}, {{ c_button_label.blue }};
       {%- endif -%}
       {%- if c_highlight != blank %}
         --vr-accent: {{ c_highlight.red }}, {{ c_highlight.green }}, {{ c_highlight.blue }};
