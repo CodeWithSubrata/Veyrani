@@ -21,6 +21,10 @@
     }
   }
 {%- endstyle -%}
+{%- liquid
+  assign cc_selector = '#shopify-section-' | append: section.id | append: ' .vr-rail-bg'
+  render 'vr-custom-colors', settings: section.settings, selector: cc_selector, icons: '.vr-rail__arrow'
+-%}
 
 {%- liquid
   assign source = section.settings.source
@@ -32,7 +36,7 @@
 -%}
 
 {%- if source == 'recently_viewed' or has_server_products or request.design_mode -%}
-  <div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="vr-rail-bg color-{{ section.settings.color_scheme }} gradient">
     <vr-rail
       class="vr-rail page-width section-{{ section.id }}-padding{% if request.design_mode and source == 'recently_viewed' %} vr-rail--editor-preview{% endif %}"
       style="--rail-desktop: {{ section.settings.columns_desktop }}; --rail-mobile: {{ section.settings.columns_mobile }};"
@@ -298,6 +302,48 @@
       "id": "color_scheme",
       "label": "Colour scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_colors",
+      "label": "Use custom colours",
+      "info": "Overrides the colour scheme for this part only.",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "color_icon",
+      "label": "Icon",
+      "default": "#641E35",
+      "visible_if": "{{ section.settings.custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#641E35",
+      "visible_if": "{{ section.settings.custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background",
+      "default": "#F8F3EC",
+      "visible_if": "{{ section.settings.custom_colors }}"
+    },
+    {
+      "type": "color_background",
+      "id": "color_gradient",
+      "label": "Background gradient",
+      "visible_if": "{{ section.settings.custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "color_highlight",
+      "label": "Highlight",
+      "info": "Small labels and accent lines.",
+      "default": "#D99550",
+      "visible_if": "{{ section.settings.custom_colors }}"
     },
     {
       "type": "range",

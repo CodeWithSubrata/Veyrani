@@ -1,0 +1,60 @@
+{% doc %}
+  Optional per-section colours that override the colour scheme.
+  The section adds a "Use custom colours" checkbox plus colour pickers (hidden until it's on),
+  all with the same prefix. When the checkbox is off, nothing is output.
+
+  Setting ids (prefix + name): custom_colors (checkbox), color_icon, color_text,
+  color_background (color), color_gradient (color_background), color_highlight.
+  Any picker left empty keeps the colour scheme's value.
+
+  @param {object} settings - section.settings
+  @param {string} selector - CSS selector of the element that carries the colour scheme class.
+  @param {string} [prefix] - Prefix of the setting ids, e.g. 'hero_'.
+  @param {string} [icons] - Selector (inside `selector`) of icons that take the Icon colour.
+
+  @example
+  {% render 'vr-custom-colors', settings: section.settings, selector: '#shopify-section-{{ section.id }} .vr-rail' %}
+{% enddoc %}
+{%- liquid
+  assign p = prefix | default: ''
+  assign k_on = p | append: 'custom_colors'
+  assign k_icon = p | append: 'color_icon'
+  assign k_text = p | append: 'color_text'
+  assign k_bg = p | append: 'color_background'
+  assign k_gradient = p | append: 'color_gradient'
+  assign k_highlight = p | append: 'color_highlight'
+
+  assign c_icon = settings[k_icon]
+  assign c_text = settings[k_text]
+  assign c_bg = settings[k_bg]
+  assign c_gradient = settings[k_gradient]
+  assign c_highlight = settings[k_highlight]
+-%}
+{%- if settings[k_on] -%}
+  <style>
+    {{ selector }} {
+      {%- if c_text != blank %}
+        --color-foreground: {{ c_text.red }}, {{ c_text.green }}, {{ c_text.blue }};
+        --color-link: {{ c_text.red }}, {{ c_text.green }}, {{ c_text.blue }};
+      {%- endif -%}
+      {%- if c_bg != blank %}
+        --color-background: {{ c_bg.red }}, {{ c_bg.green }}, {{ c_bg.blue }};
+        --gradient-background: {{ c_bg }};
+      {%- endif -%}
+      {%- if c_gradient != blank %}
+        --gradient-background: {{ c_gradient }};
+      {%- endif -%}
+      {%- if c_highlight != blank %}
+        --vr-accent: {{ c_highlight.red }}, {{ c_highlight.green }}, {{ c_highlight.blue }};
+      {%- endif %}
+    }
+    {%- if icons != blank and c_icon != blank %}
+      {%- assign icon_list = icons | split: ',' %}
+      {% for icon in icon_list -%}
+        {{ selector }} {{ icon | strip }}{% unless forloop.last %},{% endunless %}
+      {%- endfor %} {
+        color: {{ c_icon }};
+      }
+    {%- endif %}
+  </style>
+{%- endif -%}
