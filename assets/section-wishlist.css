@@ -515,3 +515,110 @@ vr-rail[hidden],
   max-width: none;
   flex: none;
 }
+
+/* ---------- Heading controls (size / alignment) ---------- */
+.vr-h {
+  margin: 0;
+}
+
+.vr-h--left {
+  text-align: left;
+}
+
+.vr-h--center {
+  text-align: center;
+}
+
+.vr-h--right {
+  text-align: right;
+}
+
+.vr-h em {
+  font-style: italic;
+}
+
+/* Header heading: Medium is the original size */
+.vr-trunk__title.vr-h--small {
+  font-size: calc(var(--font-heading-scale) * 2.6rem);
+}
+
+.vr-trunk__title.vr-h--large {
+  font-size: calc(var(--font-heading-scale) * 4.2rem);
+}
+
+@media screen and (min-width: 750px) {
+  .vr-trunk__title.vr-h--small {
+    font-size: calc(var(--font-heading-scale) * 3.6rem);
+  }
+
+  .vr-trunk__title.vr-h--large {
+    font-size: calc(var(--font-heading-scale) * 6.8rem);
+  }
+}
+
+.vr-trunk__hero--right {
+  text-align: right;
+}
+
+/* Empty state heading */
+.vr-trunk__empty-title.vr-h--small {
+  font-size: calc(var(--font-heading-scale) * 2.2rem);
+}
+
+.vr-trunk__empty-title.vr-h--large {
+  font-size: calc(var(--font-heading-scale) * 3.8rem);
+}
+
+.vr-trunk__empty--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.vr-trunk__empty--center .vr-trunk__chips {
+  justify-content: center;
+}
+
+.vr-trunk__empty--right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.vr-trunk__empty--right .vr-trunk__chips {
+  justify-content: flex-end;
+}
+
+/* Row headings */
+.vr-rail__title.vr-h--small {
+  font-size: calc(var(--font-heading-scale) * 2.2rem);
+}
+
+.vr-rail__title.vr-h--large {
+  font-size: calc(var(--font-heading-scale) * 3.2rem);
+}
+
+@media screen and (min-width: 750px) {
+  .vr-rail__title.vr-h--small {
+    font-size: calc(var(--font-heading-scale) * 2.4rem);
+  }
+
+  .vr-rail__title.vr-h--large {
+    font-size: calc(var(--font-heading-scale) * 4.2rem);
+  }
+}
+
+/* Centred row heading: text centred, arrows stay on the right */
+.vr-rail__head--center {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.vr-rail__head--center > div:first-child {
+  grid-column: 2;
+  text-align: center;
+}
+
+.vr-rail__head--center .vr-rail__arrows {
+  grid-column: 3;
+  justify-self: end;
+}

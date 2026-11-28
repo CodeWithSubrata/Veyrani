@@ -1,0 +1,23 @@
+{% doc %}
+  Shared heading with editable size, alignment and HTML tag (for SEO).
+
+  @param {string} text - Heading text (plain or inline rich text).
+  @param {string} [tag] - h1, h2, h3, h4, h5, h6 or p. Defaults to h2.
+  @param {string} [size] - small, medium or large. Defaults to medium.
+  @param {string} [align] - left, center or right. Defaults to left.
+  @param {string} [class] - Extra classes for the element.
+
+  @example
+  {% render 'vr-heading', text: section.settings.heading, tag: section.settings.heading_tag, size: section.settings.heading_size, align: 'left', class: 'vr-trunk__title' %}
+{% enddoc %}
+{%- liquid
+  assign h_tag = tag | default: 'h2'
+  unless 'h1,h2,h3,h4,h5,h6,p' contains h_tag
+    assign h_tag = 'h2'
+  endunless
+  assign h_size = size | default: 'medium'
+  assign h_align = align | default: 'left'
+-%}
+{%- if text != blank -%}
+  <{{ h_tag }} class="vr-h vr-h--{{ h_size }} vr-h--{{ h_align }} {{ class }}">{{ text }}</{{ h_tag }}>
+{%- endif -%}

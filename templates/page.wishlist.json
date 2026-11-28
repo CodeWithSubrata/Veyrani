@@ -41,7 +41,18 @@
         "recent_eyebrow": "You looked at",
         "hero_align": "left",
         "hero_padding_top": 56,
-        "hero_padding_bottom": 48
+        "hero_padding_bottom": 48,
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "empty_heading_size": "medium",
+        "empty_heading_tag": "h2",
+        "empty_align": "left",
+        "recommend_heading_size": "medium",
+        "recommend_heading_tag": "h2",
+        "recommend_align": "left",
+        "recent_heading_size": "medium",
+        "recent_heading_tag": "h2",
+        "recent_align": "left"
       }
     }
   },
