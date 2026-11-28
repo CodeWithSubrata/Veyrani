@@ -150,6 +150,8 @@
             assign drawer_promos = section.blocks | where: 'type', 'menu_promo'
           -%}
           {%- if section.settings.drawer_show_tiles and drawer_promos.size > 0 -%}
+            {%- comment -%} The wrapper gives the menu the row's real height (a row that scrolls sideways can otherwise be squeezed) {%- endcomment -%}
+            <div class="vr-drawer-tiles-wrap">
             <ul class="vr-drawer-tiles" role="list">
               {%- for block in drawer_promos -%}
                 <li>
@@ -162,6 +164,7 @@
                 </li>
               {%- endfor -%}
             </ul>
+            </div>
           {%- endif -%}
 
           <ul class="vr-drawer-links list-unstyled" role="list">
