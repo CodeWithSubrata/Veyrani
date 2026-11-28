@@ -358,9 +358,14 @@
   gap: 1.2rem;
 }
 
-.vr-hero--bottom-center .vr-hero__nav,
-.vr-hero--middle-center .vr-hero__nav {
+/* Progress bars alignment: centred (default) or left */
+.vr-hero--bars-align-center .vr-hero__nav {
   justify-content: center;
+}
+
+/* Balance the pause button so the bars themselves sit exactly in the middle */
+.vr-hero--bars-align-center .vr-hero__nav:has(.vr-hero__pause) .vr-hero__bars {
+  margin-left: 4.4rem;
 }
 
 .vr-hero--bars-bottom .vr-hero__nav {
@@ -368,7 +373,7 @@
   bottom: 2rem;
 }
 
-/* A third of the content width (the space beside the pause button), lined up with the text */
+/* A third of the content width (the space beside the pause button) */
 .vr-hero__bars {
   display: flex;
   flex: 0 0 calc((100% - 4.4rem) / 3);
@@ -537,13 +542,6 @@
     top: calc(var(--hero-top) + 0.8rem);
   }
 
-  .vr-hero--m-left .vr-hero__nav {
-    justify-content: flex-start;
-  }
-
-  .vr-hero--m-center .vr-hero__nav {
-    justify-content: center;
-  }
 }
 
 /* ---------- Reduced motion: soft crossfade only ---------- */
