@@ -1,0 +1,198 @@
+/* Veyrani collections carousel (sections/vr-collections.liquid).
+   The carousel itself (track, arrows, columns) comes from section-product-rail.css. */
+
+.vr-colls__tools {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-shrink: 0;
+}
+
+.vr-colls__all {
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 0.5rem;
+  transition: text-underline-offset 0.2s ease;
+}
+
+.vr-colls__all:hover {
+  text-underline-offset: 0.8rem;
+}
+
+/* ---------- Card ---------- */
+.vr-coll {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.vr-coll__media {
+  display: block;
+  aspect-ratio: var(--coll-ratio, 3 / 4);
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+.vr-coll__media img,
+.vr-coll__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vr-coll__media img {
+  object-fit: cover;
+  object-position: var(--focal, center);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.vr-coll__placeholder {
+  fill: rgba(var(--color-foreground), 0.3);
+}
+
+.vr-coll--zoom:hover .vr-coll__media img,
+.vr-coll--zoom:focus-visible .vr-coll__media img {
+  transform: scale(1.05);
+}
+
+/* Name and arrow on the photo */
+.vr-coll__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 4.8rem 1.6rem 1.6rem;
+}
+
+.vr-coll__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.vr-coll__name {
+  font-family: var(--font-heading-family);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.vr-coll__count {
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.vr-coll__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 0.1rem solid currentColor;
+  border-radius: 50%;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.vr-coll:hover .vr-coll__arrow {
+  transform: translateX(0.2rem);
+}
+
+/* Style: white text on a soft shade */
+.vr-coll--shade .vr-coll__label {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%);
+}
+
+.vr-coll--shade:hover .vr-coll__arrow {
+  background-color: #fff;
+  color: #1c1a1b;
+}
+
+/* Style: light panel */
+.vr-coll--panel {
+  color: rgb(var(--color-foreground));
+}
+
+.vr-coll--panel .vr-coll__label {
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 1.2rem 1.2rem 1.2rem 1.6rem;
+  border-radius: 0.4rem;
+  background: rgba(var(--color-background), 0.92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.vr-coll--panel .vr-coll__name {
+  font-size: 1.8rem;
+}
+
+.vr-coll--panel .vr-coll__arrow {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.vr-coll--panel:hover .vr-coll__arrow {
+  background-color: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+.vr-coll:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+  box-shadow: none;
+}
+
+/* ---------- Phones ---------- */
+@media screen and (max-width: 749px) {
+  .vr-colls__tools .vr-rail__arrows {
+    display: none;
+  }
+
+  .vr-coll__label {
+    padding: 4rem 1.2rem 1.2rem;
+  }
+
+  .vr-coll__name {
+    font-size: 1.7rem;
+  }
+
+  .vr-coll__arrow {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .vr-coll--panel .vr-coll__label {
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    padding: 1rem 1rem 1rem 1.2rem;
+  }
+
+  .vr-coll--panel .vr-coll__name {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-coll__media img,
+  .vr-coll__arrow {
+    transition: none;
+  }
+
+  .vr-coll--zoom:hover .vr-coll__media img {
+    transform: none;
+  }
+}
