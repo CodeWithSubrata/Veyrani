@@ -967,6 +967,70 @@ h1,
   display: none;
 }
 
+/* Heritage frames around the phone menu photos (Header > Phone menu image frame).
+   --vr-frame is the frame colour; the gap ring uses the menu background. */
+.vr-drawer-tiles-wrap:not(.vr-frame--none) .vr-drawer-tiles {
+  padding-top: 0.8rem; /* room for the frame line above the photos */
+}
+
+.vr-drawer-tiles-wrap:not(.vr-frame--none) .vr-tile {
+  position: relative;
+  text-align: center;
+}
+
+.vr-drawer-tiles-wrap:not(.vr-frame--none) .vr-tile__title {
+  margin-top: 1.1rem;
+}
+
+/* A: jharokha arch, a rounded palace-window top with a thin line around it */
+.vr-frame--arch .vr-tile__media {
+  border-radius: 50% 50% 0.2rem 0.2rem / 40% 40% 0.2rem 0.2rem;
+  box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 0 0.4rem var(--vr-frame);
+  margin: 0.4rem 0.4rem 0;
+}
+
+/* B: double border like an old photo frame, with a small diamond on top */
+.vr-frame--double .vr-tile__media {
+  padding: 0.2rem;
+  border: 0.1rem solid var(--vr-frame);
+  background-color: transparent;
+  box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 0 0.4rem var(--vr-frame);
+  margin: 0.4rem 0.4rem 0;
+}
+
+.vr-frame--double .vr-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: var(--vr-frame);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* C: Mughal pointed arch, the photo shaped by a mask with a matching line around it */
+.vr-frame--mughal .vr-tile__media {
+  margin: 0.5rem 0.5rem 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 125%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 125V48Q0 16 50 0Q100 16 100 48V125Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 125%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 125V48Q0 16 50 0Q100 16 100 48V125Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.vr-frame--mughal .vr-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: 4 / 4.65; /* ends level with the photo below the 0.5rem inset */
+  height: auto;
+  pointer-events: none;
+  background-color: var(--vr-frame);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 125%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M1 125V48.5Q1 17 50 1.1Q99 17 99 48.5V125%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.2%27 vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 125%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M1 125V48.5Q1 17 50 1.1Q99 17 99 48.5V125%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.2%27 vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
 /* Stack the phone menu from the top: spare screen space goes below the links,
    not between the menu items and the tiles */
 #menu-drawer .menu-drawer__navigation-container {

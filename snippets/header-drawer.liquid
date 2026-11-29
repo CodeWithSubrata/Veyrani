@@ -151,7 +151,7 @@
           -%}
           {%- if section.settings.drawer_show_tiles and drawer_promos.size > 0 -%}
             {%- comment -%} The wrapper gives the menu the row's real height (a row that scrolls sideways can otherwise be squeezed) {%- endcomment -%}
-            <div class="vr-drawer-tiles-wrap">
+            <div class="vr-drawer-tiles-wrap vr-frame--{{ section.settings.drawer_tile_frame | default: 'arch' }}" style="--vr-frame: {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};">
             <ul class="vr-drawer-tiles" role="list">
               {%- for block in drawer_promos -%}
                 <li>
