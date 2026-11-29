@@ -11,12 +11,66 @@ if (!customElements.get('vr-rail')) {
         this.track = this.querySelector('[data-rail-track]');
         this.prev = this.querySelector('[data-rail-prev]');
         this.next = this.querySelector('[data-rail-next]');
-        const page = (dir) => this.track.scrollBy({ left: dir * this.track.clientWidth * 0.9, behavior: 'smooth' });
-        this.prev.addEventListener('click', () => page(-1));
-        this.next.addEventListener('click', () => page(1));
+        this.prev.addEventListener('click', () => this.slide(-1));
+        this.next.addEventListener('click', () => this.slide(1));
         this.track.addEventListener('scroll', () => this.updateArrows(), { passive: true });
+        // The shopper takes over (swipe, wheel): stop the arrow animation.
+        const stop = () => this.stopSlide();
+        this.track.addEventListener('pointerdown', stop, { passive: true });
+        this.track.addEventListener('wheel', stop, { passive: true });
         if (this.hasAttribute('data-recent')) this.loadRecent();
         else this.updateArrows();
+      }
+
+      /*
+        Arrow buttons: slide one page of cards with our own eased animation.
+        The browser's smooth scrolling is skipped on devices set to reduce motion
+        (e.g. Windows with animations off), which made the cards jump.
+      */
+      slide(dir) {
+        const track = this.track;
+        const first = track.firstElementChild;
+        if (!first) return;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const step = first.getBoundingClientRect().width + gap;
+        if (!step) return;
+        const perPage = Math.max(1, Math.floor((track.clientWidth + gap) / step));
+        const max = track.scrollWidth - track.clientWidth;
+        const current = Math.round(track.scrollLeft / step);
+        const target = Math.max(0, Math.min(max, (current + dir * perPage) * step));
+        this.animateTo(target);
+      }
+
+      animateTo(target) {
+        const track = this.track;
+        this.stopSlide();
+        const start = track.scrollLeft;
+        const distance = target - start;
+        if (Math.abs(distance) < 1) return;
+        const duration = Math.min(700, 380 + Math.abs(distance) * 0.2);
+        const ease = (x) => 1 - Math.pow(1 - x, 3);
+        const began = performance.now();
+        // Snapping would fight the animation, so pause it until the slide ends.
+        track.style.scrollSnapType = 'none';
+        const tick = (now) => {
+          const progress = Math.min(1, (now - began) / duration);
+          track.scrollLeft = start + distance * ease(progress);
+          if (progress < 1) {
+            this.frame = requestAnimationFrame(tick);
+          } else {
+            this.frame = null;
+            track.style.scrollSnapType = '';
+            this.updateArrows();
+          }
+        };
+        this.frame = requestAnimationFrame(tick);
+      }
+
+      stopSlide() {
+        if (!this.frame) return;
+        cancelAnimationFrame(this.frame);
+        this.frame = null;
+        this.track.style.scrollSnapType = '';
       }
 
       updateArrows() {
