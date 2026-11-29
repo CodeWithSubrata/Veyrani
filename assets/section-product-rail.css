@@ -64,6 +64,22 @@ vr-rail[hidden] {
   text-underline-offset: 0.8rem;
 }
 
+/* Phones: swiping replaces the arrows, so hide them and give the heading the full width
+   (with the arrows and View all side by side the heading was squeezed to a word per line) */
+@media screen and (max-width: 749px) {
+  .vr-rail__tools .vr-rail__arrows {
+    display: none;
+  }
+
+  .vr-rail__tools {
+    align-self: flex-end;
+  }
+
+  .vr-rail__all {
+    font-size: 1.3rem;
+  }
+}
+
 .vr-rail__arrows {
   display: flex;
   gap: 0.8rem;
