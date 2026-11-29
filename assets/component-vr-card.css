@@ -299,7 +299,7 @@
 
 /* Cart counts in the header and bottom bar bump once after adding */
 .vr-cart-bump #cart-icon-bubble .cart-count-bubble,
-.vr-cart-bump .vr-bnav__count {
+.vr-cart-bump [data-bnav-cart-count] {
   animation: vr-cart-bump 0.6s ease;
 }
 
@@ -404,7 +404,7 @@
 
   [data-vr-in-cart] > .vr-card__add--go,
   .vr-cart-bump #cart-icon-bubble .cart-count-bubble,
-  .vr-cart-bump .vr-bnav__count {
+  .vr-cart-bump [data-bnav-cart-count] {
     animation: none;
   }
 }
