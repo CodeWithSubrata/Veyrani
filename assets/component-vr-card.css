@@ -43,6 +43,7 @@
   right: 0;
   z-index: 2; /* above the card link (1), like the heart */
   pointer-events: none;
+  container-type: inline-size; /* lets the button follow the card width, below */
 }
 
 .vr-card__labels {
@@ -179,6 +180,29 @@
   }
 }
 
+/* Narrow cards on any device (small windows, 4+ columns): the full bar would wrap,
+   so use the small cart button instead */
+@container (max-width: 220px) {
+  .vr-card__add {
+    left: auto;
+  }
+
+  .vr-card__add-btn {
+    width: 4rem;
+    min-height: 4rem;
+    padding: 0;
+  }
+
+  .vr-card__add-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 /* ---------- Text under the photo ---------- */
 .vr-card__detail {
   margin: 0 0 0.3rem;
@@ -212,6 +236,7 @@
 }
 
 .vr-card__mrp {
+  white-space: nowrap;
   color: rgba(var(--color-foreground), 0.55);
   font-size: 1.2rem;
 }
