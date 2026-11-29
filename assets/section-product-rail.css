@@ -42,6 +42,28 @@ vr-rail[hidden] {
   color: rgba(var(--color-foreground), 0.65);
 }
 
+/* View all link beside the arrows */
+.vr-rail__tools {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-shrink: 0;
+}
+
+.vr-rail__all {
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 0.5rem;
+  white-space: nowrap;
+  transition: text-underline-offset 0.2s ease;
+}
+
+.vr-rail__all:hover {
+  text-underline-offset: 0.8rem;
+}
+
 .vr-rail__arrows {
   display: flex;
   gap: 0.8rem;

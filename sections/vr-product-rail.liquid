@@ -67,13 +67,24 @@
             <p class="vr-rail__sub">{{ section.settings.text | escape }}</p>
           {%- endif -%}
         </div>
-        <div class="vr-rail__arrows">
-          <button type="button" class="vr-rail__arrow" data-rail-prev aria-label="Previous">
-            <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
-          </button>
-          <button type="button" class="vr-rail__arrow" data-rail-next aria-label="Next">
-            <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
-          </button>
+        {%- liquid
+          assign view_all_url = section.settings.view_all_link
+          if view_all_url == blank and source == 'collection' and rail_collection != blank
+            assign view_all_url = rail_collection.url
+          endif
+        -%}
+        <div class="vr-rail__tools">
+          {%- if section.settings.view_all_label != blank and view_all_url != blank -%}
+            <a class="vr-rail__all" href="{{ view_all_url }}">{{ section.settings.view_all_label | escape }}</a>
+          {%- endif -%}
+          <div class="vr-rail__arrows">
+            <button type="button" class="vr-rail__arrow" data-rail-prev aria-label="Previous">
+              <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+            </button>
+            <button type="button" class="vr-rail__arrow" data-rail-next aria-label="Next">
+              <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -267,6 +278,19 @@
       "type": "text",
       "id": "text",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all link",
+      "info": "Leave empty to hide.",
+      "default": "View all"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link URL",
+      "info": "Optional: uses the chosen collection when empty."
     },
     {
       "type": "header",
