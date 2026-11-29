@@ -582,6 +582,17 @@
         "default": "#FFFFFF"
       },
       {
+        "type": "range",
+        "id": "vr_card_go_opacity",
+        "label": "Go to cart / In cart solidness",
+        "info": "Lower lets a little of the photo show through.",
+        "min": 50,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 80
+      },
+      {
         "type": "color",
         "id": "vr_card_frame_bg",
         "label": "Card background",
