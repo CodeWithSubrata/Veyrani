@@ -51,6 +51,11 @@ vr-rail[hidden] {
 }
 
 .vr-rail__all {
+  /* A taller tap area (44px) without changing how the link looks */
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: 0 0.2rem;
   color: rgb(var(--color-foreground));
   font-size: 1.4rem;
   letter-spacing: 0.04em;
