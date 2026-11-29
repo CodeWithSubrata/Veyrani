@@ -1,0 +1,176 @@
+/* Veyrani brand story (sections/vr-story.liquid) */
+
+.vr-story__grid {
+  display: grid;
+  gap: 3.2rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 750px) {
+  .vr-story__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4.8rem;
+  }
+
+  .vr-story--image-right .vr-story__media {
+    order: 2;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .vr-story__grid {
+    gap: 8rem;
+  }
+}
+
+/* ---------- Photo ---------- */
+.vr-story__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--story-ratio, 4 / 5);
+  border-radius: 0.4rem;
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+.vr-story__media img,
+.vr-story__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vr-story__media img {
+  object-fit: cover;
+  object-position: var(--focal, center);
+}
+
+.vr-story__placeholder {
+  fill: rgba(var(--color-foreground), 0.3);
+}
+
+/* ---------- Story ---------- */
+.vr-story__content {
+  max-width: 54rem;
+}
+
+.vr-story__content--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.vr-story__emblem {
+  width: 8rem;
+  margin-bottom: 2rem;
+}
+
+.vr-story__content--center .vr-story__emblem {
+  margin-inline: auto;
+}
+
+.vr-story__emblem img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vr-story__eyebrow {
+  margin: 0 0 1.2rem;
+  color: rgb(var(--vr-accent));
+  font-size: 1.2rem;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.vr-story__title.vr-h {
+  margin: 0;
+  line-height: 1.12;
+}
+
+.vr-story__title.vr-h--small {
+  font-size: calc(var(--font-heading-scale) * 2.6rem);
+}
+
+.vr-story__title.vr-h--medium {
+  font-size: clamp(3rem, 3.6vw, 4.4rem);
+}
+
+.vr-story__title.vr-h--large {
+  font-size: clamp(3.4rem, 4.6vw, 5.6rem);
+}
+
+.vr-story__text {
+  margin-top: 2rem;
+  color: rgba(var(--color-foreground), 0.8);
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+.vr-story__text > :first-child {
+  margin-top: 0;
+}
+
+.vr-story__text > :last-child {
+  margin-bottom: 0;
+}
+
+/* Numbers: big number with a small label under it */
+.vr-story__stats {
+  display: grid;
+  grid-template-columns: repeat(var(--stats, 3), minmax(0, 1fr));
+  gap: 2rem;
+  margin: 3.2rem 0 0;
+  padding-top: 2.4rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+}
+
+/* The number comes after its label in the markup (dt, dd) but shows on top; numbers line up
+   along the top even when a label wraps onto two lines */
+.vr-story__stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.vr-story__stat-number {
+  order: -1;
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.6rem, 3vw, 3.6rem);
+  line-height: 1.1;
+  color: rgb(var(--color-foreground));
+}
+
+.vr-story__stat-label {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.vr-story__button {
+  margin-top: 3.2rem;
+  min-width: 18rem;
+}
+
+/* ---------- Phones ---------- */
+@media screen and (max-width: 749px) {
+  .vr-story__text {
+    font-size: 1.5rem;
+  }
+
+  .vr-story__stats {
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+  }
+
+  .vr-story__stat-label {
+    font-size: 1.2rem;
+  }
+
+  .vr-story__button {
+    margin-top: 2.4rem;
+  }
+}

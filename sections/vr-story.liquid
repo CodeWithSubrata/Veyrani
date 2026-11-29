@@ -1,0 +1,423 @@
+{% comment %}
+  Brand story: a photo beside the story, with an optional emblem, up to 4 numbers
+  (Number blocks) and a button. Styles: assets/section-vr-story.css.
+{% endcomment %}
+{{ 'section-vr-story.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign cc_selector = '#shopify-section-' | append: section.id | append: ' .vr-story'
+  render 'vr-custom-colors', settings: section.settings, selector: cc_selector
+
+  case section.settings.image_ratio
+    when 'portrait'
+      assign ratio = '3 / 4'
+    when 'square'
+      assign ratio = '1 / 1'
+    when 'landscape'
+      assign ratio = '4 / 3'
+    else
+      assign ratio = '4 / 5'
+  endcase
+  assign stats = section.blocks | where: 'type', 'stat'
+  assign img = section.settings.image
+-%}
+
+<div class="vr-story color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width vr-story__grid vr-story--image-{{ section.settings.image_position }}">
+    <div class="vr-story__media" style="--story-ratio: {{ ratio }};{% if img != blank %} --focal: {{ img.presentation.focal_point | default: 'center' }};{% endif %}">
+      {%- if img != blank -%}
+        {{
+          img
+          | image_url: width: 1800
+          | image_tag:
+            loading: 'lazy',
+            widths: '375, 550, 750, 1000, 1300, 1800',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            alt: img.alt
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'vr-story__placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="vr-story__content vr-story__content--{{ section.settings.content_align }}">
+      {%- if section.settings.emblem != blank -%}
+        <div class="vr-story__emblem">
+          {{
+            section.settings.emblem
+            | image_url: width: 240
+            | image_tag: loading: 'lazy', widths: '120, 240', sizes: '80px', alt: ''
+          }}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="vr-story__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {% render 'vr-heading',
+        text: section.settings.heading,
+        tag: section.settings.heading_tag,
+        size: section.settings.heading_size,
+        align: section.settings.content_align,
+        class: 'vr-story__title'
+      %}
+      {%- if section.settings.text != blank -%}
+        <div class="vr-story__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if stats.size > 0 -%}
+        <dl class="vr-story__stats" style="--stats: {{ stats.size }};">
+          {%- for block in stats -%}
+            <div class="vr-story__stat" {{ block.shopify_attributes }}>
+              <dt class="vr-story__stat-label">{{ block.settings.label | escape }}</dt>
+              <dd class="vr-story__stat-number">{{ block.settings.number | escape }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a
+          class="button{% if section.settings.button_style == 'outline' %} button--secondary{% endif %} vr-story__button"
+          {% if section.settings.button_link != blank %}
+            href="{{ section.settings.button_link }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+        >
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Story",
+  "tag": "section",
+  "class": "section section-vr-story",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "1200 × 1500 px recommended (4:5). Set a focal point to keep faces in view."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Photo position on desktop",
+      "info": "On phones the photo is always on top.",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Photo shape",
+      "default": "tall",
+      "options": [
+        {
+          "value": "tall",
+          "label": "Portrait 4:5"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait 3:4"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape 4:3"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "emblem",
+      "label": "Emblem",
+      "info": "Optional small logo or seal above the story. 160 × 160 px, PNG with a transparent background."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Our story"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Draped in legacy since 1993"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "info": "For SEO. div, span and p are plain text tags.",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        },
+        {
+          "value": "span",
+          "label": "span"
+        },
+        {
+          "value": "p",
+          "label": "p"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>What began as a small family shop has grown into a name trusted across generations. We work directly with weavers from Kashmir to Banaras, so every saree you choose carries the hands that made it.</p>"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "Text alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "info": "Leave empty to hide.",
+      "default": "Read our story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "default": "outline",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Use custom colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "colors_button_label",
+      "label": "Solid button label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "colors_button_background",
+      "label": "Solid button background",
+      "default": "#35104F"
+    },
+    {
+      "type": "color",
+      "id": "colors_text",
+      "label": "Text",
+      "info": "Also the outline button.",
+      "default": "#35104F"
+    },
+    {
+      "type": "color",
+      "id": "colors_background",
+      "label": "Background",
+      "default": "#F8F3EC"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient_background",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "colors_highlight",
+      "label": "Highlight",
+      "info": "Small label above the heading.",
+      "default": "#B8860B"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Number",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "30+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "years"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "number": "30+",
+            "label": "years of craft"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "500+",
+            "label": "weaving families"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "1 lakh+",
+            "label": "happy customers"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
