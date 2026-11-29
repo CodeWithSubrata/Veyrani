@@ -104,7 +104,7 @@
       {%- endif -%}
       {%- if vr_go -%}
         <div class="vr-card__add vr-card__add--go">
-          <a href="{{ routes.cart_url }}" class="vr-card__add-btn vr-card__go" aria-label="{{ settings.vr_card_go_label | default: 'Go to cart' | escape }}: {{ card_product.title | escape }}">
+          <a href="{{ routes.cart_url }}" class="vr-card__add-btn vr-card__go" aria-haspopup="dialog" aria-label="{{ settings.vr_card_go_label | default: 'Go to cart' | escape }}: {{ card_product.title | escape }}">
             <span class="vr-card__add-label">{{ settings.vr_card_go_label | default: 'Go to cart' | escape }}</span>
             <span class="vr-card__go-short" aria-hidden="true">{{ settings.vr_card_in_cart_label | default: 'In cart' | escape }}</span>
             <span class="vr-card__add-icon svg-wrapper" aria-hidden="true">{{- 'icon-checkmark.svg' | inline_asset_content -}}</span>

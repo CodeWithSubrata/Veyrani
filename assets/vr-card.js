@@ -52,6 +52,17 @@
     setTimeout(() => document.documentElement.classList.remove('vr-cart-bump'), 900);
   });
 
+  // Go to cart opens the slide-out cart (already up to date) instead of loading the cart page.
+  // The link still points to the cart page, as a fallback.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.vr-card__go');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+    const drawer = document.querySelector('cart-drawer');
+    if (!drawer || typeof drawer.open !== 'function') return;
+    event.preventDefault();
+    drawer.open(link);
+  });
+
   // Something was removed or changed in the cart drawer.
   const watchCart = () => {
     if (typeof subscribe !== 'function' || typeof PUB_SUB_EVENTS === 'undefined') return;
