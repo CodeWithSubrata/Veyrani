@@ -13,6 +13,18 @@ if (!customElements.get('vr-rail')) {
         this.next = this.querySelector('[data-rail-next]');
         this.prev.addEventListener('click', () => this.slide(-1));
         this.next.addEventListener('click', () => this.slide(1));
+
+        // Thin progress bar under the row: shows there is more and where the shopper is.
+        this.progress = this.querySelector('.vr-rail__progress');
+        if (!this.progress) {
+          this.progress = document.createElement('div');
+          this.progress.className = 'vr-rail__progress';
+          this.progress.setAttribute('aria-hidden', 'true');
+          this.progress.innerHTML = '<span class="vr-rail__progress-bar"></span>';
+          this.track.after(this.progress);
+        }
+        this.progressBar = this.progress.firstElementChild;
+        if ('ResizeObserver' in window) new ResizeObserver(() => this.updateArrows()).observe(this.track);
         // Check the arrows at most once per frame while scrolling (keeps swiping smooth).
         this.track.addEventListener(
           'scroll',
@@ -133,6 +145,14 @@ if (!customElements.get('vr-rail')) {
         this.prev.disabled = this.track.scrollLeft <= 2;
         this.next.disabled = this.track.scrollLeft >= max;
         this.classList.toggle('vr-rail--static', max <= 0);
+
+        // Progress bar: its length is the share of the row on screen, and it slides along with the row.
+        if (this.progressBar && this.track.scrollWidth > 0) {
+          const shown = Math.min(1, this.track.clientWidth / this.track.scrollWidth);
+          const scrolled = max > 0 ? Math.min(1, this.track.scrollLeft / (this.track.scrollWidth - this.track.clientWidth)) : 0;
+          this.progressBar.style.width = `${shown * 100}%`;
+          this.progressBar.style.transform = `translateX(${scrolled * (1 / shown - 1) * 100}%)`;
+        }
       }
 
       async loadRecent() {

@@ -163,6 +163,37 @@ vr-rail[hidden] {
   }
 }
 
+/* Thin progress bar under the row (added by product-rail.js) */
+.vr-rail__progress {
+  position: relative;
+  width: 12rem;
+  height: 0.2rem;
+  margin: 2.4rem auto 0;
+  border-radius: 0.2rem;
+  background-color: rgba(var(--color-foreground), 0.12);
+  overflow: hidden;
+}
+
+.vr-rail__progress-bar {
+  display: block;
+  width: 30%;
+  height: 100%;
+  border-radius: 0.2rem;
+  background-color: rgb(var(--color-foreground));
+  will-change: transform;
+}
+
+.vr-rail--static .vr-rail__progress {
+  display: none;
+}
+
+@media screen and (min-width: 750px) {
+  .vr-rail__progress {
+    width: 16rem;
+    margin-top: 3.2rem;
+  }
+}
+
 .vr-rail__item {
   scroll-snap-align: start;
   min-width: 0;
