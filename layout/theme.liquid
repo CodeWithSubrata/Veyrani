@@ -322,6 +322,31 @@
       </script>
       <script src="{{ 'wishlist.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    {%- if settings.vr_card -%}
+      {%- comment -%} Veyrani product cards (snippets/card-product.liquid, assets/component-vr-card.css) {%- endcomment -%}
+      <style>
+        :root {
+          --vr-card-price: {{ settings.vr_card_price_color | default: '#35104F' }};
+          --vr-card-off: {{ settings.vr_card_off_color | default: '#1F7A3A' }};
+          --vr-card-discount-bg: {{ settings.vr_card_discount_bg | default: '#1F7A3A' }};
+          --vr-card-discount-text: {{ settings.vr_card_discount_text | default: '#FFFFFF' }};
+          --vr-card-tag-bg: {{ settings.vr_card_tag_bg | default: '#FFFFFF' }};
+          --vr-card-tag-text: {{ settings.vr_card_tag_text | default: '#35104F' }};
+          --vr-card-btn-bg: {{ settings.vr_card_button_bg | default: '#35104F' }};
+          --vr-card-btn-text: {{ settings.vr_card_button_text | default: '#FFFFFF' }};
+          --vr-card-frame-bg: {{ settings.vr_card_frame_bg | default: '#FFFFFF' }};
+          --vr-card-radius: {{ settings.vr_card_radius | default: 8 }}px;
+          --vr-card-title-lines: {{ settings.vr_card_title_lines | default: 2 }};
+        }
+      </style>
+      {{ 'component-vr-card.css' | asset_url | stylesheet_tag }}
+      {%- if settings.vr_card_quick_add -%}
+        {%- comment -%} Add to cart on cards: Dawn's own cart code and quick chooser {%- endcomment -%}
+        <link rel="stylesheet" href="{{ 'quick-add.css' | asset_url }}" media="print" onload="this.media='all'">
+        <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+        <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+      {%- endif -%}
+    {%- endif -%}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}

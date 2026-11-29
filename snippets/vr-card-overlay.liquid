@@ -1,0 +1,100 @@
+{% doc %}
+  Veyrani product card layer over the photo: labels (discount, sold out, product tag labels)
+  and the add to cart button. Rendered by card-product.liquid when Theme settings >
+  Product cards > Use Veyrani product cards is on.
+
+  @param {product} card_product - The product.
+  @param {number} ratio - The photo shape (width / height), so the layer matches the photo.
+  @param {number} vr_off - Discount in percent (0 when not on sale).
+  @param {string} [section_id] - Used to keep form and dialog ids unique.
+{% enddoc %}
+{%- if settings.vr_card -%}
+  {%- comment -%}
+    Sits exactly over the photo (same shape), outside .card__inner like the heart, so the
+    labels and button stay above the card's full-size link.
+  {%- endcomment -%}
+  <div class="vr-card__overlay" style="aspect-ratio: {{ ratio }};">
+    <div class="vr-card__labels">
+      {%- if card_product.available == false -%}
+        <span class="vr-card__label vr-card__label--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif settings.vr_card_discount and vr_off > 0 -%}
+        <span class="vr-card__label vr-card__label--discount">
+          {%- if settings.vr_card_discount_format == 'minus' -%}-{{ vr_off }}%{%- else -%}{{ vr_off }}% off{%- endif -%}
+        </span>
+      {%- endif -%}
+      {%- if settings.vr_card_tag_labels -%}
+        {%- assign vr_label_count = 0 -%}
+        {%- for tag in card_product.tags -%}
+          {%- assign vr_tag_start = tag | slice: 0, 6 | downcase -%}
+          {%- if vr_tag_start == 'label:' and vr_label_count < 2 -%}
+            {%- assign vr_label_count = vr_label_count | plus: 1 -%}
+            <span class="vr-card__label vr-card__label--tag">{{ tag | slice: 6, 60 | strip | escape }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if settings.vr_card_quick_add and card_product.available -%}
+      {%- liquid
+        assign vr_form_id = 'vr-quick-add-' | append: section_id | append: '-' | append: card_product.id
+        assign vr_first = card_product.selected_or_first_available_variant
+        assign vr_rules = false
+        if vr_first.quantity_rule.min > 1 or vr_first.quantity_rule.max != null or vr_first.quantity_rule.increment > 1
+          assign vr_rules = true
+        endif
+        assign vr_add_label = settings.vr_card_add_label | default: 'Add to cart'
+      -%}
+      {%- capture vr_add_inner -%}
+        <span class="vr-card__add-label">{{ vr_add_label | escape }}</span>
+        <span class="vr-card__add-icon svg-wrapper" aria-hidden="true">{{- 'icon-cart.svg' | inline_asset_content -}}</span>
+        {%- render 'loading-spinner' -%}
+      {%- endcapture -%}
+      {%- if card_product.variants_count > 1 or vr_rules -%}
+        <modal-opener class="vr-card__add" data-modal="#QuickAdd-{{ section_id }}-{{ card_product.id }}">
+          <button
+            type="button"
+            class="vr-card__add-btn"
+            aria-haspopup="dialog"
+            aria-label="{{ vr_add_label | escape }}: {{ card_product.title | escape }}"
+            data-product-url="{{ card_product.url }}"
+          >
+            {{ vr_add_inner }}
+          </button>
+        </modal-opener>
+        <quick-add-modal id="QuickAdd-{{ section_id }}-{{ card_product.id }}" class="quick-add-modal">
+          <div
+            role="dialog"
+            aria-label="{{ 'products.product.choose_product_options' | t: product_name: card_product.title | escape }}"
+            aria-modal="true"
+            class="quick-add-modal__content global-settings-popup"
+            tabindex="-1"
+          >
+            <button
+              type="button"
+              id="ModalClose-{{ section_id }}-{{ card_product.id }}"
+              class="quick-add-modal__toggle"
+              aria-label="{{ 'accessibility.close' | t }}"
+            >
+              {{- 'icon-close.svg' | inline_asset_content -}}
+            </button>
+            <div id="QuickAddInfo-{{ section_id }}-{{ card_product.id }}" class="quick-add-modal__content-info"></div>
+          </div>
+        </quick-add-modal>
+      {%- else -%}
+        <product-form class="vr-card__add" data-section-id="{{ section_id }}">
+          {%- form 'product', card_product, id: vr_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" value="{{ vr_first.id }}" class="product-variant-id">
+            <button
+              type="submit"
+              name="add"
+              class="vr-card__add-btn"
+              aria-label="{{ vr_add_label | escape }}: {{ card_product.title | escape }}"
+            >
+              {{ vr_add_inner }}
+            </button>
+          {%- endform -%}
+        </product-form>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}

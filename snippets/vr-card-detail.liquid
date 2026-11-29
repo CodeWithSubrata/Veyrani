@@ -1,0 +1,12 @@
+{% doc %}
+  Small line above the product name on Veyrani cards: product type or vendor
+  (Theme settings > Product cards > Line above the name).
+
+  @param {product} card_product - The product.
+{% enddoc %}
+{%- if settings.vr_card -%}
+  {%- assign vr_detail = card_product[settings.vr_card_detail] -%}
+  {%- if vr_detail != blank -%}
+    <p class="vr-card__detail">{{ vr_detail | escape }}</p>
+  {%- endif -%}
+{%- endif -%}

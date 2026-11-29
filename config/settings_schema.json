@@ -345,6 +345,215 @@
     ]
   },
   {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The Veyrani card layout used everywhere products are listed: collections, search, product rows and featured products."
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_card",
+        "label": "Use Veyrani product cards",
+        "info": "Off: Dawn's original cards.",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Labels on the photo"
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_card_discount",
+        "label": "Show discount label",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "vr_card_discount_format",
+        "label": "Discount label",
+        "default": "off",
+        "options": [
+          {
+            "value": "off",
+            "label": "28% off"
+          },
+          {
+            "value": "minus",
+            "label": "-28%"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_card_tag_labels",
+        "label": "Show labels from product tags",
+        "info": "Tag a product label: Festive pick to show \"Festive pick\". Up to 2 per card.",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Add to cart"
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_card_quick_add",
+        "label": "Show add to cart",
+        "info": "Desktop: a bar on the photo on hover. Phones: a small cart button. Sarees with options open a quick chooser.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "vr_card_add_label",
+        "label": "Button text",
+        "default": "Add to cart"
+      },
+      {
+        "type": "header",
+        "content": "Text under the photo"
+      },
+      {
+        "type": "select",
+        "id": "vr_card_detail",
+        "label": "Line above the name",
+        "default": "type",
+        "options": [
+          {
+            "value": "type",
+            "label": "Product type (e.g. fabric)"
+          },
+          {
+            "value": "vendor",
+            "label": "Vendor"
+          },
+          {
+            "value": "none",
+            "label": "Nothing"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "vr_card_title_lines",
+        "label": "Name lines",
+        "default": "2",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 line"
+          },
+          {
+            "value": "2",
+            "label": "2 lines"
+          },
+          {
+            "value": "3",
+            "label": "3 lines"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "vr_card_mrp_label",
+        "label": "Word before the original price",
+        "info": "E.g. MRP. Leave empty for none.",
+        "default": "MRP"
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_card_show_off",
+        "label": "Show % off beside the price",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "vr_card_offer_text",
+        "label": "Offer line",
+        "info": "Shown under the price on every card, e.g. ₹150 off on prepaid. Leave empty to hide."
+      },
+      {
+        "type": "header",
+        "content": "Card style"
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_card_framed",
+        "label": "Framed card",
+        "info": "A soft box around the photo and text.",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "vr_card_radius",
+        "label": "Corner roundness",
+        "min": 0,
+        "max": 16,
+        "step": 2,
+        "unit": "px",
+        "default": 8
+      },
+      {
+        "type": "header",
+        "content": "Card colors"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_price_color",
+        "label": "Price",
+        "default": "#35104F"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_off_color",
+        "label": "% off text",
+        "default": "#1F7A3A"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_discount_bg",
+        "label": "Discount label",
+        "default": "#1F7A3A"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_discount_text",
+        "label": "Discount label text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_tag_bg",
+        "label": "Tag label",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_tag_text",
+        "label": "Tag label text",
+        "default": "#35104F"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_button_bg",
+        "label": "Add to cart button",
+        "default": "#35104F"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_button_text",
+        "label": "Add to cart button text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_frame_bg",
+        "label": "Card background",
+        "info": "Used when the card is framed.",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.animations.name",
     "settings": [
       {

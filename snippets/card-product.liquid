@@ -43,13 +43,26 @@
     endif
   -%}
 
+  {%- liquid
+    # Veyrani product cards (Theme settings > Product cards)
+    assign vr_card = settings.vr_card
+    if vr_card and settings.vr_card_quick_add
+      assign quick_add = 'none'
+    endif
+    # % off without extra if/else (keeps this file under the complexity limit)
+    assign vr_cmp = card_product.compare_at_price | default: card_product.price
+    assign vr_div = vr_cmp | at_least: 1
+    assign vr_off = vr_cmp | minus: card_product.price | times: 100 | divided_by: vr_div | at_least: 0
+  -%}
+
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
-    <div class="card-wrapper product-card-wrapper underline-links-hover">
+    <div class="card-wrapper product-card-wrapper underline-links-hover{% if vr_card %} vr-card{% if settings.vr_card_framed %} vr-card--framed{% endif %}{% endif %}">
       {%- comment -%}
         The heart sits outside .card__inner: that element has a transform, which would
         trap the heart underneath the card's full-size product link.
       {%- endcomment -%}
       {%- render 'wishlist-button', product: card_product, class: 'wishlist-button--card' -%}
+      {%- render 'vr-card-overlay', card_product: card_product, ratio: ratio, vr_off: vr_off, section_id: section_id -%}
       <div
         class="
           card card--{{ settings.card_style }}
@@ -117,7 +130,8 @@
           {%- endif -%}
           <div class="card__content">
             <div class="card__information">
-              <h3
+              {%- render 'vr-card-detail', card_product: card_product -%}
+            <h3
                 class="card__heading"
                 {% if card_product.featured_media == null and settings.card_style == 'standard' %}
                   id="title-{{ section_id }}-{{ card_product.id }}"
@@ -213,7 +227,7 @@
                 </p>
               {%- endif -%}
 
-              {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {%- render 'vr-card-price', card_product: card_product, vr_off: vr_off -%}
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid

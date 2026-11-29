@@ -1,0 +1,250 @@
+/* Veyrani product cards (snippets/card-product.liquid; Theme settings > Product cards).
+   Colours come from --vr-card-* variables set in layout/theme.liquid. */
+
+.vr-card {
+  position: relative;
+}
+
+/* ---------- Framed card ---------- */
+.vr-card--framed {
+  overflow: hidden;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  border-radius: var(--vr-card-radius, 8px);
+  background-color: var(--vr-card-frame-bg, #fff);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.vr-card--framed .card,
+.vr-card--framed .card__inner {
+  border-radius: 0;
+}
+
+.vr-card--framed .card > .card__content {
+  padding: 1.2rem 1.2rem 1.4rem;
+}
+
+@media (hover: hover) {
+  .vr-card--framed:hover {
+    border-color: rgba(var(--color-foreground), 0.14);
+    box-shadow: 0 0.8rem 2.4rem -1.2rem rgba(0, 0, 0, 0.18);
+  }
+}
+
+/* Dawn's own "Sale" / "Sold out" badges are replaced by the labels below */
+.vr-card .card__badge {
+  display: none;
+}
+
+/* ---------- Layer over the photo: labels and add to cart ---------- */
+.vr-card__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2; /* above the card link (1), like the heart */
+  pointer-events: none;
+}
+
+.vr-card__labels {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  right: 5rem; /* clear of the heart */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.vr-card__label {
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.3rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.vr-card__label--discount {
+  background-color: var(--vr-card-discount-bg, #1f7a3a);
+  color: var(--vr-card-discount-text, #fff);
+}
+
+.vr-card__label--tag {
+  background-color: var(--vr-card-tag-bg, #fff);
+  color: var(--vr-card-tag-text, #35104f);
+}
+
+.vr-card__label--soldout {
+  background-color: #1c1a1b;
+  color: #fff;
+}
+
+/* Add to cart: a bar that slides up over the photo on hover (desktop) */
+.vr-card__add {
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  display: block;
+  pointer-events: auto;
+}
+
+.vr-card__add .form {
+  margin: 0;
+}
+
+.vr-card__add-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 4.2rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: calc(var(--vr-card-radius, 8px) * 0.75);
+  background-color: var(--vr-card-btn-bg, #35104f);
+  color: var(--vr-card-btn-text, #fff);
+  font: inherit;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.2s ease;
+}
+
+.vr-card__add-btn:hover {
+  filter: brightness(1.12);
+}
+
+.vr-card__add-icon {
+  display: inline-flex;
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.vr-card__add-icon .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.vr-card__add-btn.loading > :not(.loading__spinner) {
+  visibility: hidden;
+}
+
+.vr-card__add-btn .loading__spinner {
+  position: absolute;
+  width: 1.8rem;
+}
+
+.vr-card__add-btn[aria-disabled='true'] {
+  cursor: progress;
+}
+
+@media (hover: hover) {
+  .vr-card__add-btn {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+
+  .vr-card:hover .vr-card__add-btn,
+  .vr-card__add-btn:focus-visible,
+  .vr-card__add-btn.loading {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones and tablets: a small cart button on the photo, always visible */
+@media (hover: none) {
+  .vr-card__add {
+    left: auto;
+  }
+
+  .vr-card__add-btn {
+    width: 4rem;
+    min-height: 4rem;
+    padding: 0;
+    border-radius: calc(var(--vr-card-radius, 8px) * 0.75);
+  }
+
+  .vr-card__add-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Text under the photo ---------- */
+.vr-card__detail {
+  margin: 0 0 0.3rem;
+  color: rgba(var(--color-foreground), 0.6);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.vr-card .card__information .card__heading {
+  display: -webkit-box;
+  -webkit-line-clamp: var(--vr-card-title-lines, 2);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.vr-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6rem;
+  row-gap: 0.2rem;
+}
+
+.vr-card__now {
+  color: var(--vr-card-price, rgb(var(--color-foreground)));
+  font-size: 1.8rem;
+  line-height: 1.3;
+}
+
+.vr-card__mrp {
+  color: rgba(var(--color-foreground), 0.55);
+  font-size: 1.2rem;
+}
+
+.vr-card__off {
+  color: var(--vr-card-off, #1f7a3a);
+  font-size: 1.2rem;
+}
+
+.vr-card__offer {
+  margin: 0.4rem 0 0;
+  color: rgba(var(--color-foreground), 0.7);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+@media screen and (max-width: 749px) {
+  .vr-card--framed .card > .card__content {
+    padding: 1rem 1rem 1.2rem;
+  }
+
+  .vr-card .card__information .card__heading {
+    font-size: 1.4rem;
+  }
+
+  .vr-card__now {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-card--framed,
+  .vr-card__add-btn {
+    transition: none;
+  }
+}

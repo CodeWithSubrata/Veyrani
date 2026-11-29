@@ -1,0 +1,31 @@
+{% doc %}
+  Product card price row. With Veyrani cards off it shows Dawn's usual price. Veyrani row: sale price, original price with an optional word (e.g. MRP),
+  % off and the optional offer line (Theme settings > Product cards).
+
+  @param {product} card_product - The product.
+  @param {number} vr_off - Discount in percent (0 when not on sale).
+{% enddoc %}
+{%- unless settings.vr_card -%}
+  {%- render 'price', product: card_product, price_class: '', show_compare_at_price: true -%}
+{%- else -%}
+<div class="vr-card__price">
+  <span class="visually-hidden">{% if vr_off > 0 %}{{ 'products.product.price.sale_price' | t }}{% else %}{{ 'products.product.price.regular_price' | t }}{% endif %}</span>
+  <span class="vr-card__now">
+    {%- if card_product.price_varies -%}{{ 'products.product.price.from_price_html' | t: price: '' }}{%- endif -%}
+    {{- card_product.price | money -}}
+  </span>
+  {%- if vr_off > 0 -%}
+    <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+    <s class="vr-card__mrp">
+      {%- if settings.vr_card_mrp_label != blank -%}{{ settings.vr_card_mrp_label | escape }} {% endif -%}
+      {{- card_product.compare_at_price | money -}}
+    </s>
+    {%- if settings.vr_card_show_off -%}
+      <span class="vr-card__off">{{ vr_off }}% off</span>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+{%- if settings.vr_card_offer_text != blank -%}
+  <p class="vr-card__offer">{{ settings.vr_card_offer_text | escape }}</p>
+{%- endif -%}
+{%- endunless -%}
