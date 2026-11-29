@@ -35,7 +35,7 @@
   endcase
 -%}
 
-<div class="vr-colls vr-colls--{{ section.settings.image_frame | default: 'straight' }} color-{{ section.settings.color_scheme }} gradient">
+<div class="vr-colls color-{{ section.settings.color_scheme }} gradient">
   <vr-rail
     class="vr-rail page-width section-{{ section.id }}-padding"
     style="--rail-desktop: {{ section.settings.columns_desktop }}; --rail-mobile: {{ section.settings.columns_mobile }}; --coll-ratio: {{ ratio }};"
@@ -258,17 +258,6 @@
           "value": "square",
           "label": "Square"
         }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "image_frame",
-      "label": "Photo top",
-      "info": "Arch gives a heritage jharokha window look, with a thin line in the Classic style gold.",
-      "default": "straight",
-      "options": [
-        { "value": "straight", "label": "Straight" },
-        { "value": "arch", "label": "Arch" }
       ]
     },
     {

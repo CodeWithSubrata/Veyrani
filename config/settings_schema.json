@@ -524,29 +524,6 @@
         "default": true
       },
       {
-        "type": "select",
-        "id": "vr_card_photo_top",
-        "label": "Photo top",
-        "info": "Arch: a jharokha window shape with a thin gold line (Classic style gold). Labels and the heart move down to the arch shoulders.",
-        "default": "arch",
-        "options": [
-          {
-            "value": "arch",
-            "label": "Arch"
-          },
-          {
-            "value": "straight",
-            "label": "Straight"
-          }
-        ]
-      },
-      {
-        "type": "checkbox",
-        "id": "vr_card_price_line",
-        "label": "Gold line under the price",
-        "default": true
-      },
-      {
         "type": "range",
         "id": "vr_card_radius",
         "label": "Corner roundness",
@@ -642,75 +619,14 @@
     ]
   },
   {
-    "name": "Classic style",
+    "name": "Footer style",
     "settings": [
-      {
-        "type": "paragraph",
-        "content": "Heritage touches used across the store. Tip: alternate the ivory and purple colour schemes on home page sections for the royal band look."
-      },
       {
         "type": "color",
         "id": "vr_gold",
         "label": "Gold accent",
-        "info": "Used by the ornaments, edges and temple border.",
+        "info": "Used by the temple border and footer headings.",
         "default": "#C6A472"
-      },
-      {
-        "type": "header",
-        "content": "Headings"
-      },
-      {
-        "type": "select",
-        "id": "vr_heading_ornament",
-        "label": "Ornament on section headings",
-        "default": "lotus",
-        "options": [
-          {
-            "value": "lotus",
-            "label": "Lotus above"
-          },
-          {
-            "value": "diamond",
-            "label": "Diamond with lines above"
-          },
-          {
-            "value": "lines",
-            "label": "Lines beside the heading"
-          },
-          {
-            "value": "none",
-            "label": "None"
-          }
-        ]
-      },
-      {
-        "type": "header",
-        "content": "Dark sections"
-      },
-      {
-        "type": "select",
-        "id": "vr_band_edge",
-        "label": "Edge on dark sections",
-        "info": "Sections using a dark colour scheme (such as your purple) get gold edges at the top and bottom. The header and main banner are left as they are.",
-        "default": "line",
-        "options": [
-          {
-            "value": "line",
-            "label": "Thin gold line"
-          },
-          {
-            "value": "temple",
-            "label": "Temple border"
-          },
-          {
-            "value": "none",
-            "label": "None"
-          }
-        ]
-      },
-      {
-        "type": "header",
-        "content": "Footer"
       },
       {
         "type": "checkbox",

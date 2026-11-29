@@ -56,7 +56,7 @@
   -%}
 
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
-    <div class="card-wrapper product-card-wrapper underline-links-hover{% if vr_card %} vr-card vr-card--top-{{ settings.vr_card_photo_top | default: 'straight' }} vr-card--line-{{ settings.vr_card_price_line }}{% if settings.vr_card_framed %} vr-card--framed{% endif %}{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover{% if vr_card %} vr-card{% if settings.vr_card_framed %} vr-card--framed{% endif %}{% endif %}">
       {%- comment -%}
         The heart sits outside .card__inner: that element has a transform, which would
         trap the heart underneath the card's full-size product link.

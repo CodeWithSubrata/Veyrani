@@ -24,7 +24,7 @@
 -%}
 
 <vr-hero
-  class="vr-hero color-{{ section.settings.color_scheme }} gradient vr-hero--h-{{ section.settings.desktop_height }} vr-hero--mh-{{ section.settings.mobile_height }} vr-hero--{{ section.settings.content_position }} vr-hero--m-{{ section.settings.mobile_alignment }} vr-hero--bars-{{ section.settings.bars_position }} vr-hero--bars-align-{{ section.settings.bars_align | default: 'center' }} vr-hero--overlay-{{ section.settings.overlay_style }}{% if section.settings.slow_zoom %} vr-hero--zoom{% endif %}{% if section.settings.gold_frame %} vr-hero--frame{% endif %}"
+  class="vr-hero color-{{ section.settings.color_scheme }} gradient vr-hero--h-{{ section.settings.desktop_height }} vr-hero--mh-{{ section.settings.mobile_height }} vr-hero--{{ section.settings.content_position }} vr-hero--m-{{ section.settings.mobile_alignment }} vr-hero--bars-{{ section.settings.bars_position }} vr-hero--bars-align-{{ section.settings.bars_align | default: 'center' }} vr-hero--overlay-{{ section.settings.overlay_style }}{% if section.settings.slow_zoom %} vr-hero--zoom{% endif %}"
   style="--hero-ratio: {{ hero_ratio }}; --hero-ratio-m: {{ hero_ratio_m }}; --hero-speed: {{ section.settings.speed }}s; --hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
   role="region"
   aria-roledescription="carousel"
@@ -135,8 +135,7 @@
                   tag: tag,
                   size: section.settings.heading_size,
                   align: 'inherit',
-                  class: 'vr-hero__title',
-                  ornament: false
+                  class: 'vr-hero__title'
                 %}
               </div>
             {%- endif -%}
@@ -299,13 +298,6 @@
       "id": "slow_zoom",
       "label": "Slow zoom on photos",
       "info": "Off for shoppers who prefer reduced motion.",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "gold_frame",
-      "label": "Fine gold frame",
-      "info": "A thin line inside the banner edge, in the Classic style gold.",
       "default": true
     },
     {

@@ -177,31 +177,6 @@
   pointer-events: none;
 }
 
-/* Fine gold frame (Classic style), drawn on the shade layer so it sits over every slide photo */
-.vr-hero--frame .vr-hero__overlay::after {
-  content: '';
-  position: absolute;
-  inset: 1.6rem;
-  border: 0.1rem solid var(--vr-gold, #c6a472);
-}
-
-/* Keep the text well inside the frame line */
-.vr-hero--frame .vr-hero__inner {
-  padding-left: max(var(--vr-gutter, 1.5rem), 4.8rem);
-  padding-right: max(var(--vr-gutter, 1.5rem), 4.8rem);
-}
-
-@media screen and (max-width: 749px) {
-  .vr-hero--frame .vr-hero__overlay::after {
-    inset: 1rem;
-  }
-
-  .vr-hero--frame .vr-hero__inner {
-    padding-left: max(var(--vr-gutter, 1.5rem), 2.8rem);
-    padding-right: max(var(--vr-gutter, 1.5rem), 2.8rem);
-  }
-}
-
 .vr-hero--overlay-even .vr-hero__overlay {
   background: rgba(0, 0, 0, var(--hero-overlay, 0.4));
 }
