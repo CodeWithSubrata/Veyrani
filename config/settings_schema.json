@@ -426,6 +426,13 @@
         "default": "Go to cart"
       },
       {
+        "type": "text",
+        "id": "vr_card_in_cart_label",
+        "label": "In cart text",
+        "info": "Small label on the photo of products already in the cart (computers). It becomes Go to cart on hover.",
+        "default": "In cart"
+      },
+      {
         "type": "header",
         "content": "Text under the photo"
       },

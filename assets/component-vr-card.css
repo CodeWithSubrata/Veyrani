@@ -218,6 +218,71 @@
   }
 }
 
+/* Short "In cart" text: only used by the pill below */
+.vr-card__go-short {
+  display: none;
+}
+
+/* Computers, cards wide enough: a small "In cart" pill in the corner keeps the photo clear;
+   it grows into the full Go to cart bar when the pointer is over the card */
+@media (hover: hover) {
+  @container (min-width: 221px) {
+    .vr-card__go {
+      width: auto;
+      min-height: 3rem;
+      padding: 0 1.1rem;
+      gap: 0.5rem;
+      border-color: transparent;
+      border-radius: 10rem;
+      font-size: 1.2rem;
+      box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.12);
+    }
+
+    .vr-card__go .vr-card__add-label {
+      display: none;
+    }
+
+    .vr-card__go .vr-card__go-short {
+      display: inline;
+    }
+
+    .vr-card__go .vr-card__add-icon {
+      order: -1;
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+
+    .vr-card:hover .vr-card__go,
+    .vr-card__go:focus-visible {
+      width: 100%;
+      min-height: 4.2rem;
+      padding: 0 1.2rem;
+      gap: 0.8rem;
+      border-color: var(--vr-card-btn-bg, #35104f);
+      border-radius: calc(var(--vr-card-radius, 8px) * 0.75);
+      font-size: 1.4rem;
+      box-shadow: none;
+    }
+
+    .vr-card:hover .vr-card__go .vr-card__add-label,
+    .vr-card__go:focus-visible .vr-card__add-label {
+      display: inline;
+    }
+
+    .vr-card:hover .vr-card__go .vr-card__go-short,
+    .vr-card__go:focus-visible .vr-card__go-short {
+      display: none;
+    }
+
+    .vr-card:hover .vr-card__go .vr-card__add-icon,
+    .vr-card__go:focus-visible .vr-card__add-icon {
+      order: 0;
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+  }
+}
+
 .vr-card__go .vr-card__add-icon {
   width: 1.4rem;
   height: 1.4rem;
