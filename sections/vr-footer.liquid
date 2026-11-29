@@ -1,0 +1,501 @@
+{% comment %}
+  Veyrani footer (layout like arinthra.com): brand column, menu columns, "Get in touch",
+  newsletter, a row of popular-search links and a bottom bar. On phones the menu and
+  contact columns fold into tap-to-open rows. Styles: assets/section-vr-footer.css.
+{% endcomment %}
+{{ 'section-vr-footer.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign s = section.settings
+  # Desktop columns follow the blocks: brand and newsletter wider, menus narrower
+  assign vf_cols = ''
+  for block in section.blocks
+    case block.type
+      when 'brand', 'newsletter'
+        assign vf_cols = vf_cols | append: ' 1.4fr'
+      when 'contact'
+        assign vf_cols = vf_cols | append: ' 1.2fr'
+      else
+        assign vf_cols = vf_cols | append: ' 1fr'
+    endcase
+  endfor
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .vr-footer {
+    padding-top: {{ s.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ s.padding_bottom | times: 0.75 | round: 0 }}px;
+    {%- if s.use_custom_colors %}
+      {%- if s.colors_background != blank %}--color-background: {{ s.colors_background.red }}, {{ s.colors_background.green }}, {{ s.colors_background.blue }}; background: {{ s.colors_background }};{% endif %}
+      {%- if s.colors_text != blank %}--color-foreground: {{ s.colors_text.red }}, {{ s.colors_text.green }}, {{ s.colors_text.blue }};{% endif %}
+      {%- if s.colors_heading != blank %}--vf-heading: {{ s.colors_heading }};{% endif %}
+      {%- if s.colors_accent != blank %}--vf-accent: {{ s.colors_accent }};{% endif %}
+    {%- endif %}
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .vr-footer {
+      padding-top: {{ s.padding_top }}px;
+      padding-bottom: {{ s.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<footer class="vr-footer vr-footer--border-{{ s.top_border }} color-{{ s.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="vr-footer__grid" style="--vf-cols:{{ vf_cols }};">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'brand' -%}
+            <div class="vr-footer__brand" {{ block.shopify_attributes }}>
+              {%- assign vf_logo = block.settings.logo | default: settings.logo -%}
+              <a href="{{ routes.root_url }}" class="vr-footer__logo-link">
+                {%- if vf_logo != blank -%}
+                  {{
+                    vf_logo
+                    | image_url: width: 480
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '160, 240, 320, 480',
+                      sizes: '160px',
+                      alt: shop.name,
+                      class: 'vr-footer__logo',
+                      style: 'width: min(100%, var(--vf-logo-w));'
+                  }}
+                {%- else -%}
+                  <span class="vr-footer__name">{{ shop.name | escape }}</span>
+                {%- endif -%}
+              </a>
+              <style>
+                #shopify-section-{{ section.id }} { --vf-logo-w: {{ block.settings.logo_width }}px; }
+              </style>
+              {%- if block.settings.tagline != blank -%}
+                <p class="vr-footer__tagline">{{ block.settings.tagline | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="vr-footer__text rte">{{ block.settings.text }}</div>
+              {%- endif -%}
+              {%- if s.show_social -%}
+                {%- render 'social-icons', class: 'vr-footer__social' -%}
+              {%- endif -%}
+            </div>
+
+          {%- when 'menu' -%}
+            <details class="vr-footer__col" open {{ block.shopify_attributes }}>
+              <summary class="vr-footer__heading">
+                {{- block.settings.heading | escape -}}
+                <span class="vr-footer__toggle" aria-hidden="true"></span>
+              </summary>
+              {%- if block.settings.menu != blank -%}
+                <ul class="vr-footer__links" role="list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li>
+                      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </details>
+
+          {%- when 'contact' -%}
+            <details class="vr-footer__col vr-footer__col--contact" open {{ block.shopify_attributes }}>
+              <summary class="vr-footer__heading">
+                {{- block.settings.heading | escape -}}
+                <span class="vr-footer__toggle" aria-hidden="true"></span>
+              </summary>
+              <ul class="vr-footer__contact" role="list">
+                {%- if block.settings.email != blank -%}
+                  <li>
+                    <svg class="vr-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17z M3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                    <span>
+                      <span class="vr-footer__label">{{ block.settings.email_label | escape }}</span>
+                      <a href="mailto:{{ block.settings.email | strip }}">{{ block.settings.email | escape }}</a>
+                    </span>
+                  </li>
+                {%- endif -%}
+                {%- if block.settings.phone != blank -%}
+                  <li>
+                    <svg class="vr-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.4a11 11 0 0 0 6.1 6.1l1.4-2 4 1.4v3a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                    <span>
+                      <span class="vr-footer__label">{{ block.settings.phone_label | escape }}</span>
+                      <a href="tel:{{ block.settings.phone | remove: ' ' | remove: '-' }}">{{ block.settings.phone | escape }}</a>
+                    </span>
+                  </li>
+                {%- endif -%}
+                {%- if block.settings.address != blank -%}
+                  <li>
+                    <svg class="vr-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                    <span>
+                      <span class="vr-footer__label">{{ block.settings.address_label | escape }}</span>
+                      <span class="vr-footer__address">{{ block.settings.address | escape | newline_to_br }}</span>
+                    </span>
+                  </li>
+                {%- endif -%}
+              </ul>
+            </details>
+
+          {%- when 'newsletter' -%}
+            <div class="vr-footer__news" {{ block.shopify_attributes }}>
+              <p class="vr-footer__heading vr-footer__heading--static">{{ block.settings.heading | escape }}</p>
+              {%- if block.settings.text != blank -%}
+                <p class="vr-footer__news-text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+              {%- form 'customer', id: 'VrFooterNewsletter', class: 'vr-footer__form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <label class="vr-footer__form-label" for="VrFooterEmail-{{ section.id }}">
+                  {{- block.settings.label | default: 'Email address' | escape -}}
+                </label>
+                <div class="vr-footer__field">
+                  <input
+                    id="VrFooterEmail-{{ section.id }}"
+                    type="email"
+                    name="contact[email]"
+                    value="{{ form.email }}"
+                    placeholder="{{ block.settings.placeholder | escape }}"
+                    autocomplete="email"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    required
+                    {% if form.errors %}
+                      aria-invalid="true" aria-describedby="VrFooterNews-msg"
+                    {% elsif form.posted_successfully? %}
+                      aria-describedby="VrFooterNews-msg"
+                    {% endif %}
+                  >
+                  <button type="submit" class="vr-footer__submit" aria-label="{{ 'newsletter.button_label' | t }}">
+                    <span class="svg-wrapper">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+                  </button>
+                </div>
+                {%- if form.errors -%}
+                  <p class="vr-footer__msg" id="VrFooterNews-msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+                {%- elsif form.posted_successfully? -%}
+                  <p class="vr-footer__msg" id="VrFooterNews-msg" role="status">{{ 'newsletter.success' | t }}</p>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if s.seo_menu != blank and s.seo_menu.links.size > 0 -%}
+      <nav class="vr-footer__seo" aria-label="{{ s.seo_menu.title | escape }}">
+        <ul role="list">
+          {%- for link in s.seo_menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="vr-footer__bottom">
+      <p class="vr-footer__copy">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}.
+        {%- if s.copyright_text != blank %} {{ s.copyright_text | escape }}{% endif -%}
+      </p>
+      {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
+        <ul class="vr-footer__payment" role="list">
+          <li class="visually-hidden">{{ 'sections.footer.payment' | t }}</li>
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.bottom_right_text != blank -%}
+        <p class="vr-footer__made">{{ s.bottom_right_text | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Phones: menu and contact columns start folded (tap the heading to open); computers show them open.
+  (() => {
+    const cols = document.querySelectorAll('#shopify-section-{{ section.id }} .vr-footer__col');
+    const desktop = window.matchMedia('(min-width: 750px)');
+    const sync = () => cols.forEach((col) => (col.open = desktop.matches));
+    sync();
+    desktop.addEventListener('change', sync);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Veyrani footer",
+  "tag": "section",
+  "class": "section section-vr-footer",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 7,
+  "settings": [
+    {
+      "type": "select",
+      "id": "top_border",
+      "label": "Border on top",
+      "default": "dots",
+      "options": [
+        { "value": "dots", "label": "Dotted motif" },
+        { "value": "temple", "label": "Temple border" },
+        { "value": "none", "label": "None" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social icons under the brand",
+      "info": "Links come from Theme settings > Social media.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Popular searches row"
+    },
+    {
+      "type": "link_list",
+      "id": "seo_menu",
+      "label": "Menu",
+      "info": "A row of links under the columns, e.g. Banarasi sarees, Wedding sarees. Good for SEO. Leave empty to hide."
+    },
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Text after the copyright",
+      "info": "E.g. All rights reserved. GSTIN 24ABCDE1234F1Z5",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "text",
+      "id": "bottom_right_text",
+      "label": "Text on the right",
+      "default": "Made with love in India"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Custom colors replace the scheme's when ticked."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Use custom colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "colors_background",
+      "label": "Background",
+      "default": "#35104F"
+    },
+    {
+      "type": "color",
+      "id": "colors_text",
+      "label": "Text and links",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "colors_heading",
+      "label": "Column headings",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "colors_accent",
+      "label": "Border motif and icons",
+      "default": "#C6A472"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo",
+          "info": "Light version for a dark footer. 480 × 140 px PNG with a transparent background. Empty uses your main logo."
+        },
+        {
+          "type": "range",
+          "id": "logo_width",
+          "min": 80,
+          "max": 240,
+          "step": 10,
+          "unit": "px",
+          "label": "Logo width",
+          "default": 140
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Small line under the logo",
+          "info": "E.g. Handwoven since 1993. Leave empty to hide."
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Handwoven sarees from Kashmir to Banaras, shipped across India. Every saree comes with its own blouse piece.</p>"
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop sarees"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Get in touch",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Get in touch"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email",
+          "info": "Leave empty to hide."
+        },
+        {
+          "type": "text",
+          "id": "email_label",
+          "label": "Email label",
+          "default": "Email"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone",
+          "info": "With country code, e.g. +91 98765 43210. Leave empty to hide."
+        },
+        {
+          "type": "text",
+          "id": "phone_label",
+          "label": "Phone label",
+          "default": "Phone"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address",
+          "info": "Leave empty to hide."
+        },
+        {
+          "type": "text",
+          "id": "address_label",
+          "label": "Address label",
+          "default": "Address"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Sign-ups appear in Customers with email marketing on."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "New sarees, first"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "New arrivals and restocks, straight to your inbox. No spam."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Field label",
+          "default": "Email address"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Field placeholder",
+          "default": "you@example.com"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Veyrani footer",
+      "blocks": [
+        { "type": "brand" },
+        { "type": "menu", "settings": { "heading": "Shop sarees", "menu": "main-menu" } },
+        { "type": "menu", "settings": { "heading": "Help", "menu": "footer" } },
+        { "type": "contact" },
+        { "type": "newsletter" }
+      ]
+    }
+  ]
+}
+{% endschema %}
