@@ -117,6 +117,15 @@
     --vr-logo-w-mobile: {{ settings.logo_width_mobile | default: 120 }}px;
   }
 
+  /* Full-width header: use the whole screen on wide computers */
+  @media screen and (min-width: 990px) {
+    .header.page-width.header--full {
+      max-width: none;
+      padding-left: 4.8rem;
+      padding-right: 4.8rem;
+    }
+  }
+
   /* Space between the logo and the menu (logo on the left, computers) */
   @media screen and (min-width: 990px) {
     .header--middle-left .header__inline-menu {
@@ -227,7 +236,7 @@
       assign language_selector = true
     endif
   -%}
-  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} header--vr-mobile-{{ section.settings.vr_mobile_layout | default: 'menu-left-center' }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
+  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} header--vr-mobile-{{ section.settings.vr_mobile_layout | default: 'menu-left-center' }} page-width{% if section.settings.header_full_width %} header--full{% endif %}{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
     {%- liquid
       assign tip_search = blank
       assign tip_wishlist = blank
@@ -794,6 +803,13 @@
       "label": "Space between logo and menu",
       "info": "Computers, with the logo on the left.",
       "default": 88
+    },
+    {
+      "type": "checkbox",
+      "id": "header_full_width",
+      "label": "Full-width header",
+      "info": "Computers: logo near the left edge and icons near the right edge on wide screens, instead of lining up with the page content.",
+      "default": true
     },
     {
       "type": "select",
