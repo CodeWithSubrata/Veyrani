@@ -772,6 +772,16 @@ h1,
   }
 }
 
+/* ---------- Main menu on computers: size from Header > Menu text size, a touch of
+   letter spacing (Montaga reads small without it) and brighter text ---------- */
+.header__inline-menu .list-menu--inline > li > a.header__menu-item,
+.header__inline-menu .list-menu--inline > li > header-menu > details > summary.header__menu-item,
+.header__inline-menu .list-menu--inline > li > details > summary.header__menu-item {
+  font-size: var(--vr-menu-size, 1.5rem);
+  letter-spacing: 0.06em;
+  color: rgba(var(--color-foreground), 0.9);
+}
+
 /* ---------- Menu: thin gold underline that grows from the centre ---------- */
 .header__inline-menu .header__menu-item > span {
   text-decoration: none;

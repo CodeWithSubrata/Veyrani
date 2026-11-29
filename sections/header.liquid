@@ -115,6 +115,7 @@
   .header-wrapper {
     --vr-logo-w: {{ settings.logo_width }}px;
     --vr-logo-w-mobile: {{ settings.logo_width_mobile | default: 120 }}px;
+    --vr-menu-size: {{ section.settings.menu_font_size | default: 15 }}px;
   }
 
   /* Full-width header: use the whole screen on wide computers */
@@ -803,6 +804,17 @@
       "label": "Space between logo and menu",
       "info": "Computers, with the logo on the left.",
       "default": 88
+    },
+    {
+      "type": "range",
+      "id": "menu_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Menu text size",
+      "info": "Main menu on computers.",
+      "default": 15
     },
     {
       "type": "checkbox",
