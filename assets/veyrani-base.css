@@ -837,7 +837,7 @@ h1,
     right: 0;
     bottom: 0;
     z-index: 900; /* below the cart drawer (1000) and search panel */
-    background-color: rgb(var(--color-background));
+    background-color: var(--vr-bnav-bg, rgb(var(--color-background)));
     border-top: 0.1rem solid rgba(var(--color-foreground), 0.08);
     box-shadow: 0 -0.4rem 1.6rem rgba(0, 0, 0, 0.05);
     padding-bottom: env(safe-area-inset-bottom);
@@ -859,7 +859,7 @@ h1,
   justify-content: center;
   gap: 0.3rem;
   height: 6.2rem;
-  color: rgba(var(--color-foreground), 0.6);
+  color: var(--vr-bnav-icon, rgba(var(--color-foreground), 0.6));
   text-decoration: none;
   font-size: 1.1rem;
   letter-spacing: 0.02em;
@@ -867,7 +867,7 @@ h1,
 }
 
 .vr-bnav__item.is-active {
-  color: rgb(var(--color-foreground));
+  color: var(--vr-bnav-active, rgb(var(--color-foreground)));
 }
 
 .vr-bnav__item.is-active .vr-bnav__icon::after {
@@ -879,7 +879,7 @@ h1,
   height: 0.2rem;
   transform: translateX(-50%);
   border-radius: 0.2rem;
-  background-color: rgb(var(--vr-accent));
+  background-color: var(--vr-bnav-line, rgb(var(--vr-accent)));
 }
 
 .vr-bnav__icon {
@@ -902,8 +902,8 @@ h1,
   height: 1.7rem;
   padding: 0 0.4rem;
   border-radius: 0.9rem;
-  background-color: rgb(var(--color-button));
-  color: rgb(var(--color-button-text));
+  background-color: var(--vr-bnav-badge, rgb(var(--color-button)));
+  color: var(--vr-bnav-badge-text, rgb(var(--color-button-text)));
   font-size: 1rem;
   line-height: 1.7rem;
   text-align: center;

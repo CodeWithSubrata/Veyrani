@@ -9,6 +9,19 @@
         padding-bottom: calc(6.2rem + env(safe-area-inset-bottom));
       }
     }
+    {%- if section.settings.use_custom_colors -%}
+      {%- liquid
+        assign s = section.settings
+      -%}
+      #shopify-section-{{ section.id }} .vr-bnav {
+        {%- if s.colors_background != blank %} --vr-bnav-bg: {{ s.colors_background }};{% endif -%}
+        {%- if s.colors_icon != blank %} --vr-bnav-icon: {{ s.colors_icon }};{% endif -%}
+        {%- if s.colors_active != blank %} --vr-bnav-active: {{ s.colors_active }};{% endif -%}
+        {%- if s.colors_highlight != blank %} --vr-bnav-line: {{ s.colors_highlight }};{% endif -%}
+        {%- if s.colors_badge != blank %} --vr-bnav-badge: {{ s.colors_badge }};{% endif -%}
+        {%- if s.colors_badge_text != blank %} --vr-bnav-badge-text: {{ s.colors_badge_text }};{% endif %}
+      }
+    {%- endif %}
   </style>
 
   <nav class="vr-bnav color-{{ section.settings.color_scheme }}" aria-label="{{ section.settings.label | escape }}">
@@ -128,7 +141,9 @@
   "limit": 1,
   "max_blocks": 5,
   "enabled_on": {
-    "groups": ["footer"]
+    "groups": [
+      "footer"
+    ]
   },
   "settings": [
     {
@@ -142,10 +157,60 @@
       "default": "Quick links"
     },
     {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "Color scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Use custom colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "colors_background",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "colors_icon",
+      "label": "Icons and labels",
+      "info": "Buttons for the other pages.",
+      "default": "#7A6A85"
+    },
+    {
+      "type": "color",
+      "id": "colors_active",
+      "label": "Active button",
+      "info": "The page the shopper is on.",
+      "default": "#35104F"
+    },
+    {
+      "type": "color",
+      "id": "colors_highlight",
+      "label": "Active line",
+      "info": "The short line above the active button.",
+      "default": "#D99550"
+    },
+    {
+      "type": "color",
+      "id": "colors_badge",
+      "label": "Count bubble",
+      "info": "Cart and wishlist count.",
+      "default": "#35104F"
+    },
+    {
+      "type": "color",
+      "id": "colors_badge_text",
+      "label": "Count bubble text",
+      "default": "#FFFFFF"
     }
   ],
   "blocks": [
@@ -159,13 +224,34 @@
           "label": "Button type",
           "default": "home",
           "options": [
-            { "value": "home", "label": "Home" },
-            { "value": "shop", "label": "Shop" },
-            { "value": "search", "label": "Search" },
-            { "value": "wishlist", "label": "Wishlist" },
-            { "value": "cart", "label": "Cart" },
-            { "value": "account", "label": "Account" },
-            { "value": "custom", "label": "Custom link" }
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "shop",
+              "label": "Shop"
+            },
+            {
+              "value": "search",
+              "label": "Search"
+            },
+            {
+              "value": "wishlist",
+              "label": "Wishlist"
+            },
+            {
+              "value": "cart",
+              "label": "Cart"
+            },
+            {
+              "value": "account",
+              "label": "Account"
+            },
+            {
+              "value": "custom",
+              "label": "Custom link"
+            }
           ]
         },
         {
@@ -187,11 +273,41 @@
     {
       "name": "Phone bottom bar",
       "blocks": [
-        { "type": "item", "settings": { "kind": "home", "label": "Home" } },
-        { "type": "item", "settings": { "kind": "shop", "label": "Shop" } },
-        { "type": "item", "settings": { "kind": "wishlist", "label": "Wishlist" } },
-        { "type": "item", "settings": { "kind": "cart", "label": "Cart" } },
-        { "type": "item", "settings": { "kind": "account", "label": "Account" } }
+        {
+          "type": "item",
+          "settings": {
+            "kind": "home",
+            "label": "Home"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "kind": "shop",
+            "label": "Shop"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "kind": "wishlist",
+            "label": "Wishlist"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "kind": "cart",
+            "label": "Cart"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "kind": "account",
+            "label": "Account"
+          }
+        }
       ]
     }
   ]
