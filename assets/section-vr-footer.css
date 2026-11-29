@@ -22,7 +22,10 @@
 
 /* ---------- Border on top ---------- */
 .vr-footer--border-dots::before,
-.vr-footer--border-temple::before {
+.vr-footer--border-temple::before,
+.vr-footer--border-temple_v::before,
+.vr-footer--border-woven_v::before,
+.vr-footer--border-crest_v::before {
   content: '';
   position: absolute;
   top: 0;
@@ -41,11 +44,64 @@
     0 0 / 3.6rem 1.2rem repeat-x;
 }
 
-.vr-footer--border-temple::before {
+.vr-footer--border-temple::before,
+.vr-footer--border-temple_v::before {
   top: 0.6rem;
   height: 1rem;
   -webkit-mask: var(--vr-temple) 0 0 / 2rem 1rem repeat-x;
   mask: var(--vr-temple) 0 0 / 2rem 1rem repeat-x;
+}
+
+/* Woven V: small V marks and dots, like a woven saree edge */
+.vr-footer--border-woven_v::before {
+  top: 0.5rem;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 12%27%3E%3Cpath d=%27M3 2L8 10L13 2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.2%27/%3E%3Ccircle cx=%2719%27 cy=%276%27 r=%271.3%27/%3E%3C/svg%3E") 0 0 / 2.4rem 1.2rem repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 12%27%3E%3Cpath d=%27M3 2L8 10L13 2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.2%27/%3E%3Ccircle cx=%2719%27 cy=%276%27 r=%271.3%27/%3E%3C/svg%3E") 0 0 / 2.4rem 1.2rem repeat-x;
+}
+
+/* Fine line (with a V crest in the middle) */
+.vr-footer--border-crest_v::before {
+  top: 1.6rem;
+  height: 0.1rem;
+}
+
+/* Seal with the letter, in the middle of the border; the ring of footer colour around it
+   keeps the border line clear of the seal */
+.vr-footer__seal {
+  position: absolute;
+  top: 1.1rem;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border: 0.1rem solid var(--vf-accent);
+  border-radius: 50%;
+  background-color: rgb(var(--color-background));
+  box-shadow: inset 0 0 0 0.3rem rgb(var(--color-background)), inset 0 0 0 0.36rem var(--vf-accent),
+    0 0 0 0.8rem rgb(var(--color-background));
+  color: var(--vf-accent);
+  font-family: var(--font-heading-family);
+  font-size: 1.7rem;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Crest: a diamond with the letter upright inside */
+.vr-footer--border-crest_v .vr-footer__seal {
+  top: 1.65rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0;
+  box-shadow: 0 0 0 0.8rem rgb(var(--color-background));
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.vr-footer--border-crest_v .vr-footer__seal > span {
+  transform: rotate(-45deg);
+  font-size: 1.5rem;
 }
 
 /* ---------- Columns ---------- */

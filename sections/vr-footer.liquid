@@ -42,6 +42,10 @@
 {%- endstyle -%}
 
 <footer class="vr-footer vr-footer--border-{{ s.top_border }} color-{{ s.color_scheme }} gradient">
+  {%- if s.top_border == 'temple_v' or s.top_border == 'crest_v' -%}
+    {%- comment -%} Veyrani seal in the middle of the border {%- endcomment -%}
+    <span class="vr-footer__seal" aria-hidden="true"><span>{{ s.seal_text | default: 'V' | escape }}</span></span>
+  {%- endif -%}
   <div class="page-width">
     <div class="vr-footer__grid" style="--vf-cols:{{ vf_cols }};">
       {%- for block in section.blocks -%}
@@ -232,12 +236,22 @@
       "type": "select",
       "id": "top_border",
       "label": "Border on top",
-      "default": "temple",
+      "default": "temple_v",
       "options": [
+        { "value": "temple_v", "label": "Temple border with V seal" },
+        { "value": "woven_v", "label": "Woven V pattern" },
+        { "value": "crest_v", "label": "Fine line with V crest" },
         { "value": "temple", "label": "Temple border" },
         { "value": "dots", "label": "Dotted motif" },
         { "value": "none", "label": "None" }
       ]
+    },
+    {
+      "type": "text",
+      "id": "seal_text",
+      "label": "Letter in the seal",
+      "info": "For the seal and crest borders. One or two letters.",
+      "default": "V"
     },
     {
       "type": "checkbox",
