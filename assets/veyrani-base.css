@@ -121,9 +121,11 @@ h1,
   column-gap: 2rem;
 }
 
+/* Logo follows Theme settings > Logo (width on computers / on phones) */
 .header__heading-logo {
-  max-height: 4rem;
-  width: auto;
+  width: var(--vr-logo-w, 100px);
+  max-width: 100%;
+  height: auto;
 }
 
 .header__menu-item {
@@ -307,7 +309,7 @@ h1,
   }
 
   .header__heading-logo {
-    max-height: 3.6rem;
+    width: var(--vr-logo-w-mobile, 120px);
   }
 
   .header__icon--menu {
@@ -746,7 +748,7 @@ h1,
 .section-header .header,
 .section-header .header__heading-logo,
 .section-header .header__heading-link .h2 {
-  transition: padding 0.35s ease, max-height 0.35s ease, font-size 0.35s ease;
+  transition: padding 0.35s ease, width 0.35s ease, font-size 0.35s ease;
 }
 
 .section-header.vr-scrolled .header {
@@ -755,7 +757,13 @@ h1,
 }
 
 .section-header.vr-scrolled .header__heading-logo {
-  max-height: 3.2rem;
+  width: calc(var(--vr-logo-w, 100px) * 0.8);
+}
+
+@media screen and (max-width: 989px) {
+  .section-header.vr-scrolled .header__heading-logo {
+    width: calc(var(--vr-logo-w-mobile, 120px) * 0.85);
+  }
 }
 
 @media screen and (min-width: 990px) {

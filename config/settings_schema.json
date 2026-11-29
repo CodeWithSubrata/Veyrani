@@ -23,7 +23,18 @@
         "step": 10,
         "default": 100,
         "unit": "px",
-        "label": "t:settings_schema.logo.settings.logo_width.label"
+        "label": "Logo width on computers",
+        "info": "Shrinks a little when the page scrolls."
+      },
+      {
+        "type": "range",
+        "id": "logo_width_mobile",
+        "min": 50,
+        "max": 200,
+        "step": 5,
+        "default": 120,
+        "unit": "px",
+        "label": "Logo width on phones"
       },
       {
         "type": "image_picker",

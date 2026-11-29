@@ -111,6 +111,12 @@
 </style>
 
 {%- style -%}
+  /* Logo size: Theme settings > Logo */
+  .header-wrapper {
+    --vr-logo-w: {{ settings.logo_width }}px;
+    --vr-logo-w-mobile: {{ settings.logo_width_mobile | default: 120 }}px;
+  }
+
   .header {
     padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 3rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 3rem;
   }
