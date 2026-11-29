@@ -570,6 +570,19 @@
       },
       {
         "type": "color",
+        "id": "vr_card_go_bg",
+        "label": "Go to cart / In cart background",
+        "info": "Matches the purple header by default.",
+        "default": "#35104F"
+      },
+      {
+        "type": "color",
+        "id": "vr_card_go_text",
+        "label": "Go to cart / In cart text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
         "id": "vr_card_frame_bg",
         "label": "Card background",
         "info": "Used when the card is framed.",

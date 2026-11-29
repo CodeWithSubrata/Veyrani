@@ -194,16 +194,15 @@
   animation: vr-go-in 0.3s ease;
 }
 
-/* Always visible (not only on hover), light so it reads as done rather than another offer */
+/* Always visible (not only on hover), in the header colour by default */
 .vr-card__go,
 .vr-card__go:hover {
   opacity: 1;
   transform: none;
-  border: 0.1rem solid var(--vr-card-btn-bg, #35104f);
-  background-color: var(--vr-card-btn-text, #fff);
-  color: var(--vr-card-btn-bg, #35104f);
+  border: 0.1rem solid var(--vr-card-go-bg, #35104f);
+  background-color: var(--vr-card-go-bg, #35104f);
+  color: var(--vr-card-go-text, #fff);
   text-decoration: none;
-  filter: none;
 }
 
 @media (hover: hover) {
@@ -213,8 +212,7 @@
   }
 
   .vr-card__go:hover {
-    background-color: var(--vr-card-btn-bg, #35104f);
-    color: var(--vr-card-btn-text, #fff);
+    filter: brightness(1.15);
   }
 }
 
@@ -258,7 +256,7 @@
       min-height: 4.2rem;
       padding: 0 1.2rem;
       gap: 0.8rem;
-      border-color: var(--vr-card-btn-bg, #35104f);
+      border-color: var(--vr-card-go-bg, #35104f);
       border-radius: calc(var(--vr-card-radius, 8px) * 0.75);
       font-size: 1.4rem;
       box-shadow: none;
