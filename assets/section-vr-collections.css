@@ -55,7 +55,14 @@
   fill: rgba(var(--color-foreground), 0.3);
 }
 
-.vr-coll--zoom:hover .vr-coll__media img,
+/* Hover effects only where a mouse can hover: on touch screens a finger on a card counts
+   as hover, and zooming a photo while it is being swiped made scrolling feel laggy */
+@media (hover: hover) {
+  .vr-coll--zoom:hover .vr-coll__media img {
+    transform: scale(1.05);
+  }
+}
+
 .vr-coll--zoom:focus-visible .vr-coll__media img {
   transform: scale(1.05);
 }
@@ -105,8 +112,10 @@
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
-.vr-coll:hover .vr-coll__arrow {
-  transform: translateX(0.2rem);
+@media (hover: hover) {
+  .vr-coll:hover .vr-coll__arrow {
+    transform: translateX(0.2rem);
+  }
 }
 
 /* Style: white text on a soft shade */
@@ -114,9 +123,11 @@
   background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%);
 }
 
-.vr-coll--shade:hover .vr-coll__arrow {
-  background-color: #fff;
-  color: #1c1a1b;
+@media (hover: hover) {
+  .vr-coll--shade:hover .vr-coll__arrow {
+    background-color: #fff;
+    color: #1c1a1b;
+  }
 }
 
 /* Style: light panel */
@@ -144,9 +155,11 @@
   height: 3.2rem;
 }
 
-.vr-coll--panel:hover .vr-coll__arrow {
-  background-color: rgb(var(--color-foreground));
-  color: rgb(var(--color-background));
+@media (hover: hover) {
+  .vr-coll--panel:hover .vr-coll__arrow {
+    background-color: rgb(var(--color-foreground));
+    color: rgb(var(--color-background));
+  }
 }
 
 .vr-coll:focus-visible {
@@ -174,7 +187,11 @@
     height: 3.2rem;
   }
 
+  /* Blur behind the panel is costly while swiping; a solid panel looks the same here */
   .vr-coll--panel .vr-coll__label {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(var(--color-background));
     left: 0.8rem;
     right: 0.8rem;
     bottom: 0.8rem;

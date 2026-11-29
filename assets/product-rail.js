@@ -13,11 +13,23 @@ if (!customElements.get('vr-rail')) {
         this.next = this.querySelector('[data-rail-next]');
         this.prev.addEventListener('click', () => this.slide(-1));
         this.next.addEventListener('click', () => this.slide(1));
-        this.track.addEventListener('scroll', () => this.updateArrows(), { passive: true });
+        // Check the arrows at most once per frame while scrolling (keeps swiping smooth).
+        this.track.addEventListener(
+          'scroll',
+          () => {
+            if (this.arrowFrame) return;
+            this.arrowFrame = requestAnimationFrame(() => {
+              this.arrowFrame = null;
+              this.updateArrows();
+            });
+          },
+          { passive: true }
+        );
         // The shopper takes over (swipe, wheel): stop the arrow animation.
         const stop = () => this.stopSlide();
         this.track.addEventListener('pointerdown', stop, { passive: true });
         this.track.addEventListener('wheel', stop, { passive: true });
+        this.preloadWhenNear();
         if (this.hasAttribute('data-recent')) this.loadRecent();
         else this.updateArrows();
       }
@@ -64,6 +76,24 @@ if (!customElements.get('vr-rail')) {
           }
         };
         this.frame = requestAnimationFrame(tick);
+      }
+
+      /*
+        Photos further along the row are lazy and only started downloading as they were
+        swiped into view, so they popped in mid-swipe. Once the row is close to the screen,
+        load all of its photos.
+      */
+      preloadWhenNear() {
+        if (!('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+            this.track.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
+          },
+          { rootMargin: '300px 0px' }
+        );
+        observer.observe(this);
       }
 
       stopSlide() {
