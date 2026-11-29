@@ -21,6 +21,7 @@ if (!customElements.get('vr-rail')) {
             this.arrowFrame = requestAnimationFrame(() => {
               this.arrowFrame = null;
               this.updateArrows();
+              if (this.preloading) this.preloadAhead();
             });
           },
           { passive: true }
@@ -80,20 +81,44 @@ if (!customElements.get('vr-rail')) {
 
       /*
         Photos further along the row are lazy and only started downloading as they were
-        swiped into view, so they popped in mid-swipe. Once the row is close to the screen,
-        load all of its photos.
+        swiped into view, so they popped in mid-swipe. Keep the next 2 cards beyond the
+        visible ones loaded, but only once the page itself has finished loading (so the first
+        screen always comes first) and the row is close to the screen. As the shopper swipes,
+        the next 2 keep loading ahead. Photos nobody gets near are never downloaded.
       */
       preloadWhenNear() {
         if (!('IntersectionObserver' in window)) return;
-        const observer = new IntersectionObserver(
-          (entries) => {
-            if (!entries.some((entry) => entry.isIntersecting)) return;
-            observer.disconnect();
-            this.track.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
-          },
-          { rootMargin: '300px 0px' }
-        );
-        observer.observe(this);
+        const start = () => {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (!entries.some((entry) => entry.isIntersecting)) return;
+              observer.disconnect();
+              this.preloading = true;
+              this.preloadAhead();
+            },
+            { rootMargin: '300px 0px' }
+          );
+          observer.observe(this);
+        };
+        const afterLoad = () =>
+          'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 300);
+        if (document.readyState === 'complete') afterLoad();
+        else window.addEventListener('load', afterLoad, { once: true });
+      }
+
+      preloadAhead(extra = 2) {
+        const track = this.track;
+        const items = [...track.children];
+        if (!items.length) return;
+        const first = items[0];
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const step = first.getBoundingClientRect().width + gap;
+        if (!step) return;
+        const lastVisible = Math.ceil((track.scrollLeft + track.clientWidth) / step) - 1;
+        items.slice(0, lastVisible + 1 + extra).forEach((item) => {
+          const img = item.querySelector('img[loading="lazy"]');
+          if (img) img.loading = 'eager';
+        });
       }
 
       stopSlide() {
