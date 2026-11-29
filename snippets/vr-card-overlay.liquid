@@ -43,12 +43,19 @@
           assign vr_rules = true
         endif
         assign vr_add_label = settings.vr_card_add_label | default: 'Add to cart'
+        # Go to cart mode: the button turns into a link to the cart once the product is in it
+        assign vr_go = false
+        if settings.vr_card_after_add == 'go_to_cart' and settings.cart_type == 'drawer'
+          assign vr_go = true
+          assign vr_in_cart = cart.items | where: 'product_id', card_product.id | size
+        endif
       -%}
       {%- capture vr_add_inner -%}
         <span class="vr-card__add-label">{{ vr_add_label | escape }}</span>
         <span class="vr-card__add-icon svg-wrapper" aria-hidden="true">{{- 'icon-cart.svg' | inline_asset_content -}}</span>
         {%- render 'loading-spinner' -%}
       {%- endcapture -%}
+      <div class="vr-card__cta" data-vr-pid="{{ card_product.id }}"{% if vr_in_cart > 0 %} data-vr-in-cart{% endif %}>
       {%- if card_product.variants_count > 1 or vr_rules -%}
         <modal-opener class="vr-card__add" data-modal="#QuickAdd-{{ section_id }}-{{ card_product.id }}">
           <button
@@ -95,6 +102,15 @@
           {%- endform -%}
         </product-form>
       {%- endif -%}
+      {%- if vr_go -%}
+        <div class="vr-card__add vr-card__add--go">
+          <a href="{{ routes.cart_url }}" class="vr-card__add-btn vr-card__go" aria-label="{{ settings.vr_card_go_label | default: 'Go to cart' | escape }}: {{ card_product.title | escape }}">
+            <span class="vr-card__add-label">{{ settings.vr_card_go_label | default: 'Go to cart' | escape }}</span>
+            <span class="vr-card__add-icon svg-wrapper" aria-hidden="true">{{- 'icon-checkmark.svg' | inline_asset_content -}}</span>
+          </a>
+        </div>
+      {%- endif -%}
+      </div>
     {%- endif -%}
   </div>
 {%- endif -%}

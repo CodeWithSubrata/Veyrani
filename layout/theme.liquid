@@ -345,6 +345,10 @@
         <link rel="stylesheet" href="{{ 'quick-add.css' | asset_url }}" media="print" onload="this.media='all'">
         <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
         <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+        {%- if settings.vr_card_after_add == 'go_to_cart' and settings.cart_type == 'drawer' -%}
+          <script>window.vrCardAdded = {{ 'general.cart.item_added' | t | json }};</script>
+          <script src="{{ 'vr-card.js' | asset_url }}" defer="defer"></script>
+        {%- endif -%}
       {%- endif -%}
     {%- endif -%}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">

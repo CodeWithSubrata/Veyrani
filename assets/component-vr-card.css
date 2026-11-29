@@ -180,6 +180,68 @@
   }
 }
 
+/* ---------- Go to cart (After add to cart: Show Go to cart) ---------- */
+.vr-card__add--go {
+  display: none;
+}
+
+[data-vr-in-cart] > .vr-card__add {
+  display: none;
+}
+
+[data-vr-in-cart] > .vr-card__add--go {
+  display: block;
+  animation: vr-go-in 0.3s ease;
+}
+
+/* Always visible (not only on hover), light so it reads as done rather than another offer */
+.vr-card__go,
+.vr-card__go:hover {
+  opacity: 1;
+  transform: none;
+  border: 0.1rem solid var(--vr-card-btn-bg, #35104f);
+  background-color: var(--vr-card-btn-text, #fff);
+  color: var(--vr-card-btn-bg, #35104f);
+  text-decoration: none;
+  filter: none;
+}
+
+@media (hover: hover) {
+  .vr-card__go {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vr-card__go:hover {
+    background-color: var(--vr-card-btn-bg, #35104f);
+    color: var(--vr-card-btn-text, #fff);
+  }
+}
+
+.vr-card__go .vr-card__add-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@keyframes vr-go-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* Cart counts in the header and bottom bar bump once after adding */
+.vr-cart-bump #cart-icon-bubble .cart-count-bubble,
+.vr-cart-bump .vr-bnav__count {
+  animation: vr-cart-bump 0.6s ease;
+}
+
+@keyframes vr-cart-bump {
+  30% {
+    transform: scale(1.35);
+  }
+}
+
 /* Narrow cards on any device (small windows, 4+ columns): the full bar would wrap,
    so use the small cart button instead */
 @container (max-width: 220px) {
@@ -271,5 +333,11 @@
   .vr-card--framed,
   .vr-card__add-btn {
     transition: none;
+  }
+
+  [data-vr-in-cart] > .vr-card__add--go,
+  .vr-cart-bump #cart-icon-bubble .cart-count-bubble,
+  .vr-cart-bump .vr-bnav__count {
+    animation: none;
   }
 }

@@ -86,13 +86,17 @@ if (!customElements.get('product-form')) {
               });
             this.error = false;
             const quickAddModal = this.closest('quick-add-modal');
+            // Veyrani product cards in Go to cart mode: refresh the cart quietly and let the card show Go to cart
+            const vrCard = this.closest('.vr-card') || quickAddModal?.openedBy?.closest('.vr-card');
+            const openCart = !(window.vrCardStay && vrCard);
+            if (!openCart) document.dispatchEvent(new CustomEvent('vr:card-added', { detail: { productId: response.product_id, card: vrCard } }));
             if (quickAddModal) {
               document.body.addEventListener(
                 'modalClosed',
                 () => {
                   setTimeout(() => {
                     CartPerformance.measure("add:paint-updated-sections", () => {
-                      this.cart.renderContents(response);
+                      this.cart.renderContents(response, openCart);
                     });
                   });
                 },
@@ -101,7 +105,7 @@ if (!customElements.get('product-form')) {
               quickAddModal.hide(true);
             } else {
               CartPerformance.measure("add:paint-updated-sections", () => {
-                this.cart.renderContents(response);
+                this.cart.renderContents(response, openCart);
               });
             }
           })

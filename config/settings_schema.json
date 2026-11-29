@@ -409,6 +409,23 @@
         "default": "Add to cart"
       },
       {
+        "type": "select",
+        "id": "vr_card_after_add",
+        "label": "After add to cart",
+        "info": "Go to cart: the shopper stays on the page and the button changes to Go to cart. Needs Cart type: Drawer.",
+        "default": "go_to_cart",
+        "options": [
+          { "value": "go_to_cart", "label": "Show Go to cart" },
+          { "value": "drawer", "label": "Open cart drawer" }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "vr_card_go_label",
+        "label": "Go to cart text",
+        "default": "Go to cart"
+      },
+      {
         "type": "header",
         "content": "Text under the photo"
       },
