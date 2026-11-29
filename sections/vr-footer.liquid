@@ -41,7 +41,7 @@
   }
 {%- endstyle -%}
 
-<footer class="vr-footer vr-footer--border-{{ s.top_border }} color-{{ s.color_scheme }} gradient">
+<footer class="vr-footer vr-footer--{{ s.style | default: 'columns' }} vr-footer--border-{{ s.top_border }} color-{{ s.color_scheme }} gradient">
   {%- if s.top_border == 'temple_v' or s.top_border == 'crest_v' -%}
     {%- comment -%} Veyrani seal in the middle of the border {%- endcomment -%}
     <span class="vr-footer__seal" aria-hidden="true"><span>{{ s.seal_text | default: 'V' | escape }}</span></span>
@@ -190,12 +190,22 @@
         </ul>
       </nav>
     {%- endif -%}
+  </div>
 
+  {%- if s.style == 'pallu' -%}
+    {%- comment -%} Woven band across the full width, like the end of a saree {%- endcomment -%}
+    <div class="vr-footer__band" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="page-width">
     <div class="vr-footer__bottom">
       <p class="vr-footer__copy">
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}.
         {%- if s.copyright_text != blank %} {{ s.copyright_text | escape }}{% endif -%}
       </p>
+      {%- if s.style == 'pallu' -%}
+        <span class="vr-footer__mono" aria-hidden="true"><span>{{ s.seal_text | default: 'V' | escape }}</span></span>
+      {%- endif -%}
       {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
         <ul class="vr-footer__payment" role="list">
           <li class="visually-hidden">{{ 'sections.footer.payment' | t }}</li>
@@ -234,10 +244,22 @@
   "settings": [
     {
       "type": "select",
+      "id": "style",
+      "label": "Style",
+      "info": "Saree pallu: gold thread lines between the columns, a woven band and your letter in the bottom bar.",
+      "default": "pallu",
+      "options": [
+        { "value": "pallu", "label": "Saree pallu" },
+        { "value": "columns", "label": "Simple columns" }
+      ]
+    },
+    {
+      "type": "select",
       "id": "top_border",
       "label": "Border on top",
       "default": "temple_v",
       "options": [
+        { "value": "stripes", "label": "Saree stripes" },
         { "value": "temple_v", "label": "Temple border with V seal" },
         { "value": "woven_v", "label": "Woven V pattern" },
         { "value": "crest_v", "label": "Fine line with V crest" },
@@ -250,7 +272,7 @@
       "type": "text",
       "id": "seal_text",
       "label": "Letter in the seal",
-      "info": "For the seal and crest borders. One or two letters.",
+      "info": "For the seal and crest borders and the Saree pallu bottom bar. One or two letters.",
       "default": "V"
     },
     {

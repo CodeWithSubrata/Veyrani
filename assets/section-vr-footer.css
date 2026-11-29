@@ -378,6 +378,79 @@
   height: 2.4rem;
 }
 
+/* ---------- Saree stripes border ---------- */
+.vr-footer--border-stripes::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.8rem;
+  background: repeating-linear-gradient(90deg, var(--vf-accent) 0 0.6rem, transparent 0.6rem 1rem);
+  pointer-events: none;
+}
+
+/* ---------- Style: Saree pallu ---------- */
+/* Gold "warp thread" lines between the columns (computers) */
+@media screen and (min-width: 990px) {
+  .vr-footer--pallu .vr-footer__grid {
+    gap: 0;
+  }
+
+  .vr-footer--pallu .vr-footer__grid > * {
+    padding: 0.4rem 2.8rem 1.2rem;
+  }
+
+  .vr-footer--pallu .vr-footer__grid > :first-child {
+    padding-left: 0;
+  }
+
+  .vr-footer--pallu .vr-footer__grid > :last-child {
+    padding-right: 0;
+  }
+
+  .vr-footer--pallu .vr-footer__grid > * + * {
+    border-left: 0.1rem solid color-mix(in srgb, var(--vf-accent) 60%, transparent);
+  }
+}
+
+/* Woven band across the full width, before the bottom bar */
+/* Dawn hides empty boxes (div:empty), so show the band explicitly */
+.vr-footer .vr-footer__band {
+  display: block;
+  height: 1.6rem;
+  margin-top: 3.2rem;
+  border-top: 0.1rem solid var(--vf-accent);
+  border-bottom: 0.1rem solid var(--vf-accent);
+  background:
+    repeating-linear-gradient(90deg, rgba(var(--color-foreground), 0.1) 0 1.2rem, transparent 1.2rem 2.4rem),
+    repeating-linear-gradient(90deg, transparent 0 0.5rem, color-mix(in srgb, var(--vf-accent) 45%, transparent) 0.5rem 0.6rem, transparent 0.6rem 1.2rem);
+}
+
+/* With the band, the popular searches row and bottom bar need no extra lines */
+.vr-footer--pallu .vr-footer__bottom {
+  margin-top: 0;
+  border-top: 0;
+}
+
+/* Letter mark in the middle of the bottom bar */
+.vr-footer__mono {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0.1rem solid var(--vf-accent);
+  transform: rotate(45deg);
+  color: var(--vf-accent);
+  font-family: var(--font-heading-family);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.vr-footer__mono > span {
+  transform: rotate(-45deg);
+}
+
 /* ---------- Phones: tap-to-open columns ---------- */
 .vr-footer__toggle {
   display: none;
@@ -438,6 +511,20 @@
   .vr-footer__bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  /* Saree pallu: the bottom bar centred under the band, letter mark first */
+  .vr-footer--pallu .vr-footer__bottom {
+    align-items: center;
+    text-align: center;
+  }
+
+  .vr-footer--pallu .vr-footer__mono {
+    order: -1;
+  }
+
+  .vr-footer__band {
+    margin-top: 2.4rem;
   }
 }
 
