@@ -36,7 +36,7 @@
   assign img = section.settings.image
 -%}
 
-<div class="vr-story color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+<div class="vr-story{% if section.settings.pattern %} vr-story--pattern{% endif %} color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
   <div class="page-width vr-story__grid vr-story--image-{{ section.settings.image_position }}">
     <div class="vr-story__media" style="--story-ratio: {{ ratio }};{% if img != blank %} --focal: {{ img.presentation.focal_point | default: 'center' }};{% endif %}">
       {%- if img != blank -%}
@@ -291,6 +291,13 @@
           "label": "Outline"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "pattern",
+      "label": "Faint jaal pattern behind the story",
+      "info": "A very light lattice in the Classic style gold.",
+      "default": false
     },
     {
       "type": "header",

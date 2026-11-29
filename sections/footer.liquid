@@ -132,6 +132,25 @@
                         {%- render 'social-icons', class: 'footer__list-social' -%}
                       {%- endif -%}
                     </div>
+                  {%- when 'vr_brand' -%}
+                    {%- comment -%} Classic brand column: logo (or shop name) and a gold tagline {%- endcomment -%}
+                    <div class="vr-foot-brand">
+                      {%- if block.settings.logo != blank -%}
+                        {{
+                          block.settings.logo
+                          | image_url: width: 400
+                          | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '200px', alt: shop.name, class: 'vr-foot-brand__logo'
+                        }}
+                      {%- else -%}
+                        <p class="vr-foot-brand__name">{{ shop.name | escape }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.tagline != blank -%}
+                        <p class="vr-foot-brand__tagline">{{ block.settings.tagline | escape }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.text != blank -%}
+                        <div class="vr-foot-brand__text rte">{{ block.settings.text }}</div>
+                      {%- endif -%}
+                    </div>
                   {%- when 'image' -%}
                     <div class="footer-block__details-content footer-block-image {{ block.settings.alignment }}">
                       {%- if block.settings.image != blank -%}
@@ -327,6 +346,30 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "vr_brand",
+      "name": "Brand (classic)",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo",
+          "info": "Light version for a dark footer. 400 × 120 px PNG with a transparent background. Empty shows the shop name."
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline",
+          "default": "Handwoven since 1993"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Short text"
+        }
+      ]
     },
     {
       "type": "link_list",

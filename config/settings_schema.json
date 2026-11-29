@@ -524,6 +524,29 @@
         "default": true
       },
       {
+        "type": "select",
+        "id": "vr_card_photo_top",
+        "label": "Photo top",
+        "info": "Arch: a jharokha window shape with a thin gold line (Classic style gold). Labels and the heart move down to the arch shoulders.",
+        "default": "arch",
+        "options": [
+          {
+            "value": "arch",
+            "label": "Arch"
+          },
+          {
+            "value": "straight",
+            "label": "Straight"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_card_price_line",
+        "label": "Gold line under the price",
+        "default": true
+      },
+      {
         "type": "range",
         "id": "vr_card_radius",
         "label": "Corner roundness",
@@ -693,6 +716,13 @@
         "type": "checkbox",
         "id": "vr_footer_temple",
         "label": "Temple border above the footer",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_footer_classic",
+        "label": "Gold footer headings",
+        "info": "Footer column headings in gold small capitals. Add the Brand (classic) block in the footer for the logo and tagline.",
         "default": true
       }
     ]

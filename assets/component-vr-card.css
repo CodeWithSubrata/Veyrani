@@ -335,6 +335,54 @@
   }
 }
 
+/* ---------- Arch photo (Product cards > Photo top: Arch) ----------
+   The card is a size container, so 50cqw is half its width: the arch radius, and the
+   height of its shoulders, where the labels and the heart move to stay clear of the curve. */
+.vr-card--top-arch {
+  --vr-arch-inset: 0rem;
+  container-type: inline-size;
+}
+
+.vr-card--top-arch.vr-card--framed {
+  --vr-arch-inset: 0.6rem; /* photo sits inside the frame, like a window */
+}
+
+/* Stronger than Dawn's card rules, which load later on the page */
+.vr-card.vr-card--top-arch .card .card__inner {
+  width: calc(100% - 2 * var(--vr-arch-inset));
+  margin: var(--vr-arch-inset) var(--vr-arch-inset) 0;
+  overflow: hidden;
+  border-radius: calc(50cqw - var(--vr-arch-inset)) calc(50cqw - var(--vr-arch-inset)) 0.2rem 0.2rem;
+  outline: 0.1rem solid var(--vr-gold, #c6a472);
+  outline-offset: -0.5rem;
+}
+
+.vr-card.vr-card--top-arch .card .card__inner .card__media {
+  border-radius: inherit;
+}
+
+.vr-card--top-arch .vr-card__overlay {
+  top: var(--vr-arch-inset);
+  left: var(--vr-arch-inset);
+  right: var(--vr-arch-inset);
+}
+
+/* Inside the overlay (its own container), 50cqw is the photo half-width */
+.vr-card--top-arch .vr-card__labels {
+  top: calc(50cqw - 1rem);
+}
+
+.vr-card--top-arch .wishlist-button--card {
+  top: calc(50cqw - 1rem);
+  right: calc(var(--vr-arch-inset) + 0.8rem);
+}
+
+/* Gold hairline under the price (Product cards > Gold line under the price) */
+.vr-card--line-true .vr-card__price {
+  padding-bottom: 0.7rem;
+  background: linear-gradient(var(--vr-gold, #c6a472), var(--vr-gold, #c6a472)) left bottom / 3rem 0.1rem no-repeat;
+}
+
 /* ---------- Text under the photo ---------- */
 .vr-card__detail {
   margin: 0 0 0.3rem;

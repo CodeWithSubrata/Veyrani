@@ -23,6 +23,24 @@
   }
 }
 
+/* Faint jaal (lattice) pattern behind the section (Story > Faint jaal pattern) */
+.vr-story--pattern {
+  position: relative;
+  isolation: isolate;
+}
+
+.vr-story--pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--vr-gold, #c6a472);
+  opacity: 0.28;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 1L39 20L20 39L1 20Z%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271%27/%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%271.6%27/%3E%3Ccircle cx=%270%27 cy=%270%27 r=%271.2%27/%3E%3Ccircle cx=%2740%27 cy=%270%27 r=%271.2%27/%3E%3Ccircle cx=%270%27 cy=%2740%27 r=%271.2%27/%3E%3Ccircle cx=%2740%27 cy=%2740%27 r=%271.2%27/%3E%3C/svg%3E") 0 0 / 4rem 4rem repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 1L39 20L20 39L1 20Z%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271%27/%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%271.6%27/%3E%3Ccircle cx=%270%27 cy=%270%27 r=%271.2%27/%3E%3Ccircle cx=%2740%27 cy=%270%27 r=%271.2%27/%3E%3Ccircle cx=%270%27 cy=%2740%27 r=%271.2%27/%3E%3Ccircle cx=%2740%27 cy=%2740%27 r=%271.2%27/%3E%3C/svg%3E") 0 0 / 4rem 4rem repeat;
+}
+
 /* ---------- Photo ---------- */
 .vr-story__media {
   position: relative;

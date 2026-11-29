@@ -1419,3 +1419,32 @@ span.vr-h {
     display: none;
   }
 }
+
+/* ---------- Footer: Brand (classic) block ---------- */
+.vr-foot-brand__logo {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+}
+
+.vr-foot-brand__name {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+
+.vr-foot-brand__tagline {
+  margin: 0.8rem 0 0;
+  color: var(--vr-gold, #c6a472);
+  font-size: 1.1rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.vr-foot-brand__text {
+  margin-top: 1.4rem;
+  color: rgba(var(--color-foreground), 0.75);
+  font-size: 1.4rem;
+}

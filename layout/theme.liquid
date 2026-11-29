@@ -356,6 +356,28 @@
           {{ vr_band_sel | replace: ':not(.vr-hero)', ':not(.vr-hero)::after' }} { bottom: 0.4rem; transform: scaleY(-1); }
         {%- endif -%}
       {%- endif -%}
+      {%- comment -%} The same heading ornament on Dawn sections (Featured collection, Collection list, Multicolumn, Rich text) {%- endcomment -%}
+      {%- if settings.vr_heading_ornament == 'lotus' or settings.vr_heading_ornament == 'diamond' -%}
+        main .collection__title > .title::before,
+        main .title-wrapper-with-link > .title::before,
+        main .collection-list-title::before,
+        main .rich-text__heading::before {
+          content: ''; display: block; margin-bottom: 0.8rem; pointer-events: none;
+          background-color: var(--vr-gold);
+          {%- if settings.vr_heading_ornament == 'lotus' %}
+          height: 1.6rem; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 16%27%3E%3Cpath d=%27M20 1.5C17 6 17 11 20 14.5C23 11 23 6 20 1.5ZM20 14.5C14 13.5 9.5 9.5 7.5 5C13 6 17 9.5 20 14.5ZM20 14.5C26 13.5 30.5 9.5 32.5 5C27 6 23 9.5 20 14.5ZM3 14.5H16M24 14.5H37%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271%27/%3E%3C/svg%3E") left center / 4rem 1.6rem no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 16%27%3E%3Cpath d=%27M20 1.5C17 6 17 11 20 14.5C23 11 23 6 20 1.5ZM20 14.5C14 13.5 9.5 9.5 7.5 5C13 6 17 9.5 20 14.5ZM20 14.5C26 13.5 30.5 9.5 32.5 5C27 6 23 9.5 20 14.5ZM3 14.5H16M24 14.5H37%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271%27/%3E%3C/svg%3E") left center / 4rem 1.6rem no-repeat;
+          {%- else %}
+          height: 0.8rem; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 72 8%27%3E%3Cpath d=%27M0 4H28M44 4H72%27 stroke=%27%23000%27 stroke-width=%271%27/%3E%3Cpath d=%27M36 1L39 4L36 7L33 4Z%27 fill=%27%23000%27/%3E%3C/svg%3E") left center / 7.2rem 0.8rem no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 72 8%27%3E%3Cpath d=%27M0 4H28M44 4H72%27 stroke=%27%23000%27 stroke-width=%271%27/%3E%3Cpath d=%27M36 1L39 4L36 7L33 4Z%27 fill=%27%23000%27/%3E%3C/svg%3E") left center / 7.2rem 0.8rem no-repeat;
+          {%- endif %}
+        }
+        main .rich-text__blocks.center .rich-text__heading::before,
+        main .title-wrapper--center .title::before,
+        main .center > .title::before { -webkit-mask-position: center; mask-position: center; }
+        main .rich-text__blocks.right .rich-text__heading::before { -webkit-mask-position: right; mask-position: right; }
+      {%- endif -%}
+      {%- if settings.vr_footer_classic -%}
+        footer .footer-block__heading { color: var(--vr-gold); font-size: 1.3rem; letter-spacing: 0.16em; text-transform: uppercase; }
+      {%- endif -%}
       {%- if settings.vr_footer_temple -%}
         footer.footer { position: relative; }
         footer.footer::before {
