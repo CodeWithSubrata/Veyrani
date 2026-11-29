@@ -6,6 +6,7 @@
   @param {string} [size] - small, medium or large. Defaults to medium.
   @param {string} [align] - left, center or right. Defaults to left.
   @param {string} [class] - Extra classes for the element.
+  @param {boolean} [ornament] - false to leave out the Classic style ornament (e.g. banner titles).
 
   @example
   {% render 'vr-heading', text: section.settings.heading, tag: section.settings.heading_tag, size: section.settings.heading_size, align: 'left', class: 'vr-trunk__title' %}
@@ -18,7 +19,20 @@
   endunless
   assign h_size = size | default: 'medium'
   assign h_align = align | default: 'left'
+  # Classic style ornament (Theme settings > Classic style)
+  assign h_orn = settings.vr_heading_ornament | default: 'none'
+  if ornament == false
+    assign h_orn = 'none'
+  endif
 -%}
 {%- if text != blank -%}
-  <{{ h_tag }} class="vr-h vr-h--{{ h_size }} vr-h--{{ h_align }} {{ class }}">{{ text }}</{{ h_tag }}>
+  <{{ h_tag }} class="vr-h vr-h--{{ h_size }} vr-h--{{ h_align }} vr-h--orn-{{ h_orn }} {{ class }}">
+    {%- case h_orn -%}
+      {%- when 'lotus' -%}
+        <span class="vr-orn vr-orn--lotus" aria-hidden="true"><svg viewBox="0 0 40 16" width="40" height="16"><path d="M20 1.5C17 6 17 11 20 14.5C23 11 23 6 20 1.5ZM20 14.5C14 13.5 9.5 9.5 7.5 5C13 6 17 9.5 20 14.5ZM20 14.5C26 13.5 30.5 9.5 32.5 5C27 6 23 9.5 20 14.5ZM3 14.5H16M24 14.5H37" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+      {%- when 'diamond' -%}
+        <span class="vr-orn vr-orn--diamond" aria-hidden="true"></span>
+    {%- endcase -%}
+    {%- if h_orn == 'lines' -%}<span class="vr-h__text">{{ text }}</span>{%- else -%}{{ text }}{%- endif -%}
+  </{{ h_tag }}>
 {%- endif -%}

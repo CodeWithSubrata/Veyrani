@@ -426,8 +426,14 @@
         "info": "Go to cart: the shopper stays on the page and the button changes to Go to cart. Needs Cart type: Drawer.",
         "default": "go_to_cart",
         "options": [
-          { "value": "go_to_cart", "label": "Show Go to cart" },
-          { "value": "drawer", "label": "Open cart drawer" }
+          {
+            "value": "go_to_cart",
+            "label": "Show Go to cart"
+          },
+          {
+            "value": "drawer",
+            "label": "Open cart drawer"
+          }
         ]
       },
       {
@@ -609,6 +615,85 @@
         "label": "Card background",
         "info": "Used when the card is framed.",
         "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Classic style",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Heritage touches used across the store. Tip: alternate the ivory and purple colour schemes on home page sections for the royal band look."
+      },
+      {
+        "type": "color",
+        "id": "vr_gold",
+        "label": "Gold accent",
+        "info": "Used by the ornaments, edges and temple border.",
+        "default": "#C6A472"
+      },
+      {
+        "type": "header",
+        "content": "Headings"
+      },
+      {
+        "type": "select",
+        "id": "vr_heading_ornament",
+        "label": "Ornament on section headings",
+        "default": "lotus",
+        "options": [
+          {
+            "value": "lotus",
+            "label": "Lotus above"
+          },
+          {
+            "value": "diamond",
+            "label": "Diamond with lines above"
+          },
+          {
+            "value": "lines",
+            "label": "Lines beside the heading"
+          },
+          {
+            "value": "none",
+            "label": "None"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Dark sections"
+      },
+      {
+        "type": "select",
+        "id": "vr_band_edge",
+        "label": "Edge on dark sections",
+        "info": "Sections using a dark colour scheme (such as your purple) get gold edges at the top and bottom. The header and main banner are left as they are.",
+        "default": "line",
+        "options": [
+          {
+            "value": "line",
+            "label": "Thin gold line"
+          },
+          {
+            "value": "temple",
+            "label": "Temple border"
+          },
+          {
+            "value": "none",
+            "label": "None"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "checkbox",
+        "id": "vr_footer_temple",
+        "label": "Temple border above the footer",
+        "default": true
       }
     ]
   },

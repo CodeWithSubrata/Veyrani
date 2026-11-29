@@ -147,6 +147,7 @@
         --media-shadow-visible: {% if settings.media_shadow_opacity > 0 %}1{% else %}0{% endif %};
 
         --page-width: {{ settings.page_width | divided_by: 10 }}rem;
+        --vr-gold: {{ settings.vr_gold | default: '#C6A472' }};
         --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
 
         --product-card-image-padding: {{ settings.card_image_padding | divided_by: 10.0 }}rem;
@@ -322,6 +323,49 @@
       </script>
       <script src="{{ 'wishlist.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    {%- comment -%} Classic style (Theme settings > Classic style) {%- endcomment -%}
+    {%- liquid
+      assign vr_dark = ''
+      for scheme in settings.color_schemes
+        assign vr_bright = scheme.settings.background | color_brightness
+        if vr_bright < 90
+          assign vr_dark = vr_dark | append: ',' | append: scheme.id
+        endif
+      endfor
+      assign vr_dark_ids = vr_dark | remove_first: ',' | split: ','
+    -%}
+    <style>
+      :root { --vr-temple: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 10%27%3E%3Cpath d=%27M0 9.5L10 1L20 9.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.2%27/%3E%3C/svg%3E"); }
+      {%- if settings.vr_band_edge != 'none' and vr_dark_ids.size > 0 -%}
+        {%- capture vr_band_sel -%}
+          {%- for id in vr_dark_ids -%}
+            main .shopify-section > .color-{{ id }}.gradient:not(.vr-hero), main .shopify-section > * > .color-{{ id }}.gradient:not(.vr-hero){% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if settings.vr_band_edge == 'line' -%}
+          {{ vr_band_sel }} { box-shadow: inset 0 0.2rem 0 var(--vr-gold), inset 0 -0.2rem 0 var(--vr-gold); }
+        {%- else -%}
+          {{ vr_band_sel }} { position: relative; }
+          {{ vr_band_sel | replace: ':not(.vr-hero)', ':not(.vr-hero)::before' }},
+          {{ vr_band_sel | replace: ':not(.vr-hero)', ':not(.vr-hero)::after' }} {
+            content: ''; position: absolute; left: 0; right: 0; height: 1rem; z-index: 1; pointer-events: none;
+            background-color: var(--vr-gold);
+            -webkit-mask: var(--vr-temple) 0 0 / 2rem 1rem repeat-x; mask: var(--vr-temple) 0 0 / 2rem 1rem repeat-x;
+          }
+          {{ vr_band_sel | replace: ':not(.vr-hero)', ':not(.vr-hero)::before' }} { top: 0.4rem; }
+          {{ vr_band_sel | replace: ':not(.vr-hero)', ':not(.vr-hero)::after' }} { bottom: 0.4rem; transform: scaleY(-1); }
+        {%- endif -%}
+      {%- endif -%}
+      {%- if settings.vr_footer_temple -%}
+        footer.footer { position: relative; }
+        footer.footer::before {
+          content: ''; position: absolute; top: 0.6rem; left: 0; right: 0; height: 1rem; pointer-events: none;
+          background-color: var(--vr-gold);
+          -webkit-mask: var(--vr-temple) 0 0 / 2rem 1rem repeat-x; mask: var(--vr-temple) 0 0 / 2rem 1rem repeat-x;
+        }
+      {%- endif -%}
+    </style>
+
     {%- if settings.vr_card -%}
       {%- comment -%} Veyrani product cards (snippets/card-product.liquid, assets/component-vr-card.css) {%- endcomment -%}
       <style>

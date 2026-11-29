@@ -782,6 +782,29 @@ h1,
   color: rgba(var(--color-foreground), 0.9);
 }
 
+/* Smaller laptops: tighten the menu so a long menu stays on one line */
+@media screen and (min-width: 990px) and (max-width: 1399px) {
+  .header__inline-menu .list-menu--inline > li > a.header__menu-item,
+  .header__inline-menu .list-menu--inline > li > header-menu > details > summary.header__menu-item,
+  .header__inline-menu .list-menu--inline > li > details > summary.header__menu-item {
+    font-size: min(var(--vr-menu-size, 1.5rem), 1.4rem);
+    letter-spacing: 0.03em;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+}
+
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .header__inline-menu .list-menu--inline > li > a.header__menu-item,
+  .header__inline-menu .list-menu--inline > li > header-menu > details > summary.header__menu-item,
+  .header__inline-menu .list-menu--inline > li > details > summary.header__menu-item {
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+}
+
 /* ---------- Menu: thin gold underline that grows from the centre ---------- */
 .header__inline-menu .header__menu-item > span {
   text-decoration: none;
@@ -1305,6 +1328,81 @@ h1,
 
 .vr-h em {
   font-style: italic;
+}
+
+/* Classic style ornaments (Theme settings > Classic style > Ornament on section headings) */
+.vr-orn {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--vr-gold, #c6a472);
+  line-height: 0;
+}
+
+.vr-orn svg {
+  display: inline-block;
+  width: 4rem;
+  height: 1.6rem;
+}
+
+/* Small gold diamond between two short lines */
+.vr-orn--diamond {
+  position: relative;
+  width: 7.2rem;
+  height: 0.8rem;
+  background:
+    linear-gradient(var(--vr-gold, #c6a472), var(--vr-gold, #c6a472)) left center / 2.8rem 0.1rem no-repeat,
+    linear-gradient(var(--vr-gold, #c6a472), var(--vr-gold, #c6a472)) right center / 2.8rem 0.1rem no-repeat;
+}
+
+.vr-orn--diamond::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  background-color: var(--vr-gold, #c6a472);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.vr-h--center .vr-orn--diamond {
+  margin-inline: auto;
+}
+
+.vr-h--right .vr-orn--diamond {
+  margin-left: auto;
+}
+
+/* Gold lines beside the heading text */
+.vr-h--orn-lines {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.vr-h--orn-lines::before,
+.vr-h--orn-lines::after {
+  content: '';
+  flex: 0 0 3.2rem;
+  height: 0.1rem;
+  background-color: var(--vr-gold, #c6a472);
+}
+
+.vr-h--orn-lines.vr-h--center {
+  justify-content: center;
+}
+
+.vr-h--orn-lines.vr-h--left::before,
+.vr-h--orn-lines.vr-h--right::after {
+  display: none;
+}
+
+.vr-h--orn-lines.vr-h--right {
+  justify-content: flex-end;
+}
+
+.vr-h--orn-lines .vr-h__text {
+  min-width: 0;
 }
 
 /* span/div headings should still sit on their own line like a heading */

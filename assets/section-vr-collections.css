@@ -37,6 +37,14 @@
   isolation: isolate;
 }
 
+/* Arch top (Photo top: Arch): very large radii shrink to a half circle across the width,
+   and a thin gold line sits just inside the edge */
+.vr-colls--arch .vr-coll {
+  border-radius: 999px 999px 0.4rem 0.4rem;
+  outline: 0.1rem solid var(--vr-gold, #c6a472);
+  outline-offset: -0.6rem;
+}
+
 .vr-coll__media {
   display: block;
   aspect-ratio: var(--coll-ratio, 3 / 4);

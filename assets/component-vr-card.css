@@ -11,6 +11,9 @@
   border: 0.1rem solid rgba(var(--color-foreground), 0.08);
   border-radius: var(--vr-card-radius, 8px);
   background-color: var(--vr-card-frame-bg, #fff);
+  /* Dark text on the card itself, even inside a dark (e.g. purple) section */
+  --color-foreground: 28, 26, 27;
+  color: rgb(var(--color-foreground));
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
