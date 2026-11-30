@@ -111,6 +111,29 @@
 </style>
 
 {%- style -%}
+  {%- if section.settings.drawer_bottom_strip != 'none' %}
+  /* Phone menu: gold strip along the very bottom */
+  @media screen and (max-width: 989px) {
+    header-drawer .menu-drawer::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      pointer-events: none;
+      {%- if section.settings.drawer_bottom_strip == 'band' %}
+      height: 0.6rem;
+      background-color: {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};
+      {%- else %}
+      height: 1rem;
+      border-top: 0.1rem solid {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};
+      background: repeating-linear-gradient(90deg, {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }} 0 0.6rem, transparent 0.6rem 1rem) bottom / 100% 0.7rem no-repeat;
+      {%- endif %}
+    }
+  }
+  {%- endif %}
+
   {%- if section.settings.drawer_edge_line %}
   /* Phone menu: thin gold line down its right edge, where it meets the dimmed page */
   @media screen and (max-width: 989px) {
@@ -953,6 +976,17 @@
       "id": "drawer_edge_line",
       "label": "Gold line on the phone menu edge",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "drawer_bottom_strip",
+      "label": "Gold strip at the bottom of the phone menu",
+      "default": "stripes",
+      "options": [
+        { "value": "stripes", "label": "Saree stripes" },
+        { "value": "band", "label": "Solid gold band" },
+        { "value": "none", "label": "None" }
+      ]
     },
     {
       "type": "text",
