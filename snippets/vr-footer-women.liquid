@@ -1,8 +1,9 @@
 {% doc %}
-  Veyrani footer illustration "Women in sarees": stylised line figures of women in draped sarees
-  (carrying water pots, stretching a new saree between two of them, standing at the loom and
-  charkha, walking to the temple), with a temple, peepal tree and lotus pond over water.
-  The figures are drawn once (symbols) and reused. Lines use currentColor.
+  Veyrani footer illustration "Women in sarees": stylised line figures of women in draped sarees,
+  with both arms and hands, in natural poses (walking, carrying pots, showing a new saree,
+  weaving at the loom, at the charkha, praying at the temple, a mother with her daughter),
+  over a faint background of hills, palms, sun and birds, with diyas and a lotus pond.
+  Figures are drawn once (symbols) and reused. Lines use currentColor.
   Used by sections/vr-footer.liquid.
 {% enddoc %}
 <svg
@@ -18,92 +19,172 @@
   focusable="false"
 >
   <defs>
-    <!-- woman standing in a draped saree, pallu over the left shoulder -->
-    <symbol id="vrw-stand" viewBox="0 0 40 100" overflow="visible">
-      <circle cx="20" cy="9" r="5.5"/>
-      <circle cx="25.6" cy="6.8" r="2.4"/>
-      <path d="M20 14.5v4"/>
-      <path d="M13 22q7-4.5 14 0"/>
-      <path d="M13 22c-2 22-3 48-5 76h24c-2-28-3-54-5-76"/>
-      <path d="M13.5 23l14 26"/>
-      <path d="M27 22c5 10 6 26 3 40"/>
-      <path d="M13 24c-4 10-4 20-1 28"/>
-      <path d="M16 72l-2 26M20 72v26M24 72l2 26" opacity="0.7"/>
-      <path d="M8.4 92h23.2" opacity="0.6"/>
+    <!-- Shared body: head with bun, bindi and earring, blouse shoulders, draped saree with a
+         bordered pallu across the chest, pleat fan and hem border. 60 x 120, feet at the bottom. -->
+    <symbol id="vrw-body" viewBox="0 0 60 120" overflow="visible">
+      <path class="vr-fill" d="M22 31c-1 10-2 16 0 21c-4 18-7 42-9 66h34c-2-24-5-48-9-66c2-5 1-11 0-21q-8-5-16 0z"/>
+      <circle class="vr-fill" cx="30" cy="14" r="7"/>
+      <circle cx="30" cy="14" r="7"/>
+      <circle cx="37.6" cy="10.4" r="3"/>
+      <circle cx="28.4" cy="13.6" r="0.7" fill="currentColor" stroke="none"/>
+      <circle cx="23.6" cy="18.6" r="1"/>
+      <path d="M30 21v5"/>
+      <path d="M21 30q9-6 18 0"/>
+      <path d="M22 31c-1 10-2 16 0 21c-4 18-7 42-9 66"/>
+      <path d="M38 31c1 10 2 16 0 21c4 18 7 42 9 66"/>
+      <path d="M13 118h34"/>
+      <path d="M14.4 112h31.2" opacity="0.55"/>
+      <path d="M22.5 32l15.5 20M22 36.6l13 17"/>
+      <path d="M28 57l-4 61M31 57v61M34 57l4 61" opacity="0.6"/>
+      <path d="M26 118l-1.6 2M34 118l1.6 2"/>
     </symbol>
-    <!-- woman carrying a water pot on her head, one arm raised to hold it -->
-    <symbol id="vrw-pot" viewBox="0 0 40 100" overflow="visible">
-      <use href="#vrw-stand"/>
-      <path d="M14 -1q6-11 12 0q1 5-6 6q-7-1-6-6z"/>
-      <path d="M17 -6.5h6"/>
-      <path d="M27 23c4-8 3-17-2-23"/>
+
+    <!-- standing, arms relaxed at the sides, pallu falling behind the shoulder -->
+    <symbol id="vrw-stand" viewBox="0 0 60 120" overflow="visible">
+      <use href="#vrw-body"/>
+      <path d="M39 31c6 9 8 24 6 40"/>
+      <path d="M21.5 31c-4 9-5 18-3 27c-0.8 2.2 0.4 4 2 4.2"/>
+      <path d="M38.5 31c4 9 5 18 3 27c0.8 2.2-0.4 4-2 4.2"/>
+      <path d="M17.6 54.6h3.6M38.8 54.6h3.6"/>
     </symbol>
-    <!-- woman with both arms forward, holding cloth -->
-    <symbol id="vrw-hold" viewBox="0 0 40 100" overflow="visible">
-      <circle cx="20" cy="9" r="5.5"/>
-      <circle cx="25.6" cy="6.8" r="2.4"/>
-      <path d="M20 14.5v4"/>
-      <path d="M13 22q7-4.5 14 0"/>
-      <path d="M13 22c-2 22-3 48-5 76h24c-2-28-3-54-5-76"/>
-      <path d="M13.5 23l14 26"/>
-      <path d="M27 23c6 4 10 8 13 12M27 26c6 5 9 9 13 13"/>
-      <path d="M16 72l-2 26M20 72v26M24 72l2 26" opacity="0.7"/>
-      <path d="M8.4 92h23.2" opacity="0.6"/>
+
+    <!-- walking: one arm forward, one back, pallu flowing behind -->
+    <symbol id="vrw-walk" viewBox="0 0 60 120" overflow="visible">
+      <use href="#vrw-body"/>
+      <path d="M39 30c8 4 14 10 18 20M41 33c7 4 12 9 15 17"/>
+      <path d="M21.5 31c-6 7-9 15-10 23c-1 2 0 4 1.8 3.8"/>
+      <path d="M38.5 31c5 7 9 12 13 17c1.6 1 3 0 3-1.6"/>
+      <path d="M11 51.4l3.4 1.2"/>
+    </symbol>
+
+    <!-- carrying a water pot on her head (hand steadying it) and another on her hip -->
+    <symbol id="vrw-pot" viewBox="0 0 60 120" overflow="visible">
+      <use href="#vrw-body"/>
+      <path d="M24 6q6-12 12 0q1 5-6 6q-7-1-6-6z"/>
+      <path d="M28 -2.4h4"/>
+      <path d="M38.5 31c4-7 4.6-15 1-23c-1-2-3-2-3.6-0.4"/>
+      <path d="M9 58a7 7 0 1 0 14 0a7 7 0 1 0-14 0z"/>
+      <path d="M12.6 51.4h6.8"/>
+      <path d="M21.5 31c-6 7-8.6 14-7 21c0.6 2 2.6 2.6 4 1.6"/>
+    </symbol>
+
+    <!-- both hands held out to the right, holding cloth -->
+    <symbol id="vrw-hold" viewBox="0 0 60 120" overflow="visible">
+      <use href="#vrw-body"/>
+      <path d="M39 31c4 8 5 18 4 28"/>
+      <path d="M38.5 31c6 3 12 6 18 8c1.6 0.6 2.6-0.6 2-2"/>
+      <path d="M21.5 31c8 8 21 11 34 12c1.6 0 2.4-1.4 1.6-2.6"/>
+    </symbol>
+
+    <!-- hands together in namaste -->
+    <symbol id="vrw-pray" viewBox="0 0 60 120" overflow="visible">
+      <use href="#vrw-body"/>
+      <path d="M39 31c6 9 8 24 6 40"/>
+      <path d="M21.5 31c2 8 5 12 8.5 13M38.5 31c-2 8-5 12-8.5 13"/>
+      <path d="M30 44l-1.4-7M30 44l1.4-7"/>
+    </symbol>
+
+    <!-- weaver seated on the floor, facing right, both hands reaching to the loom -->
+    <symbol id="vrw-sit" viewBox="0 0 60 120" overflow="visible">
+      <path class="vr-fill" d="M18 63c-4 14-4 30 0 44c-3 2-4 5-4 11h43v-5c0-3-2-6-5-6H35c0-8-2-16-6-24z"/>
+      <circle class="vr-fill" cx="24" cy="52" r="7"/>
+      <circle cx="24" cy="52" r="7"/>
+      <circle cx="17" cy="48.6" r="3"/>
+      <circle cx="25.6" cy="51.6" r="0.7" fill="currentColor" stroke="none"/>
+      <circle cx="19.6" cy="57" r="1"/>
+      <path d="M24 59l1 4"/>
+      <path d="M18 63c-4 14-4 30 0 44"/>
+      <path d="M29 63c4 10 6 18 6 26"/>
+      <path d="M18 64c-6 10-8 24-6 36M20.4 66c-5 9-7 21-6 32"/>
+      <path d="M14 118c0-6 1-9 4-11h34c3 0 5 3 5 6v5z"/>
+      <path d="M30 107l-2 11M38 107l-1 11M46 107v11" opacity="0.6"/>
+      <path d="M28 66c6 6 14 9 24 10c1.6 0 2.4-1.4 1.4-2.4"/>
+      <path d="M28 71c6 8 14 12 24 13c1.6 0 2.4-1.4 1.4-2.4"/>
     </symbol>
   </defs>
+
+  <!-- background: hills, palms, sun and birds (fainter) -->
+  <g opacity="0.4">
+    <path d="M0 176Q120 136 240 166T480 156T720 168T960 146T1200 164T1440 152"/>
+    <path d="M300 214c-2-30 2-56 10-76M310 138c-14-4-26 2-32 10M310 138c-4-12-16-18-28-16M310 138c8-10 22-12 32-6M310 138c12-2 22 4 26 14M310 138c2-12 10-20 20-22"/>
+    <path d="M940 214c2-34-2-60-8-80M932 134c12-6 26-2 32 8M932 134c4-12 16-18 28-14M932 134c-8-10-22-10-32-4M932 134c-12 0-22 6-26 16"/>
+    <circle cx="1040" cy="58" r="16"/>
+    <path d="M1040 30v-8M1040 94v-8M1012 58h-8M1076 58h-8M1020 38l-6-6M1060 38l6-6M1020 78l-6 6M1060 78l6 6"/>
+    <path d="M560 48q6-6 12 0q6-6 12 0M600 34q5-5 10 0q5-5 10 0M640 52q4-4 8 0q4-4 8 0M880 40q5-5 10 0q5-5 10 0"/>
+  </g>
 
   <!-- ground and water -->
   <path d="M0 214H1440"/>
   <path d="M0 226q20-5 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" opacity="0.7"/>
   <path d="M30 236q20-4 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" opacity="0.45"/>
 
-  <!-- temple on the left -->
-  <path d="M40 214V150h70v64"/>
-  <path d="M44 150l4-12h54l4 12M52 138l4-12h38l4 12M60 126l4-12h22l4 12M68 114l3-10h8l3 10M75 104V92M71 96h8"/>
-  <path d="M62 214v-26a13 13 0 0 1 26 0v26"/>
+  <!-- temple on the left, with diyas on the steps -->
+  <path d="M30 214V150h76v64"/>
+  <path d="M34 150l4-12h60l4 12M42 138l4-12h44l4 12M50 126l4-12h28l4 12M58 114l3-10h14l3 10M68 104c-3.4 0-4.4-3.4-2.2-5.4c-2.2-2 0-5.6 2.2-5.6s4.4 3.6 2.2 5.6c2.2 2 1.2 5.4-2.2 5.4zM68 93v-6"/>
+  <path d="M54 214v-26a14 14 0 0 1 28 0v26"/>
+  <path d="M22 214v-4h92v4" opacity="0.7"/>
+  <path d="M118 212q4 4 8 0zM122 208q1-3 0-6q-1 3 0 6zM132 212q4 4 8 0zM136 208q1-3 0-6q-1 3 0 6z"/>
 
-  <!-- women carrying water pots -->
-  <use href="#vrw-pot" x="150" y="114" width="40" height="100"/>
-  <use href="#vrw-pot" x="0" y="114" width="40" height="100" transform="translate(240 0) scale(-1 1) translate(-40 0)"/>
-  <use href="#vrw-stand" x="196" y="120" width="34" height="94" opacity="0.85"/>
+  <!-- women carrying water -->
+  <g stroke-width="1.2">
+    <use href="#vrw-pot" x="160" y="94" width="60" height="120"/>
+    <use href="#vrw-walk" x="216" y="94" width="60" height="120"/>
+    <use href="#vrw-walk" x="262" y="142" width="36" height="72"/>
+  </g>
 
-  <!-- two women stretching a new saree between them -->
-  <use href="#vrw-hold" x="330" y="114" width="40" height="100"/>
-  <use href="#vrw-hold" x="0" y="114" width="40" height="100" transform="translate(520 0) scale(-1 1) translate(-40 0)"/>
-  <path d="M370 150q55 22 110 0M370 154q55 22 110 0" />
-  <path d="M370 150v22q55 16 110 0v-22" opacity="0.75"/>
-  <path d="M382 157v14M396 160v14M410 162v14M424 163v14M438 162v14M452 160v14M466 157v14" opacity="0.45"/>
-  <path d="M372 166q53 18 106 0" opacity="0.6" stroke-dasharray="2 3"/>
+  <!-- two women showing a new saree -->
+  <g stroke-width="1.2">
+    <use href="#vrw-hold" x="380" y="94" width="60" height="120"/>
+    <use href="#vrw-hold" x="0" y="94" width="60" height="120" transform="translate(580 0) scale(-1 1) translate(-60 0)"/>
+  </g>
+  <path class="vr-fill" d="M438 133q42 14 84 0v32q-42 10-84 0z"/>
+  <path d="M438 133q42 14 84 0"/>
+  <path d="M438 133v32q42 10 84 0v-32" opacity="0.85"/>
+  <path d="M440 161.2L444 157.6L448 163.9L452 159.9L456 165.9L460 161.7L464 167.3L468 162.8L472 168.2L476 163.4L480 168.5L484 163.4L488 168.2L492 162.8L496 167.3L500 161.7L504 165.9L508 159.9L512 163.9L516 157.6L520 161.2" opacity="0.8"/>
+  <path d="M452 140c-2 8 0 14-1 20M480 143c1 8-1 14 0 20M508 140c2 8 0 14 1 20" opacity="0.45"/>
+  <path d="M466 150a2 2 0 1 0 4 0a2 2 0 1 0-4 0M492 150a2 2 0 1 0 4 0a2 2 0 1 0-4 0" opacity="0.6"/>
 
-  <!-- woman at the loom and charkha -->
-  <path d="M580 214v-74M690 214v-74M574 140h122M580 160h110"/>
-  <path d="M592 160v54M604 160v54M616 160v54M628 160v54M640 160v54M652 160v54M664 160v54M676 160v54" opacity="0.55"/>
-  <path d="M584 188h102" stroke-width="1.6"/>
-  <use href="#vrw-hold" x="0" y="114" width="40" height="100" transform="translate(740 0) scale(-1 1) translate(-40 0)"/>
-  <circle cx="790" cy="184" r="22"/>
-  <circle cx="790" cy="184" r="3.5"/>
-  <path d="M790 162v44M768 184h44M774.4 168.4l31.2 31.2M774.4 199.6l31.2-31.2" opacity="0.8"/>
-  <path d="M790 206l-8 8M790 206l8 8M774 214h32"/>
+  <!-- weaver at the loom -->
+  <path d="M700 214v-80M822 214v-80M694 134h134M700 152h122"/>
+  <path d="M714 152v62M728 152v62M742 152v62M756 152v62M770 152v62M784 152v62M798 152v62M812 152v62" opacity="0.5"/>
+  <path d="M704 178h114" stroke-width="1.6"/>
+  <g stroke-width="1.2">
+    <use href="#vrw-sit" x="648" y="94" width="60" height="120"/>
+  </g>
 
-  <!-- women walking to the temple -->
-  <use href="#vrw-stand" x="860" y="114" width="40" height="100"/>
-  <use href="#vrw-pot" x="905" y="118" width="38" height="96"/>
-  <use href="#vrw-stand" x="948" y="124" width="32" height="90" opacity="0.85"/>
+  <!-- woman at the charkha -->
+  <circle cx="880" cy="190" r="22"/>
+  <circle cx="880" cy="190" r="3.5"/>
+  <path d="M880 168v44M858 190h44M864.4 174.4l31.2 31.2M864.4 205.6l31.2-31.2" opacity="0.8"/>
+  <path d="M880 212l-6 2M880 212l6 2"/>
+  <g stroke-width="1.2">
+    <use href="#vrw-hold" x="0" y="94" width="60" height="120" transform="translate(904 0) scale(-1 1) translate(-60 0)"/>
+  </g>
+
+  <!-- mother and daughter, and a woman with a pot, walking to the temple -->
+  <g stroke-width="1.2">
+    <use href="#vrw-walk" x="986" y="94" width="60" height="120"/>
+    <use href="#vrw-walk" x="1036" y="142" width="36" height="72"/>
+    <use href="#vrw-pot" x="1074" y="94" width="60" height="120"/>
+  </g>
 
   <!-- peepal tree -->
-  <path d="M1060 214v-40M1060 182l-14-12M1060 188l14-14M1060 176l-6-18"/>
-  <path d="M1020 170c-10-30 20-56 40-46 18-20 52-6 48 22 16 14 2 40-22 36-10 14-40 14-48 0-18 4-30-6-18-12z"/>
+  <path d="M1174 214v-40M1174 182l-14-12M1174 188l14-14M1174 176l-6-18"/>
+  <path class="vr-fill" d="M1134 170c-10-30 20-56 40-46 18-20 52-6 48 22 16 14 2 40-22 36-10 14-40 14-48 0-18 4-30-6-18-12z"/>
+  <path d="M1134 170c-10-30 20-56 40-46 18-20 52-6 48 22 16 14 2 40-22 36-10 14-40 14-48 0-18 4-30-6-18-12z"/>
 
-  <!-- temple on the right, with a woman at its steps -->
-  <path d="M1150 214V150h70v64"/>
-  <path d="M1154 150l4-12h54l4 12M1162 138l4-12h38l4 12M1170 126l4-12h22l4 12M1178 114l3-10h8l3 10M1185 104V92M1181 96h8"/>
-  <path d="M1172 214v-26a13 13 0 0 1 26 0v26"/>
-  <path d="M1140 214v-4h90v4" opacity="0.7"/>
-  <use href="#vrw-stand" x="0" y="118" width="38" height="96" transform="translate(1278 0) scale(-1 1) translate(-38 0)"/>
+  <!-- temple on the right, a woman praying at its steps, diyas -->
+  <path d="M1290 214V150h76v64"/>
+  <path d="M1294 150l4-12h60l4 12M1302 138l4-12h44l4 12M1310 126l4-12h28l4 12M1318 114l3-10h14l3 10M1328 104c-3.4 0-4.4-3.4-2.2-5.4c-2.2-2 0-5.6 2.2-5.6s4.4 3.6 2.2 5.6c2.2 2 1.2 5.4-2.2 5.4zM1328 93v-6"/>
+  <path d="M1314 214v-26a14 14 0 0 1 28 0v26"/>
+  <path d="M1282 214v-4h92v4" opacity="0.7"/>
+  <g stroke-width="1.2">
+    <use href="#vrw-pray" x="1226" y="94" width="60" height="120"/>
+  </g>
+  <path d="M1376 212q4 4 8 0zM1380 208q1-3 0-6q-1 3 0 6z"/>
 
   <!-- lotus pond -->
-  <path d="M1300 214q60-10 120 0"/>
-  <path d="M1330 210c-2-10 2-18 8-22 6 4 10 12 8 22M1338 210c-8-4-14-10-14-18 8 0 14 6 14 18M1338 210c8-4 14-10 14-18-8 0-14 6-14 18"/>
-  <path d="M1384 210c-2-8 2-14 6-18 4 4 8 10 6 18M1390 210c-6-3-10-8-10-14 6 0 10 5 10 14M1390 210c6-3 10-8 10-14-6 0-10 5-10 14"/>
-  <path d="M1356 212q8-6 16 0M1408 212q6-5 12 0" opacity="0.7"/>
+  <path d="M1388 214q26-6 52 0"/>
+  <path d="M1400 210c-2-10 2-18 8-22 6 4 10 12 8 22M1408 210c-8-4-14-10-14-18 8 0 14 6 14 18M1408 210c8-4 14-10 14-18-8 0-14 6-14 18"/>
+  <path d="M1428 212c-1-5 1-9 4-11 3 2 5 6 4 11"/>
 </svg>

@@ -127,6 +127,11 @@
   height: 100%;
 }
 
+.vr-footer__skyline .vr-fill {
+  fill: rgb(var(--color-background));
+  stroke: none;
+}
+
 .vr-footer__art-img {
   object-fit: cover;
   object-position: center bottom;
