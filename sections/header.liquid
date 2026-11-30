@@ -114,22 +114,42 @@
   {%- if section.settings.drawer_bottom_strip != 'none' %}
   /* Phone menu: gold strip along the very bottom */
   @media screen and (max-width: 989px) {
-    header-drawer .menu-drawer::before {
+    /* Pinned to the bottom of the screen under the menu (not inside the scrolling list),
+       fading in and out with the menu */
+    header-drawer details::after {
       content: '';
-      position: absolute;
+      position: fixed;
       left: 0;
-      right: 0;
       bottom: 0;
-      z-index: 2;
+      z-index: 3;
+      width: min(85%, 40rem);
       pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+      {%- liquid
+        assign vr_strip_c = section.settings.drawer_tile_frame_color | default: '#C6A472'
+        assign vr_strip_h = section.settings.drawer_strip_height | default: 14
+        assign vr_strip_gap = section.settings.drawer_strip_gap | default: 4
+      -%}
       {%- if section.settings.drawer_bottom_strip == 'band' %}
-      height: 0.6rem;
-      background-color: {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};
+      height: {{ vr_strip_h }}px;
+      background-color: {{ vr_strip_c }};
       {%- else %}
-      height: 1rem;
-      border-top: 0.1rem solid {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};
-      background: repeating-linear-gradient(90deg, {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }} 0 0.6rem, transparent 0.6rem 1rem) bottom / 100% 0.7rem no-repeat;
+      height: {{ vr_strip_h | plus: vr_strip_gap | plus: 1 }}px;
+      border-top: 1px solid {{ vr_strip_c }};
+      background: repeating-linear-gradient(90deg, {{ vr_strip_c }} 0 0.6rem, transparent 0.6rem 1rem) bottom / 100% {{ vr_strip_h }}px no-repeat;
       {%- endif %}
+    }
+
+    header-drawer details.menu-opening::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Keep the last links clear of the strip */
+    header-drawer .menu-drawer__inner-container {
+      padding-bottom: calc({{ vr_strip_h | plus: vr_strip_gap | plus: 9 }}px + env(safe-area-inset-bottom));
     }
   }
   {%- endif %}
@@ -137,16 +157,9 @@
   {%- if section.settings.drawer_edge_line %}
   /* Phone menu: thin gold line down its right edge, where it meets the dimmed page */
   @media screen and (max-width: 989px) {
-    header-drawer .menu-drawer::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 2;
-      width: 0.2rem;
-      background-color: {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};
-      pointer-events: none;
+    /* A border stays in place while the menu list scrolls */
+    header-drawer .menu-drawer {
+      border-right: 0.2rem solid {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};
     }
   }
   {%- endif %}
@@ -987,6 +1000,27 @@
         { "value": "band", "label": "Solid gold band" },
         { "value": "none", "label": "None" }
       ]
+    },
+    {
+      "type": "range",
+      "id": "drawer_strip_height",
+      "label": "Strip height",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "drawer_strip_gap",
+      "label": "Space above the stripes",
+      "info": "Gap between the thin gold line and the stripes. Saree stripes only.",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 4
     },
     {
       "type": "text",
