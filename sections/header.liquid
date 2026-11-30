@@ -111,6 +111,23 @@
 </style>
 
 {%- style -%}
+  {%- if section.settings.drawer_edge_line %}
+  /* Phone menu: thin gold line down its right edge, where it meets the dimmed page */
+  @media screen and (max-width: 989px) {
+    header-drawer .menu-drawer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      width: 0.2rem;
+      background-color: {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};
+      pointer-events: none;
+    }
+  }
+  {%- endif %}
+
   /* Logo size: Theme settings > Logo */
   .header-wrapper {
     --vr-logo-w: {{ settings.logo_width }}px;
@@ -927,8 +944,15 @@
     {
       "type": "color",
       "id": "drawer_tile_frame_color",
-      "label": "Frame colour",
+      "label": "Gold colour",
+      "info": "Image frames and the edge line.",
       "default": "#C6A472"
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_edge_line",
+      "label": "Gold line on the phone menu edge",
+      "default": true
     },
     {
       "type": "text",
