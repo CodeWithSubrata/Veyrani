@@ -54,7 +54,7 @@
                 class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
                 tabindex="-1"
               >
-                <div class="vr-mega page-width{% if promo_count > 0 or auto_tiles %} vr-mega--with-tiles{% endif %}">
+                <div class="vr-mega page-width{% if promo_count > 0 or auto_tiles %} vr-mega--with-tiles{% endif %} vr-frame--{{ section.settings.mega_tile_frame | default: 'none' }}" style="--vr-frame: {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};">
                   {%- if link.levels == 1 -%}
                     {%- comment -%} One level: a single titled column {%- endcomment -%}
                     <div class="vr-mega__col">
@@ -164,6 +164,16 @@
                     </ul>
                   {%- endif -%}
                 </div>
+                {%- if section.settings.mega_art != blank and section.settings.mega_art != 'none' -%}
+                  {%- comment -%} Faint footer artwork along the bottom of the dropdown {%- endcomment -%}
+                  <div class="vr-mega-art" style="color: {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }}; --vf-art: {{ section.settings.mega_art_strength | default: 16 | divided_by: 100.0 }};" aria-hidden="true">
+                    {%- if section.settings.mega_art == 'women' -%}
+                      {%- render 'vr-footer-women' -%}
+                    {%- else -%}
+                      {%- render 'vr-footer-skyline' -%}
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
               </div>
             </details>
           </header-menu>

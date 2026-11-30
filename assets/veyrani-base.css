@@ -631,6 +631,40 @@ h1,
   border-bottom: 0.1rem solid currentColor;
 }
 
+/* Faint footer artwork along the bottom of the dropdown (Header > Illustration in the dropdown menu) */
+.header .vr-mega {
+  position: relative;
+  z-index: 1;
+}
+
+.header .mega-menu__content:has(.vr-mega-art) {
+  padding-bottom: 6.4rem;
+}
+
+.header .mega-menu__content .vr-mega-art {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  display: block;
+  height: 11rem;
+  overflow: hidden;
+  opacity: var(--vf-art, 0.16);
+  pointer-events: none;
+}
+
+.vr-mega-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vr-mega-art .vr-fill {
+  fill: rgb(var(--color-background));
+  stroke: none;
+}
+
 /* Softer, slower dropdown reveal */
 .header .mega-menu__content {
   padding-top: 3.2rem;
