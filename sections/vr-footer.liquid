@@ -207,6 +207,8 @@
           | image_url: width: 1920
           | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920', sizes: '100vw', alt: '', class: 'vr-footer__art-img'
         }}
+      {%- elsif vf_art == 'women' -%}
+        {%- render 'vr-footer-women' -%}
       {%- else -%}
         {%- render 'vr-footer-skyline' -%}
       {%- endif -%}
@@ -314,6 +316,7 @@
       "default": "skyline",
       "options": [
         { "value": "skyline", "label": "Veyrani skyline" },
+        { "value": "women", "label": "Women in sarees" },
         { "value": "image", "label": "Your own image" },
         { "value": "none", "label": "None" }
       ]
