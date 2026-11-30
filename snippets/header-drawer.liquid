@@ -227,6 +227,17 @@
             {%- endif -%}
           </ul>
 
+          {%- if section.settings.drawer_art != blank and section.settings.drawer_art != 'none' -%}
+            {%- comment -%} Faint slice of the footer illustration at the very end of the phone menu {%- endcomment -%}
+            <div class="vr-drawer-art" style="color: {{ section.settings.drawer_tile_frame_color | default: '#C6A472' }};" aria-hidden="true">
+              {%- if section.settings.drawer_art == 'women' -%}
+                {%- render 'vr-footer-women' -%}
+              {%- else -%}
+                {%- render 'vr-footer-skyline' -%}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
           <div class="menu-drawer__utility-links">
             {%- if show_country_selector or show_language_selector -%}
               <div class="menu-drawer__localization header-localization">

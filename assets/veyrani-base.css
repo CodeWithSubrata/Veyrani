@@ -981,8 +981,28 @@ h1,
 }
 
 .vr-drawer-tiles .vr-tile__title {
-  font-size: 1.3rem;
-  line-height: 1.3;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  /* at most two lines, so the row stays even */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Faint slice of the footer illustration at the end of the phone menu */
+#menu-drawer .vr-drawer-art {
+  display: block;
+  height: 6rem;
+  margin: 1.6rem 0 0;
+  overflow: hidden;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+#menu-drawer .vr-drawer-art .vr-fill {
+  fill: rgb(var(--color-background));
+  stroke: none;
 }
 
 /* The whole tile is a link, so the phone menu shows only the title */
