@@ -4,6 +4,7 @@
   --vf-heading: rgb(var(--color-foreground));
   --vf-accent: var(--vr-gold, #c6a472);
   position: relative;
+  isolation: isolate; /* lets the illustration sit behind the content but above the background */
   color: rgba(var(--color-foreground), 0.8);
   font-size: 1.4rem;
   line-height: 1.6;
@@ -102,6 +103,44 @@
 .vr-footer--border-crest_v .vr-footer__seal > span {
   transform: rotate(-45deg);
   font-size: 1.5rem;
+}
+
+/* ---------- Illustration along the bottom (Footer > Illustration) ---------- */
+/* Sits in the flow just above the woven band (or the bottom bar), pulled up behind the
+   columns, so the skyline stands on the band like a ground line */
+.vr-footer .vr-footer__art {
+  position: relative;
+  z-index: -1;
+  display: block;
+  height: 24rem;
+  margin-top: -20.8rem;
+  overflow: hidden;
+  color: var(--vf-accent);
+  opacity: var(--vf-art, 0.18);
+  pointer-events: none;
+}
+
+.vr-footer__skyline,
+.vr-footer__art-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vr-footer__art-img {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+@media screen and (max-width: 749px) {
+  .vr-footer .vr-footer__art {
+    height: 16rem;
+    margin-top: -13.6rem;
+  }
+}
+
+.vr-footer .vr-footer__art + .vr-footer__band {
+  margin-top: 0;
 }
 
 /* ---------- Columns ---------- */

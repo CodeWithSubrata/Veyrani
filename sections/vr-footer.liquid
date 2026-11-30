@@ -192,6 +192,27 @@
     {%- endif -%}
   </div>
 
+  {%- liquid
+    assign vf_art = s.illustration | default: 'skyline'
+    if vf_art == 'image' and s.illustration_image == blank
+      assign vf_art = 'none'
+    endif
+  -%}
+  {%- unless vf_art == 'none' -%}
+    {%- comment -%} Faint illustration along the bottom, behind the links {%- endcomment -%}
+    <div class="vr-footer__art vr-footer__art--{{ vf_art }}" style="--vf-art: {{ s.illustration_strength | default: 18 | divided_by: 100.0 }};" aria-hidden="true">
+      {%- if vf_art == 'image' -%}
+        {{
+          s.illustration_image
+          | image_url: width: 1920
+          | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920', sizes: '100vw', alt: '', class: 'vr-footer__art-img'
+        }}
+      {%- else -%}
+        {%- render 'vr-footer-skyline' -%}
+      {%- endif -%}
+    </div>
+  {%- endunless -%}
+
   {%- if s.style == 'pallu' -%}
     {%- comment -%} Woven band across the full width, like the end of a saree {%- endcomment -%}
     <div class="vr-footer__band" aria-hidden="true"></div>
@@ -281,6 +302,38 @@
       "label": "Show social icons under the brand",
       "info": "Links come from Theme settings > Social media.",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Illustration"
+    },
+    {
+      "type": "select",
+      "id": "illustration",
+      "label": "Illustration behind the footer",
+      "default": "skyline",
+      "options": [
+        { "value": "skyline", "label": "Veyrani skyline" },
+        { "value": "image", "label": "Your own image" },
+        { "value": "none", "label": "None" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "illustration_strength",
+      "label": "Illustration strength",
+      "info": "Low keeps it a soft background behind the links.",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 18
+    },
+    {
+      "type": "image_picker",
+      "id": "illustration_image",
+      "label": "Your own image",
+      "info": "For Your own image. A wide drawing, 1920 × 600 px or larger, ideally on a transparent or plain background. It sits along the bottom of the footer."
     },
     {
       "type": "header",
